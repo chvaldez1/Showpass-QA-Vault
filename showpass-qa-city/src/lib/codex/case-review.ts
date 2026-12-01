@@ -79,7 +79,7 @@ async function reviewAs<Schema extends z.ZodType>(skill: string, task: string, d
   const assignmentText = [data.assignment?.title, data.assignment?.instructions].filter(Boolean).join(" ");
   const [guidance, scenarioKnowledge] = await Promise.all([
     readFile(/* turbopackIgnore: true */ resolve(vault, ".agents/skills", skill, "SKILL.md"), "utf8"),
-    copyReview ? "" : readScenarioKnowledge(vault, assignmentText),
+    copyReview ? "" : readScenarioKnowledge(vault, assignmentText).then(({ context }) => context),
   ]);
   const reviewInstructions = copyReview ? extraGuidance : [scopeInstructions, coverageInstructions, proofInstructions, scenarioKnowledge].filter(Boolean).join("\n\n");
   const cwd = await mkdtemp(resolve(tmpdir(), "qa-city-case-review-"));

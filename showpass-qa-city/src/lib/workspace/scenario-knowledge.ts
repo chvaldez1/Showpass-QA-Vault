@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import type { BuildPreset } from "./build-presets";
 
 const testCasesFolder = "03 Test Cases";
 const featureTerms: Record<string, string[]> = {
@@ -7,11 +8,52 @@ const featureTerms: Record<string, string[]> = {
   "Customer Accounts": ["my orders", "guest account"],
   "Customer Network": ["network management"],
   Customers: ["account credit", "venue customer"],
+  "Custom Questions": ["order form", "guest questions", "attendee questions"],
   "Event Discovery": ["discovery", "public search"],
   Packages: ["ticket bundle", "weekend pass"],
   Reservations: ["guestlist"],
+  Streaming: ["live stream", "livestream", "vimeo"],
+  Workflows: ["event approval", "publish approval", "approval workflow"],
 };
 const alternateFolders = new Set(["Check-In", "Widgets"]);
+const handbook = "00 Start Here/Showpass QA Handbook/13 Senior QA Integration Passes.md";
+const libraryIndex = `${testCasesFolder}/Test Cases by Feature.md`;
+const builderNotes: Record<BuildPreset, Record<string, string[]>> = {
+  event: {
+    "Events/00 Create and shared checks/Create event.md": ["SPT-764"],
+    "Events/02 Manage/02 Tickets.md": ["SPT-5731", "SPT-5733", "SPT-5734"],
+    "Events/02 Manage/05 Order form.md": ["SPT-3253"],
+  },
+  product: { "Products/inventory-qase-test-cases.md": ["SPT-4880", "SPT-5391", "SPT-5378"] },
+  membership: {
+    "Memberships/K-pop Club Monthly Membership - QA City.md": ["TC-04 Enrich the saved K-pop Draft", "TC-05 Publish the supporting Event and attach the Level benefit"],
+    "Memberships/membership-benefit-seating-permissions-test-cases.md": [],
+  },
+  discount: {
+    "Discounts/discount-creation-qase-gap-analysis.md": [],
+    "Discounts/itemized-partial-apply-to-each-split-test-cases.md": [],
+  },
+  "ticket-credit": { "Ticket Credits/ticket-credits-page-qase-test-cases.md": [] },
+  package: { "Packages/Packages QA Library.md": ["Setup and proof"], "Exchanges/Discounted Package Exchange Scenario.md": ["Follow one order through each decision"] },
+  dashboard: {},
+};
+
+function noteHeadings(markdown: string) {
+  return [...markdown.matchAll(/^(#{1,6})[ \t]+([^\r\n]+)$/gm)];
+}
+
+function builderExcerpt(markdown: string, sections: string[]) {
+  if (!sections.length) return markdown.slice(0, 4800);
+  const headings = noteHeadings(markdown);
+  const excerpts = sections.flatMap((section) => {
+    const index = headings.findIndex((heading) => heading[2] === section || heading[2].startsWith(`${section}:`));
+    if (index < 0) return [];
+    const start = headings[index];
+    const end = headings.slice(index + 1).find((heading) => heading[1].length <= start[1].length)?.index;
+    return [markdown.slice(start.index, end).trim().slice(0, 5200)];
+  });
+  return excerpts.join("\n\n") || markdown.slice(0, 4800);
+}
 
 function searchable(text: string) {
   return ` ${text.toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\b([a-z]{4,})s\b/g, "$1").trim()} `;
@@ -43,15 +85,15 @@ async function readSection(vault: string, note: string, heading: string) {
   return lines.slice(start, end === -1 ? undefined : end).join("\n").trim();
 }
 
-async function readMatchingFeatures(vault: string, subject: string) {
-  if (!subject.trim()) return "";
+async function readMatchingFeatures(vault: string, subject: string, build: boolean) {
+  if (!subject.trim()) return [];
   const terms = searchable(subject);
   const [folders, index] = await Promise.all([
     readdir(/* turbopackIgnore: true */ resolve(vault, testCasesFolder), { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
       if (error.code === "ENOENT") return [];
       throw error;
     }),
-    readSection(vault, `${testCasesFolder}/Test Cases by Feature.md`, "## Feature Index"),
+    readSection(vault, libraryIndex, "## Feature Index"),
   ]);
   const matches = new Map<string, string>();
   for (const folder of folders.sort((a, b) => b.name.length - a.name.length)) {
@@ -68,21 +110,35 @@ async function readMatchingFeatures(vault: string, subject: string) {
     const library = await readNote(vault, libraryNote);
     const note = library ? libraryNote : indexedNote(index, name);
     const markdown = library || (note ? await readNote(vault, note) : "");
-    if (!markdown) return "";
-    const introduction = markdown.split(/^## Draft cases\s*$/m)[0].trim().slice(0, 2400);
+    if (!markdown) return [];
+    const introduction = markdown.split(/^## Draft cases\s*$/m)[0].trim().slice(0, build ? 6500 : 2400);
     const drafts = markdown.match(/^### TC-\d+:.+$/gm)?.slice(0, 5).join("\n") ?? "";
-    return [note, introduction, drafts].filter(Boolean).join("\n\n");
+    return [{ path: note, text: [introduction, drafts].filter(Boolean).join("\n\n") }];
   }));
-  return entries.filter(Boolean).join("\n\n");
+  return entries.flat();
 }
 
-export async function readScenarioKnowledge(vault: string, subject = "") {
-  const sections = await Promise.all([
-    readSection(vault, "00 Start Here/Showpass QA Handbook/13 Senior QA Integration Passes.md", "### Start with the setup and follow the records"),
-    readSection(vault, `${testCasesFolder}/Test Cases by Feature.md`, "## Connected feature journeys"),
-    readMatchingFeatures(vault, subject),
+export async function readScenarioKnowledge(vault: string, subject = "", build?: BuildPreset) {
+  const [handbookGuidance, journeys, matches, selected, buildStandard] = await Promise.all([
+    readSection(vault, handbook, "### Start with the setup and follow the records"),
+    readSection(vault, libraryIndex, "## Connected feature journeys"),
+    readMatchingFeatures(vault, subject, Boolean(build)),
+    Promise.all(Object.entries(build ? builderNotes[build] : {}).map(async ([name, sections]) => {
+      const path = `${testCasesFolder}/${name}`;
+      return { path, text: builderExcerpt(await readNote(vault, path), sections) };
+    })),
+    build ? readSection(vault, handbook, "### Build standard for /manage/") : "",
   ]);
-  const guidance = sections.filter(Boolean).join("\n\n");
-  if (!guidance) return "";
-  return `Showpass QA Master Handbook and Test Cases knowledge base. Use relevant journeys as leads. Verify applicability from the available source, assignment details and saved evidence.\n\n${guidance}`;
+  const notes = new Map(matches.map(({ path, text }) => [path, text]));
+  for (const { path, text } of selected) if (text) notes.set(path, text);
+  if (build && !notes.size && journeys) notes.set(libraryIndex, journeys);
+  const references = build ? [...new Set(Array.from(notes, ([path, text]) =>
+    noteHeadings(text).map((heading) => `${path}#${heading[2].trim()}`)).flat())] : [];
+  const guidance = [handbookGuidance, buildStandard, journeys, ...Array.from(notes, ([path, text]) => `${path}\n\n${text}`),
+    references.length ? `Exact test library references for the build plan:\n${references.join("\n")}` : ""]
+    .filter(Boolean).join("\n\n");
+  return {
+    context: guidance ? `Showpass QA Master Handbook and Test Cases knowledge base. Use relevant journeys as leads. Verify applicability from the available source, assignment details and saved evidence.\n\n${guidance}` : "",
+    references,
+  };
 }

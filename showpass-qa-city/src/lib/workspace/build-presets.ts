@@ -54,7 +54,7 @@ export const buildThemes = {
   edm: {
     label: "Music · Rave or EDM",
     pattern: /\b(raves?|edm|dj|electronic dance)\b/i,
-    defaults: "Plan real doors, set times, end time and any midnight boundary. Choose early and standard tiers or arrival times only where requested and supported. Products can use distinct merch editions or clothing sizes with separate stock.",
+    defaults: "Plan a credible EDM listing with genres, set and arrival details, and any midnight boundary. Give standard and premium tickets different behavior, such as early admission with its own scan window or a different eligible add-on. Connect the difference to a checkout or staff comparison. Products can use distinct merch editions or clothing sizes with separate stock and relevant fulfillment.",
   },
   "folk-festival": {
     label: "Music · Folk festival",
@@ -112,7 +112,7 @@ export const buildPresets = {
     label: "Event with tickets",
     workflow: "event-builder",
     summary: "A realistic Event with ticket options, capacity, sale timing and saved proof.",
-    defaults: "For a single-day General Admission scenario with open parameters, use the saved QA location, one local date, 7–10 p.m., and one 25.00 ticket with 30 spots in the verified venue currency. Add distinct tiers or experiences when useful to a standalone Event build. Keep the requested schedule, seating, admission, status and artwork scope.",
+    defaults: "Treat a short standalone Event request as a complete build. In a verified QA venue, choose realistic open details using a comparable event and a suitable saved location. Plan the listing, dated schedule, artwork, ticket options and access or fulfillment details together. Include exact saved proof for each date and ticket, including pricing cutoffs and seat allocations where applicable. Carry forward the user's schedule, seating, assets and status constraints.",
   },
   product: {
     label: "Product with variants",

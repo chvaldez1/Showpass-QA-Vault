@@ -1,11 +1,11 @@
 ---
 name: showpass-beef-up-event
-description: Build or enrich authorized test configurations across the Showpass Organizer Dashboard under /manage/. Use for Events, tickets, Products, Memberships, promotions, settings, and other scoped scenario setup. Verify saved configuration and report issues found during setup.
+description: Create complete, realistic Showpass Events from short prompts, or build and enrich authorized configurations for tickets, Products, Memberships, promotions, and other Organizer Dashboard scenarios. Verify the saved result.
 ---
 
 # Showpass Organizer Builder
 
-Turn a short request, category or agent-written case into actual saved Showpass setup. Keep the invocation `$showpass-beef-up-event` working for existing prompts. The workflow covers permitted Dashboard configuration. The user's preference is **create the scenario for me**: category first, realistic details, useful complications and connected application reach. Use the fewest records needed and enrich existing records in place. Test-case prerequisites take priority over optional complexity.
+Turn a short request, category or agent-written case into verified Showpass setup. A short Event creation prompt asks for a complete Event. Choose the ordinary details for an authorized QA scenario, run the applicable reviews within the same assignment, and carry it through the saved configuration. Use the fewest records needed and enrich existing records in place. Test-case prerequisites take priority over optional complexity.
 
 ## Choose the object and mode
 
@@ -19,13 +19,15 @@ Turn a short request, category or agent-written case into actual saved Showpass 
 
 Create mode saves new records. Enrich mode compares the target's saved state with the requested story and fills useful gaps without duplicating records. A request such as “set up a promotion” or “configure Organization contact settings” starts on its owning Dashboard page. Use [Organizer Tester](<../showpass-organizer-tester/SKILL.md>) when the requested result is a behavior or UX assessment. Drafting cases or editing this skill does not authorize live setup. A pasted link is context until the user asks for live creation, changes or inspection; examples supplied for a skill update do not authorize changing those live records.
 
+For a request to refresh or inspect saved settings, use the Organizer Tester's read-only path and report the current values.
+
 ## Context and authority
 
 Use the QA Vault repository that contains this skill. Read its current `AGENTS.md`, canonical quality standard and Handbook index. Load only the Handbook chapters needed for the selected features. Use the Vault's `01 Repositories/Backend - web-app.md` and `01 Repositories/Frontend - showpass-frontend.md` to locate source for the requested setup. Verify behavior and field rules in the backend and locate the actual controls and entry points in the frontend. Trace only the fields and relationships being configured.
 
 Use the matching Codex in-app browser and its currently documented tools; no desktop apps or external/headless browsers. Use available dedicated integrations when sufficient. Missing access is a specific blocker, not permission to change clients or bypass normal controls.
 
-**Admin access requires explicit user permission, including read-only inspection.** Do not open Django Admin, Dashboard Admin tools or Admin-only records/endpoints to confirm readiness unless the user specifically permits that access. An existing login, pasted Admin link or request to create/test a scenario does not grant it. Do not bypass this boundary through an API or another client. Admin inspection permission does not authorize changes.
+Verify readiness through the authorized Organizer Dashboard. The Vault's Admin access ban applies even to read-only checks. Ask for a specific saved value if it is essential and the authorized controls cannot establish it.
 
 A request to create or beef up a named offering or prepare a named test scenario authorizes its necessary owned configuration and compatible supporting records within the user's environment, Organization and test-data scope. Reuse that authorization; do not ask separately for every prerequisite record. Plan-only remains plan-only. Changing this skill does not itself authorize executing a linked case or creating its data.
 
@@ -46,15 +48,17 @@ Name the exact records and fields you will reopen to verify. State what changes 
 
 Confirm target host, Organization, target record type/ID or creation destination and editing access once. Use the established authorized session/destination rather than asking for them again; do not assume a previous task's Organization owns a new case. Infer the category from the request, case and saved offering. Ask only for a genuinely missing target or decision that materially blocks safe work.
 
-**Readiness comes before creating/updating scenario data and is a question for the user by default.** Derive a short checklist from the selected case and current source, then ask whether the exact required flags/modules, employee permissions and relevant test payment/fee conditions are enabled or ready for the confirmed Venue. Ask for ON/OFF/unknown or equivalent clear answers, bundled once; reuse answers already provided for this scope. Do not say “all flags are enabled,” infer saved values from source or inspect Admin to answer the question yourself.
+Before a dependent write, use existing same-scope answers and verified Dashboard controls to establish required access and feature readiness. A usable capability can establish readiness for the scoped operation without establishing the underlying flag or full permission set. Ask only when a required capability or decision is still missing. Bundle those blockers once and continue independent work. Payment and fee readiness matters when the intended setup depends on it.
 
-Record user confirmations as **user-confirmed**, separate from values verified through authorized Dashboard controls. Unknown/unsuitable prerequisites block dependent creation or testing; explain the exact gap and continue only independent authorized work. If a necessary Admin read remains, ask for permission naming the specific page/record and purpose, then wait. Do not change shared flags, permissions, fees or gateways to resolve readiness without the corresponding explicit authorization.
+Record user confirmations separately from Dashboard evidence. When a prerequisite is unsuitable, report exactly what it prevents and carry on with the authorized work that can still be completed. Changes to shared flags, permissions, fees or gateways require their own authorization.
 
 For an existing offering, enrich it in place after recording its baseline. For creation, use the supported workflow and requested status. Choose a concise story: who buys, what they receive, when they may use it, what staff must fulfill and which complications matter. Find and update the existing canonical note for this request before creating another. On reruns, verify existing IDs before creating replacements.
 
 ## 2. Plan a reusable setup
 
-For an open-ended build, choose realistic values and connected settings that give the next tester a specific behavior to exercise. Name the buyer or staff job, the exact values and combinations you will save, and which settings, limits or relationships make the outcome possible. A club Membership might give its two Levels meaningful differences in benefits and collect a relevant Member question. A Product might have variants with different stock and purchase limits. A promotion might have a defined audience, valid dates and item eligibility. Reuse compatible records and keep the record count small while giving the scenario useful behavior.
+Every Builder assignment under `/manage/` follows the [Handbook build standard](<../../../00 Start Here/Showpass QA Handbook/13 Senior QA Integration Passes.md#build-standard-for-manage>). Begin with the user’s current screen, saved setup, and relevant cases under `03 Test Cases`. Name what each case contributes to the configuration or comparison. Check the owning feature note and record the gap when the library lacks an exact case.
+
+For an open-ended build, deliver a complete offering for the theme. Select connected settings that give the next tester at least two meaningfully different outcomes. Record the exact values, applicable fields left inherited or blank, the reason, and the saved proof. Roles review the proposed journey and comparison before live work. A club Membership can give its Levels different benefits and collect a relevant Member answer. A Product can vary by stock, purchase limits and pickup. A promotion can have eligible and excluded items and an expiry that affects checkout. Reuse compatible records and keep the record count small while giving the scenario useful behavior. A first save counts as progress. Call the build complete when the selected settings and relationships survive fresh readback.
 
 For a targeted change, configure the requested fields on their owning screen. For Organization contact settings, for example, verify the agreed values in the contact section and record where they are used. Follow an explicit smoke-test scope or other constraint as written.
 
@@ -77,7 +81,6 @@ Account for presentation, sellable options, forms, eligibility/benefits, promoti
 - For asynchronous search, wait for and read the exact matching result, including record identity, Organization and relevant Event/season dates, before selecting. A typed query or first stale option is not selection proof.
 - **Continue/Done may only update the parent form.** Save the owning page too. Wait for its actual completion signal and ready state before navigating/reloading; a still-visible row does not prove a pending save finished. Record immediate saves separately: discarding a dialog may not reverse them.
 - Avoid restarting after an interruption. Re-establish the current tab, saved state and existing IDs first. Before retrying a create/save, check whether it already succeeded. Correct a known validation problem and verify the resulting save; do not repeat an ambiguous money-, access- or Inventory-changing action blindly.
-- Leave Event artwork for the user. Focus on the requested saved configuration and its evidence.
 
 ## 4. Verify the selected setup, then stop
 

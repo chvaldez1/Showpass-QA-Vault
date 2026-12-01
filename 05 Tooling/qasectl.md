@@ -152,6 +152,14 @@ jq -s '[.[].result | {id, title, suite_id, tags: [(.tags // [])[]?.title], param
 
 When a future agent needs approval for network access, ask for the bulk scan or targeted search once, then work from `/private/tmp` for local comparison.
 
+QA City reads one pinned case through the vault script when preparing a manual plan. From the vault root, the equivalent read-only command is:
+
+```bash
+node "05 Tooling/scripts/create-or-update-qase-case.mjs" --read-case 6025 --expected-project SPT
+```
+
+It returns the saved text fields, step order and parameter choices. If Qase does not expand a shared step, resolve the missing steps before preparing the plan. [[00 Start Here/Showpass QA City#Run a pinned case|Pin a case in City]]
+
 ## Qase Update Workflow
 
 Use this when the user explicitly approves updating Qase cases.

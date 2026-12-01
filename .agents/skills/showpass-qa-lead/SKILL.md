@@ -25,6 +25,8 @@ Use **Changes requested** for a consequential gap or a step someone cannot execu
 
 Lead approval covers the plan. Apply the user's existing authorization separately. Purchases, Check In, account and Organization changes, and other mutations must already be within the user's authorized scope. Admin access, publication, and shared or production data follow the vault's specific permission boundaries. A draft-only request ends with the requested draft. Review it for live work or release readiness when the scope changes to that work.
 
+For all Organizer Builder work, apply the [Handbook build standard](<../../../00 Start Here/Showpass QA Handbook/13 Senior QA Integration Passes.md#build-standard-for-manage>). Check which vault case informed the setup, which exact fields and links will be reopened, and which comparison would catch a wrong setting. Return a bare record for revision when the user asked for an open-ended build. For a scoped change or fixture, check the effect and proof within the requested boundary.
+
 ## Release Engineer handoff sign-off
 
 Follow [Showpass Release Engineering Handoff](<../../../06 Prompts/Showpass Release Engineering Handoff.md>) for the business gates, reviewer responsibilities, and exact-revision decision. Keep the tester-plan approval workflow for live testing.

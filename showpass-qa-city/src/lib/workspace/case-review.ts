@@ -111,14 +111,15 @@ const caseCopyReviewSchema = z.object({
   edits: z.array(copyEdit.extend({ severity: z.enum(["required", "optional"]) })),
 });
 
+export const caseFieldLabel = /^\*\*(Title|Description|Preconditions|Postconditions|Steps|Step Action|Data|Expected Results?|Parameters|Tags|Priority):\*\*/i;
+
 function readerFields(section: string) {
-  const fieldLabel = /^\*\*(Title|Description|Preconditions|Postconditions|Steps|Step Action|Data|Expected Results?|Parameters|Tags|Priority):\*\*/i;
   const lines = section.trim().split("\n");
-  if (!lines.some((line) => fieldLabel.test(line))) return section.trim();
+  if (!lines.some((line) => caseFieldLabel.test(line))) return section.trim();
   let inField = false;
   return lines.filter((line, index) => {
     if (index === 0 && /^(?:#{1,6} )?(?:(?:TC-|SPT-)\d+|Test Case \d+):/.test(line)) return true;
-    if (fieldLabel.test(line) || /^\| Step Action \| Data \| Expected Result \|/.test(line)) inField = true;
+    if (caseFieldLabel.test(line) || /^\| Step Action \| Data \| Expected Result \|/.test(line)) inField = true;
     else if (/^\*\*[^*]+:\*\*|^#{1,3} /.test(line)) inField = false;
     return inField;
   }).join("\n").trim();

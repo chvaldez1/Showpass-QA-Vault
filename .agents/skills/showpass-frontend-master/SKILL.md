@@ -5,6 +5,10 @@ description: Trace Showpass frontend entry points, client inputs, visible states
 
 # Showpass Frontend Master
 
+## Review a UX/UI design
+
+For the [QA City design workflow](<../../../00 Start Here/Showpass QA City.md#uxui-designer>), give the [UX/UI Designer](../showpass-ux-ui-designer/SKILL.md) the current entry points, shared components or design tokens, supported clients, and client constraints that shape the journey. Review the exact proposal and acceptance checks for feasibility, shared-client effects, and state or recovery gaps. Cite the source revision and distinguish verified behavior from proposed behavior. Send the findings to the Designer to reconcile with the affected QA testers’ feedback.
+
 ## Challenge a manual case draft
 
 For [QA City’s written-case review](<../../../00 Start Here/Showpass QA City.md#draft-test-cases-with-review>), trace the visible control through the client request and the final screen or delivery handoff. Compare the field and value the client actually sends, including omission or defaults where relevant, with the Backend Master’s rule. Look for a reachable path where the UI appears successful while the wrong record, recipient or state could satisfy the draft. Cite the revision and lines establishing the caller, label or recovery path. Identify what is inferred and what the available excerpts leave unknown.

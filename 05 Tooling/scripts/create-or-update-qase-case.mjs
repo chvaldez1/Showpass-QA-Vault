@@ -22,6 +22,7 @@ function usage() {
   node "05 Tooling/scripts/create-or-update-qase-case.mjs" --batch-plan <path> --apply
   node "05 Tooling/scripts/create-or-update-qase-case.mjs" --suite-id <id> --case-file <path> --case-number <n> --update <case-id> --parameters-file <path> --dry-run
   node "05 Tooling/scripts/create-or-update-qase-case.mjs" --verify <case-id>
+  node "05 Tooling/scripts/create-or-update-qase-case.mjs" --read-case <case-id> --expected-project <project-code>
   node "05 Tooling/scripts/create-or-update-qase-case.mjs" --delete <case-id> --apply
   node "05 Tooling/scripts/create-or-update-qase-case.mjs" --suite-info <suite-id>
 
@@ -694,6 +695,34 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
     usage();
+    return;
+  }
+
+  if (Object.hasOwn(args, "read-case")) {
+    if (Object.keys(args).some((key) => !["read-case", "expected-project"].includes(key))) {
+      throw new Error("Use --read-case on its own or with --expected-project.");
+    }
+    const id = args["read-case"];
+    if (!/^[1-9]\d{0,8}$/.test(id)) throw new Error("Use a numeric Qase case ID.");
+    const { project } = requireQaseEnv();
+    if (args["expected-project"] && args["expected-project"] !== project) {
+      throw new Error(`Qase is configured for ${project}, expected ${args["expected-project"]}.`);
+    }
+    const { body } = await qaseRequest(`/case/{project}/${id}`);
+    const { result } = body;
+    if (!result || result.id !== Number(id)) throw new Error("Qase did not return the requested case.");
+    const steps = (items) => (items ?? []).map((step) => ({
+      action: step.action,
+      data: step.data,
+      expected_result: step.expected_result,
+      ...(step.steps?.length ? { steps: steps(step.steps) } : {}),
+      ...(step.shared_step_hash && !step.steps?.length ? { unexpanded_shared_step: true } : {}),
+    }));
+    console.log(JSON.stringify({
+      project, id: result.id, title: result.title, updated_at: result.updated_at,
+      description: result.description, preconditions: result.preconditions, postconditions: result.postconditions,
+      parameters: result.parameters, params: result.params, steps: steps(result.steps),
+    }));
     return;
   }
 

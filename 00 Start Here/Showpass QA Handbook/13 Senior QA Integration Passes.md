@@ -43,6 +43,18 @@ If a promise or policy is unknown, name it precisely and resolve it before claim
 
 [[03 Test Cases/Exchanges/Discounted Package Exchange Scenario|Work through the discounted Package from Organizer build to exchange]].
 
+### Build standard for /manage/
+
+Apply this standard to every Organizer Builder assignment. Start from the user's current screen and saved records. Use the [[03 Test Cases/Test Cases by Feature|test library]] to find the owning feature and a related case that supplies setup or a comparison. Name how the case changes the plan. If the closest case leaves a gap, state which behavior still needs source or live verification.
+
+| Before review | What the Builder puts in the plan |
+| --- | --- |
+| Configuration | Each owning Dashboard screen, the exact fields and values, existing and new records, and the values or relationships to reopen. Account for applicable listing, sales, access, timing, forms, fulfillment and downstream fields. Name the reason for deliberate blanks, inheritance and blockers. |
+| Comparison | For an open-ended build, choose at least two different outcomes that follow from the saved rules. For a scoped change, use the relevant before/after state, protected control or dependent result within the requested scope. |
+| Connected journey | The next actor, exact starting record and action, expected result, and what should differ in the comparison. Keep execution with that actor under its own approval. |
+
+For an open-ended Event, connect a complete listing and distinct ticket behavior to another feature such as an Order form, scoped promotion or admission rule. For a Product, connect a variant, stock or limit to its sales and fulfillment path. For a Membership, connect Levels, eligibility and entitlement. For Discounts, Packages and Ticket Credits, name the affected and unaffected items and the resulting basket or fulfillment behavior. For other Dashboard settings, identify who sees or consumes the saved rule. A first save is progress. Finish at fresh saved proof of the agreed configuration and report any missing part as incomplete.
+
 ### Discover how Customers actually buy
 
 Before inventing a launch matrix, study the Organizer's real offering and approved evidence from a comparable sale: aggregate item combinations and quantities, delivery choices and geography, guest/account mix, entry clients, incomplete checkout stages, support incidents, post-purchase information completion, and adjustment requests. Ask the Organizer/support team what Customers try to do that the basic journey misses. Do not access production analytics or Customer records without authorization; use anonymized aggregates or a supplied sample. Record evidence period, sample limits, and what is still a hypothesis.

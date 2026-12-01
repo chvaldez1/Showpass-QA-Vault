@@ -171,6 +171,7 @@ The QA Lead and Qase Police marked all 12 written drafts **Ready to use**. Case-
 - **Organizations**
   - [[03 Test Cases/Organizations/organization-settings-qase-test-cases|Organization Settings — Qase-Ready Cases]]
   - [[03 Test Cases/Organizations/organization-registration-qase-gap-analysis|Organization Registration — Qase-Ready Cases]]
+  - [[03 Test Cases/Organizations/Bandsintown Integration Test Cases|Bandsintown Integration Test Cases]]
 - **Packages**
   - [[03 Test Cases/Packages/Packages QA Library|Setup, cases and related features]]
 - **Payments**

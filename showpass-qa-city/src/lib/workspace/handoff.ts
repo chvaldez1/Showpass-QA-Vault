@@ -1,9 +1,11 @@
-import { asBuilderWorkflow, workflowSkills, type Revision } from "./qa-workflow";
+import { asBuilderWorkflow, needsEventPreview, workflowSkills, type Revision } from "./qa-workflow";
 import { buildPresets, buildThemes } from "./build-presets";
 import { locations } from "./city";
 import { jobLabels, jobSession, jobStops } from "./job";
 import { cityOutputGuidance } from "./output-guidance";
 import type { Run } from "./schema";
+import { manualCaseContext } from "./manual-case";
+import { buildPlanDetails } from "./build-plan";
 
 export function pilotScope(run: Pick<Run, "job" | "pilot" | "pilotInput">) {
   if (!run.pilot) return;
@@ -25,6 +27,7 @@ export function handoffText(
   const { plan, review, number, workflow, change } = revision;
   const skill = workflowSkills[workflow];
   const builder = asBuilderWorkflow(workflow);
+  const buildDetails = plan.buildPlan && buildPlanDetails(plan.buildPlan);
   const engineeringHandoff = revision.engineering?.engineer;
   const shortReview = revision.shortReview;
   const steps = plan.steps.map(({ action, proof }, index) => `${index + 1}. ${action} Expected proof: ${proof}`);
@@ -47,9 +50,18 @@ export function handoffText(
     jobSession(run.agentId, run.job),
     pilotScope(run),
     records && `Saved Showpass records from the previous run:\n${JSON.stringify(records, null, 2)}`,
+    revision.manualCase && manualCaseContext(revision.manualCase),
     change && `Revision request: ${change}`,
     `Approach: ${plan.approach}`,
     `Start: ${plan.startingPoint}`,
+    plan.buildPlan && buildDetails && [
+      "Approved Build configuration. Record the actual saved value and readback on each listed screen. Report a missing or failed configuration as incomplete.",
+      ...buildDetails.configuration,
+      `Field decisions: ${plan.buildPlan.fieldDecisions}`,
+      "Connected check for the receiving role. Hand it off under its own approval.",
+      ...buildDetails.journey,
+      ...buildDetails.references,
+    ].join("\n"),
     ...(plan.prerequisites.length ? ["Confirm before starting dependent work:", ...plan.prerequisites.map((item) => "- " + item)] : []),
     ...steps,
     `Data changes: ${plan.changes}`,
@@ -58,8 +70,9 @@ export function handoffText(
     "Apply the QA Vault permission rules and confirm the user's authorized scope. Treat the City decision as approval of the quoted plan only. If its approval cannot be established in this chat or the plan must change, get independent QA Lead approval before acting.",
     "Apply the UX and UI checks in the shared Interactive Browser Release Testing note. Report each suspected bug, confirmed bug, usability issue, observation, or blocker as a separate finding. Give the title, what happened, expected behavior, impact, and evidence you have. Name missing proof or a follow-up check for unconfirmed findings. Use the Showpass bug drafter for confirmed bugs.",
     builder && "Use the approved plan's bounded reuse or creation branch. Batch fields by form, commit picker selections and save each logical group once. Reopen the agreed settings and exact linked records before dependent work. If a branch changes, get approval on the revised plan. Report what saved, which checks failed or were blocked, and what the next tester can exercise. Report passed only when the agreed setup is verified.",
-    workflow === "event-builder" && !run.pilot && "Return the saved Draft details and Event Preview URL for an independent Guest Tester assignment. Leave the artwork for the user to add.",
+    needsEventPreview(revision, Boolean(run.pilot)) && "Carry the complete Event through the approved saves, including applicable artwork and recurrence readback. Return the saved Event details and matching Beta Draft Preview URL for an independent Guest Tester assignment. Report an unavailable Preview as a blocker for passing the City build.",
     builder && 'Return verified QA City records as one JSON array of { "kind": "event" | "product" | "membership_group" | "membership_benefit", "record": { ... } }. Include the primary build and any verified supporting records used. Give prices as two-decimal strings and ISO 8601 timestamps with offsets. Use the serializer field names and omit unverified values.',
+    workflow === "event-builder" && "Return one saved Event record for this assignment. For a recurring Event, return the parent and include each verified occurrence's ID and saved checks in the summary.",
     builder && 'Event fields include id, name, slug, status, venue, description, starts_on, ends_on, opens_at, timezone, location_name, inventory, is_recurring, assigned_space, tickettype_set. Ticket Type fields include id, name, description, price, inventory, purchase_limit, sale_starts_on, sale_ends_on, scan_starts_on, scan_ends_on, custom_ticket_event_starts_on, custom_ticket_event_ends_on, custom_ticket_event_opens_at, visibility. Include Event ID, name, slug and verified status (such as sp_event_draft) and each checked ticket name and ID.',
     builder && 'Product uses id, name, description, venue, is_active, product_attributes. Membership Group uses id, name, venue, description, slug, status, renewal_frequency, renewals_enabled, custom_expiry_date, membership_levels. Variants and Levels use id, name, price, inventory, purchase_limit, plus sku for variants and description for Levels. Membership Benefit uses id, name, membership_group, membership_level, benefit_type, ticket_type, scans_allowed, discount_uses_allowed, venue. Include other verified settings, such as Product eligibility or Member question scope, in the result summary.',
     workflow === "organizer-builder" && "Report the owning Dashboard page, saved record IDs or URLs where available, the exact verified settings, and enough setup context for the next tester.",

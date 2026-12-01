@@ -23,6 +23,7 @@ import { isMatchingBetaPreview, matchesBuild } from "./builder-result";
 import type { DraftExecutionResult } from "./event-draft";
 import {
   asBuilderWorkflow, browserResultSchema, builderSourceReviewsSchema, canReviewBuilderSources, getPlanReviewMode, getQaWorkflow, isPlanReviewReady, planStageSchemas, shortReviewSchema,
+  needsEventPreview,
   type LeadDecision, type Revision,
 } from "./qa-workflow";
 import {
@@ -433,6 +434,7 @@ export function saveBrowserResult(id: string, number: number, values: Run["brows
     }
 
     const eventBuild = run.revision.workflow === "event-builder";
+    const eventPreview = needsEventPreview(run.revision, Boolean(run.pilot));
     const offeringBuild = run.revision.workflow === "offering-builder";
     const completed = browserResult.outcome === "passed";
     if (run.job && run.revision.job !== run.job) throw new Error("Record the result for the approved job.");
@@ -442,10 +444,13 @@ export function saveBrowserResult(id: string, number: number, values: Run["brows
 
     if (completed && eventBuild) {
       const records = browserResult.records?.filter((entry) => entry.kind === "event");
-      if (records?.length !== 1 || !records[0].record.tickettype_set?.length) {
-        throw new Error("Add one saved Event with its ticket types.");
+      if (records?.length !== 1) {
+        throw new Error("Add one saved Event for this assignment.");
       }
-      if (!run.pilot && !isMatchingBetaPreview(browserResult.preview, records[0].record.slug)) {
+      if ((eventPreview || run.pilot) && !records[0].record.tickettype_set?.length) {
+        throw new Error("Add the Event's saved ticket types.");
+      }
+      if (eventPreview && !isMatchingBetaPreview(browserResult.preview, records[0].record.slug)) {
         throw new Error("Enter the beta Preview URL for the saved Event’s slug.");
       }
     }
@@ -467,7 +472,7 @@ export function saveBrowserResult(id: string, number: number, values: Run["brows
     if (run.pilot && completed) {
       const followUp = nextPilotRun(run, browserResult);
       if (followUp) runs.unshift(followUp);
-    } else if (eventBuild && completed) {
+    } else if (eventPreview && completed) {
       runs.unshift({
         id: crypto.randomUUID(),
         agentId: "public-tester",

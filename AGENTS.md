@@ -52,7 +52,7 @@ For a scenario build, start with what the next tester needs to exercise. Use sav
 
 ### Admin Access And Readiness Checks
 
-- Obtain explicit permission before accessing any Showpass Admin page, tool, record, or endpoint, including read-only access. This applies to Django Admin and Dashboard Admin tools. An existing login, link, API route, or test prerequisite does not grant access. Name the page or record and purpose when asking. Permission to inspect Admin does not authorize a save, flag change, gateway change, or other mutation. Stop if permission is absent or withdrawn.
+- Never access Showpass Admin. This standing ban includes Django Admin, Dashboard Admin tools, and Admin-only records and endpoints in every environment. It applies to browsing, API access, reads, and writes. Do not ask for one-time exceptions or delegate Admin access to another agent. If a check requires Admin, ask the user for the specific saved value or result and continue work that uses authorized Organizer Dashboard controls or local source.
 - Before creating or updating scenario data, verify the intended environment and Organization/Venue in the authorized Dashboard. Ask the user about missing required flags, modules, permissions, and payment or fee setup. Bundle exact settings and accept ON, OFF, or unknown. Reuse same-scope answers and distinguish user confirmation from agent verification.
 - An unknown or unsuitable prerequisite blocks only the work that needs it. Explain the gap and continue independent authorized work. Do not assume a saved value from a default, relax the case silently, or change shared settings to make a scenario fit.
 
@@ -121,7 +121,7 @@ Trace the backend first for behavior. Use frontend evidence for how people reach
 
 Include a compact lookup table near the top of each investigation and the useful details in the reply. Name the Venue and Venue ID, the Customer name/email/ID if needed for lookup, Event/date, purchased or exchanged items with quantities and IDs, original order reference and items, and replacement basket/invoice/credit IDs where relevant. Read relevant captured values even when tags are empty. Label information as not captured, redacted, not applicable, or blocked by named access. Use narrow, permitted read-only correlation and omit credentials and barcodes.
 
-Keep original and replacement records distinct. Verify and label the lookup type for each ID and destination. An **Invoice item ID** identifies one order line. If its parent is unverified, write **Invoice ID unknown**. For a permitted Admin lookup, send an Invoice ID to Invoices and an Invoice item ID to Invoice items. Find a parent invoice through the item's **Invoice** field. Searching under the wrong record type does not prove a record was deleted.
+Keep original and replacement records distinct. Verify and label the lookup type for each ID and destination. An **Invoice item ID** identifies one order line. If its parent is unverified, write **Invoice ID unknown**. If the user needs to perform an Admin lookup, give them the **Invoices** destination for an Invoice ID and **Invoice items** for an Invoice item ID. The item's **Invoice** field identifies the parent. Searching under the wrong record type does not prove a record was deleted.
 
 ## Vault Handshake
 

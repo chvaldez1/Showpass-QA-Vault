@@ -21,9 +21,10 @@ const pilotFields = {
   "accept-transfer": [{ name: "accepted", label: "Tickets accepted and found in Account", count: true }],
 } satisfies Record<string, { name: string; label: string; count?: boolean }[]>;
 
-export function BrowserResultForm({ result, workflow, pilotJob, pending, onSubmit }: {
+export function BrowserResultForm({ result, workflow, eventPreview, pilotJob, pending, onSubmit }: {
   result: Run["browserResult"];
   workflow: NonNullable<Run["workflow"]>;
+  eventPreview: boolean;
   pilotJob?: QaJob;
   pending: boolean;
   onSubmit: (outcome: Outcome, fields: FormData, findings: BrowserFinding[]) => void;
@@ -100,7 +101,7 @@ export function BrowserResultForm({ result, workflow, pilotJob, pending, onSubmi
       <FormField testId="run-result-summary" label="What happened?" error={summaryError}>
         {(field) => <Textarea {...field} ref={summaryRef} name="summary" maxLength={browserResultSchema.shape.summary.maxLength ?? undefined} rows={3} defaultValue={result?.summary} onChange={() => setSummaryError("")} placeholder="What worked, any issues, and the evidence or report link" required />}
       </FormField>
-      {workflow === "event-builder" && !pilotJob && (
+      {eventPreview && (
         <FormField testId="run-result-preview" label="Beta Event Preview URL">
           {(field) => <Input {...field} name="preview" type="url" maxLength={1000} defaultValue={result?.preview} />}
         </FormField>

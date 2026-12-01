@@ -23,6 +23,19 @@ Start in **Organizer Builder** when the request is to design or prepare an Event
 
 For **Draft test cases with review**, include those relationships and state variations in the assignment. Have the test and review roles follow the affected records across the relevant features. Include a clean result and any material negative or recovery branch. [[03 Test Cases/Exchanges/Discounted Package Exchange Scenario|Worked Event build and Package exchange]] · [[06 Prompts/Showpass QA Test Case Generator#Discover and prioritize cases|Case generator guidance]]
 
+### Run a pinned case
+
+Create a manual tester assignment under **Runs**. For a saved Qase case, use `SPT-6025 PerTicket` as the title or enter the following in **Instructions**.
+
+```text
+Case: SPT-6025
+Variant: QuestionScope=PerTicket
+```
+
+For a standalone vault draft, use `Case:` followed by the exact wikilink to its case heading. Use a case with Title, Preconditions, and a populated Step Action / Data / Expected Result table. For a case with multiple parameters, put each `Variant: Name=Value` on its own line. Use one assignment for each combination you intend to run. A case without parameters needs only the case reference.
+
+Select **Prepare plan** and confirm **Pinned manual case** shows the requested variant. Expand **Saved case fields** to compare the inputs and expected results against the plan. The revision keeps that snapshot for Engineering, QA Lead review, and the execution handoff. Use a new plan revision to refresh changed case fields and a separate assignment for another variant. For a blocked case, record the missing role, setup, access or step instead of counting a substitute as the same run. [[06 Prompts/Interactive Browser Release Testing#Run a named Qase case|Named case workflow]]
+
 ## UI
 
 Select a building on the **City map** to see its open assignments, blockers, and next actions. Review queues show tester plans waiting for each review role. Open a queue item to work on its current revision. **Runs** holds the full assignment history, and **Releases** holds candidate reviews. [[showpass-qa-city/README|City app setup and capabilities]]
@@ -52,6 +65,7 @@ Delegate the review to a separate agent before delivering the result. For an ans
 | “What could go wrong if we make Kiosk mode editable in Admin?” | **Backend Master** traces the setting, permissions, saved behavior, and downstream effects. Use **Frontend Master** where the answer depends on what staff or customers see on a device, including when it picks up the change. Give the concrete failure scenarios and their impact in chat, with any unverified behavior identified. |
 | “Why does this work for one Organization but fail for another?” | **Regression Investigator** compares the records, settings, and code. |
 | “Can you try it?” | Start with **Customer Tester** for signed-in public or Account work, **Guest Tester** for signed-out public work, **Organizer Tester** for the Organizer Dashboard, or **Box Office Tester** for staff operations. The owner uses the shared **Browser QA** workflow for live checks. |
+| “Can you design or improve this screen or flow?” | **UX/UI Designer** owns the design proposal and works with **Frontend Master** and the QA testers for every affected journey. See [[#UX/UI Designer]]. |
 | “Generate test cases for customer emails in their selected language. Test the customer and venue sides.” | **Customer Tester** owns customer-triggered email cases. **Organizer Tester** traces the saved Venue language, fallback and Organizer-triggered sends. Add **Box Office Tester** or **Guest Tester** when their supported entry points affect the requested outcome. Both Masters verify what controls the language for each in-scope send. The QA Lead sends back cases that omit a required saved value or could pass using the wrong language rule. |
 | “Are we ready to release this?” | **Release Engineer** scopes the review and applies the shared review policy. **QA Lead** independently reviews the exact handoff. |
 
@@ -80,6 +94,7 @@ For the vault-owned roles below, open the QA Vault as the Codex project and use 
 | Release Engineer | `$showpass-release-engineer` · [Skill file](../.agents/skills/showpass-release-engineer/SKILL.md) | Review business risks and assemble the engineering handoff. |
 | Backend Master | `$showpass-backend-master` · [Skill file](../.agents/skills/showpass-backend-master/SKILL.md) | Trace backend rules, permissions, and saved outcomes for the reviewed revision. |
 | Frontend Master | `$showpass-frontend-master` · [Skill file](../.agents/skills/showpass-frontend-master/SKILL.md) | Trace frontend entry points, shared clients, visible behavior, and recovery. |
+| UX/UI Designer | `$showpass-ux-ui-designer` · [Skill file](../.agents/skills/showpass-ux-ui-designer/SKILL.md) | Design or review Showpass screens and journeys with Frontend Master and the QA testers who own those journeys. |
 | Browser QA | `$showpass-qa-tester` · [Skill file](../.agents/skills/showpass-qa-tester/SKILL.md) | Run exploratory checks, focused smoke tests, and regressions in the Codex browser. |
 | Qase Police | `$qase-police` · [Skill file](../.agents/skills/qase-police/SKILL.md) | Review manual Qase drafts for reusable setup, independently checkable results, and clear steps. |
 | Bug Drafter | `$showpass-bug-drafter` · [Skill file](../.agents/skills/showpass-bug-drafter/SKILL.md) | Turn a verified finding into a copy-ready Jira draft. |
@@ -101,6 +116,15 @@ Find reusable vault procedures in [[00 Start Here/QA Operating Workflow|QA Opera
 City lists **Organizer Tester** and **Organizer Builder** separately. Both can work on the same Dashboard page. “Test Organization contact settings” goes to the Tester. “Configure Organization contact settings for this scenario” goes to the Builder. The Builder can also use the specialized Event or Offering workflows when they fit the assignment. The user's permission and the selected Organization determine which controls either agent can use.
 
 The **QA Lead**, **Release Engineer**, **Backend Master**, and **Frontend Master** are review roles. The Masters use the [[01 Repositories/Backend - web-app|backend]] and [[01 Repositories/Frontend - showpass-frontend|frontend]] references to locate evidence for the exact scope.
+
+### UX/UI Designer
+
+In Codex, invoke `$showpass-ux-ui-designer` with the screen or flow, who uses it, and what they need to accomplish. The Designer owns the proposed experience and its revisions. For every design assignment, bring in **Frontend Master** and the QA tester for each affected journey in separate review contexts.
+
+- **Frontend Master** checks the current routes, shared components, and supported clients, then reviews whether the proposal can be implemented and which other screens it could affect.
+- **Guest Tester**, **Customer Tester**, **Organizer Tester**, or **Box Office Tester** checks the experience from the affected actor’s starting screen. Each tester identifies where the actor could get stuck and what visible result would prove that the proposed design works. Include both sides when the flow crosses roles.
+
+Send Frontend Master and every affected tester the same revised proposal and observable acceptance checks. Record their feedback, resulting changes, and pending input in the existing work note. The Designer hands the proposal to Frontend Master and each tester gets the checks they own. The testers own any live verification through [[#Tester ownership and progress]].
 
 ### Qase Police
 
@@ -141,11 +165,15 @@ For manual tester and builder plans, City uses the local Codex App Server and th
 
 For an open-ended build anywhere under `/manage/`, the Builder plans realistic values and settings that give the next tester specific behavior to exercise. A club Membership could have two Levels with different access and a relevant Member question. A Product could have variants with different inventory and pickup choices. A request to configure Organization contact settings stays on the contact section and proves the exact saved values. The Builder reopens the agreed settings and relationships, records any missing proof, and carries verified fields and IDs forward using backend names.
 
+Every Builder plan includes the exact configuration and saved proof, applicable field decisions, a comparison, and a downstream handoff grounded in the test library. Reviewers return incomplete proposals for revision. **Single-day** describes the Event schedule. **Draft** describes its status. The build still follows the same standard. [[00 Start Here/Showpass QA Handbook/13 Senior QA Integration Passes#Build standard for /manage/|Builder completion standard]]
+
 The **Build preset** selects defaults for Events, Products, Memberships, discounts, Ticket Credits, Packages, and other Dashboard setup. **Scenario theme** supplies relevant Sports, Music, Comedy, Seasonal, or Comic Con context for any of those builds. City can infer both from the request and accepts a manual selection. A Product build can use theme-specific variants with distinct SKUs, prices, stock, purchase limits, eligibility, and fulfillment.
+
+A short Event prompt such as “Create a three-day recurring hockey event here” starts a complete build. The Organizer Builder fills in ordinary QA choices using a comparable real listing and a suitable location. The same assignment covers the saved listing, schedule, artwork where available and authorized, tickets, and applicable seating or entry settings. The Builder runs the relevant reviews and asks the user only for essential information or authorization. A complete QA Event can stay Draft. [Event Builder guide](../.agents/skills/showpass-beef-up-event/references/events.md#build-a-complete-event-from-a-short-prompt)
 
 City uses the saved QA venue and suggests reusable verified builds in that venue. The Builder plans any required supporting records and explicit beta publication together with the primary setup. In full review, both Masters can start from the same scoped Builder plan before the Release Engineer prepares the handoff for QA Lead sign-off. [[showpass-qa-city/README|City setup and review]] · [[06 Prompts/Showpass Release Engineering Handoff#Apply the review layer|Shared review policy]]
 
-The user supplies Event images. The Guest Tester can independently review the saved Event's Preview under an approved read-only plan. Testers and builders record findings observed in their assigned job with evidence and any missing proof. [[06 Prompts/Interactive Browser Release Testing]] · [[06 Prompts/Showpass QA Competitor Comparisons]]
+The Guest Tester can independently review the saved Event's Preview under an approved read-only plan. Testers and builders record findings observed in their assigned job with evidence and any missing proof. [[06 Prompts/Interactive Browser Release Testing]] · [[06 Prompts/Showpass QA Competitor Comparisons]]
 
 For a named Qase case, carry its saved ID, selected parameter, quantities, and expected results across the handoffs. Route public checkout to Guest Tester or Customer Tester based on session state. Box Office Tester owns staff-side checkout. [[06 Prompts/Interactive Browser Release Testing#Run a named Qase case|Named Qase case workflow]]
 

@@ -5,6 +5,8 @@ import { browserFindingsSchema } from "./browser-finding";
 import { builderRecordsSchema } from "./builder-result";
 import { draftExecutionResultSchema, eventDraftSchema } from "./event-draft";
 import { engineeringSourceSchema, hasEngineeringHandoff, stageSchemas } from "./release";
+import { manualCaseSchema } from "./manual-case";
+import { buildPlanSchema } from "./build-plan";
 
 export const planReviewModes = ["short", "full", "draft", "case-review"] as const;
 export type PlanReviewMode = (typeof planReviewModes)[number];
@@ -50,6 +52,8 @@ const planRiskSchema = z.object({
 });
 
 export const liveProposalSchema = proposalSchema.extend({ risk: planRiskSchema });
+const savedPlanSchema = proposalSchema.extend({ buildPlan: buildPlanSchema.optional() });
+export const savedProposalSchema = savedPlanSchema.extend({ manualCase: manualCaseSchema.optional() });
 export const eventDraftProposalSchema = liveProposalSchema.extend({ eventDraft: eventDraftSchema.nullable() });
 
 export const leadDecisionSchema = z.object({
@@ -93,7 +97,8 @@ export const revisionSchema = z.object({
   job: jobSchema.optional(),
   workflow: z.enum(qaWorkflows),
   change: z.string().max(1000),
-  plan: proposalSchema,
+  plan: savedPlanSchema,
+  manualCase: manualCaseSchema.optional(),
   risk: planRiskSchema.optional(),
   eventDraft: eventDraftSchema.optional(),
   executionToken: z.string().optional(),
@@ -145,12 +150,17 @@ export function canReviewBuilderSources(revision?: Revision) {
 
 export function inferBuilderWorkflow(subject: string): BuilderWorkflow {
   if (/\b(products?|memberships?)\b/i.test(subject) && !/\bevents?\b/i.test(subject)) return "offering-builder";
-  if (/\b(events?|raves?|concerts?|shows?|festivals?|fests?|tournaments?|games?|matches|fight night|comedy night|comic[ -]?cons?|holiday market|christmas market)\b/i.test(subject)) return "event-builder";
+  if (/\b(events?|raves?|edm|concerts?|shows?|festivals?|fests?|tournaments?|games?|matches|fight night|comedy night|comic[ -]?cons?|holiday market|christmas market)\b/i.test(subject)) return "event-builder";
+  if (/\bhockey(?:\s+(?:series|weekend))?(?:\s+here)?[.!?]?$/i.test(subject.trim())) return "event-builder";
   return "organizer-builder";
 }
 
 export function asBuilderWorkflow(workflow: string | undefined) {
   return z.enum(builderWorkflows).safeParse(workflow).data;
+}
+
+export function needsEventPreview(revision: Revision | undefined, pilot = false) {
+  return revision?.workflow === "event-builder" && !pilot && revision.plan.buildPlan?.scope !== "specific-configuration";
 }
 
 export function getQaWorkflow(role: string, title: string, builderWorkflow?: BuilderWorkflow) {

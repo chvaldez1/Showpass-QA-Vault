@@ -22,10 +22,12 @@ import { pilotProofSchema } from "@/lib/workspace/transfer-pilot";
 import type { BrowserFinding } from "@/lib/workspace/browser-finding";
 import { builderRecordsSchema } from "@/lib/workspace/builder-result";
 import { handoffText } from "@/lib/workspace/handoff";
+import { manualCaseVariant } from "@/lib/workspace/manual-case";
 import { buildPresets, buildThemes } from "@/lib/workspace/build-presets";
+import { buildPlanDetails } from "@/lib/workspace/build-plan";
 import {
   asBuilderWorkflow, browserOutcomeLabels, browserResultSchema, builderSourceReviewsSchema, canReviewBuilderSources, getPlanReviewMode, getQaWorkflow,
-  isPlanReviewReady, leadResponseSchema, liveProposalSchema, planReviewLabels, proposalSchema, type Revision,
+  isPlanReviewReady, leadResponseSchema, liveProposalSchema, needsEventPreview, planReviewLabels, savedProposalSchema, type Revision,
 } from "@/lib/workspace/qa-workflow";
 import { type AgentRole, type Run } from "@/lib/workspace/schema";
 import { canRunEngineeringStage, engineeringActionLabels, engineeringStages, type EngineeringStage } from "@/lib/workspace/release";
@@ -57,15 +59,34 @@ function PlanSection({ title, children }: { title: string; children: ReactNode }
 }
 
 export function Plan({ revision }: { revision: Revision }) {
-  const { plan, engineer, engineering, eventDraft, review, number, change, shortReview } = revision;
+  const { plan, manualCase, engineer, engineering, eventDraft, review, number, change, shortReview } = revision;
+  const buildDetails = plan.buildPlan && buildPlanDetails(plan.buildPlan);
   return (
     <section aria-label={`Plan ${number}`} data-testid={`run-plan-${number}`} className="max-w-prose space-y-4 text-sm leading-relaxed wrap-anywhere">
       <div className="flex flex-wrap items-baseline gap-x-3">
         <h3 className="text-base font-semibold">Plan {number}</h3>
         {review && <p className="text-sm text-muted-foreground">QA Lead {review.decision}</p>}
       </div>
+      {manualCase && (
+        <PlanSection title="Pinned manual case">
+          <p data-testid={`run-plan-${number}-manual-case`}>{manualCase.reference} · {manualCaseVariant(manualCase)}</p>
+          <Disclosure testId={`run-plan-${number}-manual-case-fields`} label="Saved case fields">
+            <p className="text-xs text-muted-foreground">Revision {manualCase.sourceRevision}</p>
+            <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap wrap-anywhere text-xs">{manualCase.fields}</pre>
+          </Disclosure>
+        </PlanSection>
+      )}
       <p className="whitespace-pre-wrap">{plan.approach}</p>
       <p><strong className="font-medium">Start here:</strong> {plan.startingPoint}</p>
+      {plan.buildPlan && buildDetails && (
+        <PlanSection title="Build configuration and handoff">
+          <p>{plan.buildPlan.scope === "complete-build" ? "Complete build" : "Specific configuration"}</p>
+          <EvidenceList label="Saved configuration to verify" entries={buildDetails.configuration} />
+          <p className="whitespace-pre-wrap">{plan.buildPlan.fieldDecisions}</p>
+          <EvidenceList label="Connected check" entries={buildDetails.journey} />
+          <EvidenceList label="From the test library" entries={buildDetails.references} />
+        </PlanSection>
+      )}
       <EvidenceList label="Before starting" entries={plan.prerequisites} />
       <h4 className="font-medium">Checks and expected proof</h4>
       <ol data-testid={`run-plan-${number}-steps`} className="list-decimal space-y-3 pl-5">
@@ -193,6 +214,7 @@ export function QaAssignment({ run, role, owner, previousRun, liveStatus }: {
   const engineeringReady = isPlanReviewReady(run.reviewMode, revision);
   const canHandoff = current && engineeringReady && revision?.review?.decision === "approved" && !changeRequest;
   const canRecordResult = run.status === "needs-input";
+  const eventPreview = needsEventPreview(revision, Boolean(run.pilot));
   const requiresCodexRevision = revision?.executionKind === "playwright" || Boolean(revision?.executionToken && !revision.codexHandoffToken);
   const needsLocalCodex = revision?.executionKind === "codex" && !revision.codexHandoffToken;
   const sourceRecords = sourceRecordsFor(run, previousRun);
@@ -224,8 +246,9 @@ export function QaAssignment({ run, role, owner, previousRun, liveStatus }: {
       const nextAssignment = requireFullReview ? { ...assignment, reviewMode: "full" as const } : assignment;
       const data = await askLocalCodex({ action: "propose", assignment: nextAssignment, previous: revision, change });
       const risk = draftOnly ? undefined : liveProposalSchema.parse(data).risk;
+      const { manualCase, ...plan } = savedProposalSchema.parse(data);
       await saveProposal(run.id, {
-        number: number + 1, workflow, job: run.job, change, plan: proposalSchema.parse(data), risk,
+        number: number + 1, workflow, job: run.job, change, plan, risk, manualCase,
       });
       setRevising(false);
     });
@@ -317,7 +340,7 @@ export function QaAssignment({ run, role, owner, previousRun, liveStatus }: {
       });
       await saveBrowserResult(run.id, number, result);
       setReporting(false);
-      const queuedNext = result.outcome === "passed" && (run.pilot ? run.job !== "accept-transfer" : workflow === "event-builder");
+      const queuedNext = result.outcome === "passed" && (run.pilot ? run.job !== "accept-transfer" : eventPreview);
       toast.success(queuedNext ? "Result saved and next assignment queued" : "Result saved");
     });
   }
@@ -439,7 +462,8 @@ export function QaAssignment({ run, role, owner, previousRun, liveStatus }: {
               </Button>
             )}
           </div>
-          {canRecordResult && reporting && <BrowserResultForm result={browserResult} workflow={workflow} pilotJob={run.pilot ? run.job : undefined} pending={!!busy} onSubmit={submitResult} />}
+          {canRecordResult && reporting && <BrowserResultForm result={browserResult} workflow={workflow} eventPreview={eventPreview}
+            pilotJob={run.pilot ? run.job : undefined} pending={!!busy} onSubmit={submitResult} />}
         </section>
       )}
       {browserResult && (

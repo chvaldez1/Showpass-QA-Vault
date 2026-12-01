@@ -28,6 +28,8 @@ Read the exact saved case through [[05 Tooling/qasectl#Exact-ID Review Workflow|
 
 Use the saved case to choose the required data, quantities, actions, and finishing point. Investigate source or deployment differences that could affect execution. If the case is inaccessible or a proposed change would alter its proof, name the gap before running a substitute. Record any user-approved variation as a separate check and keep the original case row's execution status accurate.
 
+In QA City, use a manual tester assignment. Set the title to `SPT-6025 PerTicket` when a saved case has a single named parameter, or add `Case: SPT-6025` and `Variant: QuestionScope=PerTicket` on their own lines in **Instructions**. For a vault case, put its exact note and heading in a wikilink after `Case:`. Use one `Variant: Name=Value` line per selected parameter and one assignment per combination. **Prepare plan** reads the saved case once and shows its captured fields and variant under **Pinned manual case**. Review and run from that revision. A missing or incompatible variant requires a corrected assignment or new plan. Confirm the required records and permissions before starting any approved mutation. [[00 Start Here/Showpass QA City#Run a pinned case|City workflow]]
+
 ## Standard for Every Run
 
 Assign the tester → tester proposes the plan → Release Engineer review → QA Lead sign-off → tester runs the checks and reports evidence. A draft-only plan ends at the draft.

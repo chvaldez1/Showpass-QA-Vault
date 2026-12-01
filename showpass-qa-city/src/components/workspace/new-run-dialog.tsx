@@ -166,7 +166,8 @@ function AssignmentForm({ agents, runs, agentId, source, transferPilot, defaultB
             />
           )}
         </FormField>
-        <FormField testId="assignment-instructions" label="Instructions (optional)" error={errors.instructions?.message}>
+        <FormField testId="assignment-instructions" label="Instructions (optional)" error={errors.instructions?.message}
+          hint={showPresets || caseReview ? undefined : "For a manual case, use Case: SPT-6025 or paste a vault case link. Add one Variant: Name=Value line per saved parameter."}>
           {(field) => <Textarea {...field} {...register("instructions")} rows={4} maxLength={2000} />}
         </FormField>
         {venue && (
