@@ -110,6 +110,7 @@ Trace the backend first for behavior. Use frontend evidence for how people reach
 
 ### Manual Test Case Readability And Route Stability
 
+- Give QA a first action for each prerequisite. Name the screen or permitted request, the record and the value to check. When the tester cannot read a required value, name the evidence the run must include, the ID it must match and exactly which action stops if it is missing. A direction to contact an unspecified person leaves the setup unfinished. Use the assigned host unless the case proves something specific to an environment.
 - Use visible product navigation and precise actions, such as Dashboard → Events → Manage Events → Edit. Put route and source details in the description or sources. Hard-code a route in an execution step only when the route is being tested or no visible navigation exists. Group Dashboard cases by [[03 Test Cases/Test Cases by Feature#Dashboard UI Organization|the visible menu and owning screen]].
 - For migrations, confirm old business functions are reachable from the real landing page. Apply [[00 Start Here/World-Class Software Quality Standard#Preserve Access During Page Migrations]]. Direct URLs alone do not prove discoverability.
 - For manual reproduction and human checks, use [[00 Start Here/World-Class Software Quality Standard#Executable Reproduction Handoff]]. State how to reach the required starting state and provide numbered Expected/Actual steps. Use the separate Qase format for standalone cases.

@@ -13,6 +13,8 @@ Read the [QA Vault guide](<../../../AGENTS.md>) for authorization and readiness.
 
 For [QA City’s written-case review](<../../../00 Start Here/Showpass QA City.md#draft-test-cases-with-review>), trace which Organization or Venue owns the setting, who can change it, and where another actor or job uses the saved value. If several inputs could explain the outcome, choose values that distinguish their effects. Give the owning tester the setup and downstream proof that belong in the existing journey. Propose a separate Organizer case when a distinct staff action, permission or outcome needs its own steps.
 
+For each required setting, give the tester the visible path and saved value they can check. For a required setting or result outside their access, specify the record ID and exact evidence the run must include, then name where the tester stops if it is missing. Use the assigned host for reusable cases. See [standalone setup wording](<../../../05 Tooling/Qase Test Case Writing Rules.md#explain-showpass-terms-and-where-to-find-them>).
+
 ## Explain the plan and wait for the QA Lead
 
 For a live run or guided live test, share the numbered plan in plain language before opening or using the browser, operating a device, or asking the user to take the first live step. Follow the [QA Lead approval workflow](<../showpass-qa-lead/SKILL.md#tester-and-lead-handoff>). Name the starting screen, role and target. Say what you will verify and capture for each action, which changes and cleanup are in scope, and when you will finish or stop early. Use the [plan and proof guidance](<../../../06 Prompts/Showpass Release Engineering Handoff.md#plan-the-proof-and-stopping-point>) for approved beta preflight and evidence collection.

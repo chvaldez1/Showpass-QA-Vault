@@ -239,7 +239,7 @@ Before running an update dry-run, confirm:
    - For one case, use the single-case command.
    - For more than one approved write, use `--batch-plan` so dry-run, apply, and apply-time verification happen through one script process.
    - A batch update may set `onlyFields` to a comma-separated field list. Use it when enhancing selected fields while preserving unrelated live Qase metadata such as type, behavior, layer, or priority.
-7. Dry run before any write:
+7. Before the dry run, confirm [[00 Start Here/Showpass QA City#Check feature coverage before publishing to Qase|the feature coverage check]] is recorded for the exact revision of any new case or change to the behavior a case proves. For a wording or metadata edit, check preservation of the named case’s existing proof. Then dry run before any write:
    - print each local draft label, such as `TC-1`
    - for creates, confirm no Qase case ID is supplied and Qase will assign the new ID
    - for updates, print the existing Qase case ID

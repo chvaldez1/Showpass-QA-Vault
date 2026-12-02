@@ -242,7 +242,7 @@ Both Events remain **Sellers only**. The public checkout and Web Box Office test
 
 ## Qase coverage and draft
 
-The SPT search found no saved case for the row-connections flag or isolated seats across explicitly connected rows. [TC-11](#tc-11-prevent-isolated-seats-across-connected-rows) covers seat selection and the cart result. [TC-12](#tc-12-read-and-disconnect-saved-rows-with-authoring-off) covers the Organizer’s controls with authoring on and off. **Execution: Not run. Publication: Local drafts.**
+The SPT search found no saved case for the row-connections flag or isolated seats across explicitly connected rows. [TC-11](#tc-11-prevent-isolated-seats-across-connected-rows) covers seat selection and the cart result. [TC-13](#tc-13-connect-eligible-rows-and-enforce-seat-numbering) covers saving and editing a connection in the Dashboard with authoring enabled. [TC-12](#tc-12-read-and-disconnect-saved-rows-with-authoring-off) covers the Organizer’s controls with authoring on and off. **Execution: Not run. Publication: Local drafts.**
 
 ### TC-11: Prevent isolated seats across connected rows
 
@@ -365,6 +365,63 @@ Verify that an Organizer can create a connection with row connection authoring e
 * Reload the map, choose **Editable elements → Rows, tables, and GA**, and double-click **Main**. Select A and B one at a time. Confirm the original seat labels and the absence of a connector and **Connected rows** card on both pieces.
 * Keep the map unattached to Events for reuse.
 
+### TC-13: Connect eligible rows and enforce seat numbering
+
+**Title:** Dashboard - Seating - Connect eligible rows and enforce seat numbering
+
+**Description:**
+
+Save a connection between rows with consecutive seat numbers across a physical aisle. Verify that renaming a row preserves the group and that an offset change that would break the connection is blocked. After disconnecting, save the same offset change and verify that the resulting gap prevents reconnecting.
+
+| Platform | View |
+| --- | --- |
+| Dashboard | Desktop |
+
+**Preconditions:**
+
+**Organization and access**
+
+* Open the assigned Dashboard host and use the Organization selector to choose the test Organization recorded in the run setup.
+* Use an Organizer with **Manage Seating Maps** on a plan other than Basic. **Build → Seating maps → Create map** must be available.
+* Open **Organization → Organization settings → General** and compare the displayed **Venue ID** with the run setup. If the Organizer cannot open **General**, match the browser host and selected Organization name to the run setup's recorded host, Organization name, and Venue ID from **General**.
+* Check that the run setup includes an effective `enable_row_connections` result of **ON** for the same host and Venue ID. If the result is missing or mismatched, record **Blocked** before creating or editing a map. Leave the flag on throughout the case.
+
+**Saved seating map**
+
+* In **Build → Seating maps → Create map**, enter a unique **Map name** and record it. Keep this map unattached to Events so the seat numbering changes affect only this map.
+* In the **Build** panel, choose **Section**. Set **Name** to `Main` in the Inspector and press Enter.
+* For each row in the table, choose **Editable elements → Sections**, click inside **Main**, then choose **Row** in the **Build** panel. Set **Name**, **Capacity**, **Offset**, and **Step** in the Inspector. Press Enter after each value.
+* After adding A, choose **Editable elements → Rows, tables, and GA** and drag A by a seat to the left before adding B. After adding B, switch back to **Rows, tables, and GA** and drag B to the right of A. Leave a visible aisle between seats 5 and 6.
+* Choose **Save** if enabled and wait for **Saved**. From **Build → Seating maps → All maps**, choose **Edit** for the recorded map. Choose **Editable elements → Rows, tables, and GA**, then double-click **Main**. Select A and B individually and check their original seat ranges and that neither has a **Connected rows** card.
+
+| Row name | Capacity | Offset | Step | Seat labels |
+| --- | --- | --- | --- | --- |
+| A | 5 | 0 | 1 | 1–5 |
+| B | 3 | 5 | 1 | 6–8 |
+
+**Tags:** dashboard, assigned-seating
+
+**Steps:**
+
+| Step Action | Data | Expected Result |
+| --- | --- | --- |
+| Click empty canvas in **Main** to clear the selection. Click A at seat 2, then Shift-click B at seat 7. | | The Inspector shows **2 items selected** and **Connect rows** is enabled. |
+| Choose **Connect rows**. Choose **Save** if enabled and wait for **Saved**. Reload the map, choose **Editable elements → Rows, tables, and GA**, double-click **Main**, and select A at seat 2. | | A connector joins seats 5 and 6. The **Connected rows** card lists exactly **Row A: 1–5** and **Row B: 6–8**. |
+| Select B at seat 7. Enter the new **Name** in the Inspector and press Enter. Choose **Save** if enabled and wait for **Saved**. Reload the map, reopen **Main** in **Rows, tables, and GA** mode, and select the renamed row at seat 7. | Name: `B TEST` | The connector still joins seats 5 and 6. **Connected rows** lists exactly **Row A: 1–5** and **Row B TEST: 6–8**. |
+| With **B TEST** selected, type the new **Offset** in the Inspector and press Enter. | Offset: `6` | **“Disconnect these rows before making this change.”** appears below **Offset**. The connector and the two ranges in **Connected rows** stay the same. |
+| Reload the map. Choose **Editable elements → Rows, tables, and GA**, double-click **Main**, and select **B TEST** at seat 7. | | The saved **Offset** is `5`. The connector joins seats 5 and 6, and **Connected rows** still lists **Row A: 1–5** and **Row B TEST: 6–8**. |
+| With **B TEST** selected, choose **Disconnect rows**. Choose **Save** if enabled and wait for **Saved**. Reload the map, reopen **Main** in **Rows, tables, and GA** mode, and select each row separately. | | The connector is gone. Neither row has a **Connected rows** card. The ranges are still A1–5 and B TEST6–8. |
+| Select **B TEST** at seat 7. Enter the same **Offset** and press Enter. Choose **Save** if enabled and wait for **Saved**. Reload the map, reopen **Main** in **Rows, tables, and GA** mode, and select **B TEST** at seat 8. | Offset: `6` | A still has seats 1–5. B TEST has seats 7–9 and the Inspector shows **Offset** `6`. |
+| Click empty canvas to clear the selection. Click A at seat 2, then Shift-click **B TEST** at seat 8. | | The Inspector shows **2 items selected**. **Connect rows** is disabled with **“Seat numbers must be consecutive between every selected row.”** |
+
+**Postconditions:**
+
+* Reopen the recorded map from **Build → Seating maps → All maps → Edit**. Choose **Editable elements → Rows, tables, and GA** and double-click **Main**.
+* If the rows are still connected, select a member and choose **Disconnect rows** before restoring any row settings.
+* If changed, set the second row’s **Name** back to `B` and **Offset** back to `5`. Press Enter after each change.
+* Choose **Save** if enabled and wait for **Saved**.
+* Reload the map and reopen **Main** in **Rows, tables, and GA** mode. Select each row in turn and confirm the original ranges, A1–5 and B6–8. Neither row should have a connector or a **Connected rows** card. Keep the map unattached to Events.
+
 ## Qase search evidence
 
 SPT read completed on November 30, 2026, at 12:49 p.m. Mountain. The bulk read returned **2,492 unique cases across 25 pages** and matched the stable API total. Searched titles, descriptions, preconditions, postconditions, tags, parameters, and steps for the ticket, explicit row connections, and variants of linking, joining, grouping, split rows, and seam or adjacency. No saved definition matched the ticket or explicit connection terms. Compared near matches by saved setup, actions, and expected results.
@@ -378,22 +435,24 @@ SPT read completed on November 30, 2026, at 12:49 p.m. Mountain. The bulk read r
 | [SPT-1449](https://app.qase.io/case/SPT-1449) | Checks removal that would create an isolated seat. It does not start with connected rows or try 7–8 across the row boundary. |
 | [SPT-3187](https://app.qase.io/case/SPT-3187) | Checks the appearance and spacing of curved rows. |
 
-Proposed placement for TC-11 is **Assigned Seating**, suite 596. It uses the saved connection as setup and checks the allowed selection and the actual isolated-seat warning in each Channel. Proposed placement for TC-12 is **Seating → Create Map**, suite 82. It uses the same row pair with authoring on, off, and restored. [Qase suite 596](https://app.qase.io/project/SPT?suite=596) · [Qase suite 82](https://app.qase.io/project/SPT?suite=82) · [Beta checkout observations](#tc-05-prevent-only-real-isolated-seats) · [Beta flag-off observations](#tc-10-read-and-disconnect-with-authoring-disabled)
+Proposed placement for TC-11 is **Assigned Seating**, suite 596. It uses the saved connection as setup and checks the allowed selection and the actual isolated-seat warning in each Channel. Proposed placement for TC-12 and TC-13 is **Seating → Create Map**, suite 82. TC-12 uses the same row pair with authoring on, off, and restored. TC-13 keeps authoring enabled and checks how the builder handles the same offset change before and after disconnecting. [Qase suite 596](https://app.qase.io/project/SPT?suite=596) · [Qase suite 82](https://app.qase.io/project/SPT?suite=82) · [Beta checkout observations](#tc-05-prevent-only-real-isolated-seats) · [Beta flag-off observations](#tc-10-read-and-disconnect-with-authoring-disabled)
 
 The Customer Tester updated the draft with Box Office and Organizer setup evidence. The Backend and Frontend Masters verified the rule and controls. The Release Engineer reconciled the coverage, Qase Police approved the standalone fields, and the independent QA Lead marked TC-11 revision 4 **Ready to use**. The local Qase parser verified six steps and the two Channel values.
 
 The Organizer Tester drafted TC-12. The Backend and Frontend Masters verified the scoped flag and builder controls, the Release Engineer checked the proof, and Qase Police and the independent QA Lead marked the seven-step draft **Ready to use**. The local Qase parser verified both drafts in their proposed suites.
 
+The Organizer Tester drafted TC-13. The Backend and Frontend Masters verified saved membership, the offset guard, and the gap message. The Release Engineer confirmed the case proves that the same offset change is blocked before disconnecting and saved afterward. Qase Police approved the standalone fields, and the independent QA Lead marked revision `d0c4f031` **Ready to use**. The local Qase dry run parsed eight steps, no parameters, and suite 82. **Execution: Not run. Publication: Local draft.**
+
 ## Coverage of the row-connections flag
 
 `enable_row_connections` controls whether an Organizer can create a connection. Saved connections remain usable after authoring is disabled. The checkout checks also depend on the Event’s **Prevent isolated seats** setting. [Backend rollout and rollback behavior](</Users/christianvaldez/Documents/Showpass/repos/web-app/docs/systems/assigned_seating_and_permissions.md:83>)
 
-The November 30, 2026, 20:44 UTC read returned all **2,492** SPT cases. The exact flag, connection terms, and SPD-2764 returned zero matching saved definitions. Related Qase cases were checked against their saved setup and results. TC-11 and TC-12 are local drafts. The standalone Playwright checkout `5c9e319e` and local `origin/master` ref `ead7e9bf` had no targeted connected-row assertion. The coverage review did not rerun tests.
+The November 30, 2026, 20:44 UTC read returned all **2,492** SPT cases. The exact flag, connection terms, and SPD-2764 returned zero matching saved definitions. Related Qase cases were checked against their saved setup and results. TC-11, TC-12, and TC-13 are local drafts. The standalone Playwright checkout `5c9e319e` and local `origin/master` ref `ead7e9bf` had no targeted connected-row assertion. The coverage review did not rerun tests.
 
 | Behavior | Overall coverage | Saved Qase | Standalone Playwright | Latest execution and evidence | Missing proof |
 | --- | --- | --- | --- | --- | --- |
-| Authoring on. Connect ordinary rows, save, reopen, and rename. | Full for the basic Organizer flow | None | None | **Passed in Beta** for save, reopen and rename. Builder Jest also checks connection and identity. [TC-01](#tc-01-save-the-connection-and-verify-the-inspector) · [TC-02](#tc-02-rename-and-compare-equal-row-names) · [Builder tests](</Users/christianvaldez/Documents/Showpass/repos/showpass-frontend/packages/core/src/app-contexts/dashboard/features/assigned-seating-builder/application/session/row-connections.test.ts:105>) | Reopening two identically named independent pieces was outside the recorded Beta check. |
-| Group selection, disconnect and history, duplication, and validation. | Partial across inputs and saved copy states | None | None | **Passed in the Beta editor** for selection expansion, undo and redo, full and partial copies, and five incompatible selections. Local tests cover group updates and the cross-section and nonnumeric input rules. [TC-03](#tc-03-expand-disconnect-undo-and-duplicate) · [TC-04](#tc-04-reject-incompatible-rows-and-invalidating-edits) | Fresh Beta readback of copied groups and live validation for cross-section and nonnumeric inputs. |
+| Authoring on. Connect ordinary rows, save, reopen, and rename. | Full for the basic Organizer flow | None. [TC-13 draft](#tc-13-connect-eligible-rows-and-enforce-seat-numbering) | None | **Passed in Beta** for save, reopen and rename. Builder Jest also checks connection and identity. [TC-01](#tc-01-save-the-connection-and-verify-the-inspector) · [TC-02](#tc-02-rename-and-compare-equal-row-names) · [Builder tests](</Users/christianvaldez/Documents/Showpass/repos/showpass-frontend/packages/core/src/app-contexts/dashboard/features/assigned-seating-builder/application/session/row-connections.test.ts:105>) | Reopening two identically named independent pieces was outside the recorded Beta check. |
+| Group selection, disconnect and history, duplication, and validation. | Partial across inputs and saved copy states | None. [TC-13 draft](#tc-13-connect-eligible-rows-and-enforce-seat-numbering) covers saved disconnect, the offset guard, and a gap between pieces. | None | **Passed in the Beta editor** for selection expansion, undo and redo, full and partial copies, and five incompatible selections. Local tests cover group updates and the cross-section and nonnumeric input rules. [TC-03](#tc-03-expand-disconnect-undo-and-duplicate) · [TC-04](#tc-04-reject-incompatible-rows-and-invalidating-edits) | Fresh Beta readback of copied groups and live validation for cross-section and nonnumeric inputs. |
 | Authoring off. Keep the existing connector and inspector, hide **Connect rows**, and allow a saved disconnect. | Full for the tested Venue’s Organizer flow | None. [TC-12 draft](#tc-12-read-and-disconnect-saved-rows-with-authoring-off) | None | **Passed in Beta**. A/B and both Events’ assignments were verified after restoring the flag. The Django test defines the server-side rejection of new connections. [TC-10](#tc-10-read-and-disconnect-with-authoring-disabled) · [Django flag-off test](</Users/christianvaldez/Documents/Showpass/repos/web-app/apps/venues/tests/spaces/test_row_connections.py:338>) | Django flag-off test had no local execution. The Beta check exercised the builder. |
 | Venue scoping, including a superuser and missing flag. | Partial across layers | None | None | **Not run locally**. The backend tests assert that the flag is on only for the included Venue and that an absent flag rejects connected-map creation. [Venue test](</Users/christianvaldez/Documents/Showpass/repos/web-app/apps/venues/tests/spaces/test_row_connections.py:111>) · [Missing-flag test](</Users/christianvaldez/Documents/Showpass/repos/web-app/apps/venues/tests/spaces/test_row_connections.py:345>) | Local Django environment was blocked. A two-Venue live comparison was not run. |
 | Seat isolation across the join. Accept B7–8 while A1–B6 are available and flag B7 for B6+B8. | Partial across clients | Related [SPT-1449](https://app.qase.io/case/SPT-1449) and [SPT-2929](https://app.qase.io/case/SPT-2929) use general isolation. [TC-11 draft](#tc-11-prevent-isolated-seats-across-connected-rows) covers explicit connections. | Generic seating flows lack a connected join. | **Passed in Beta** for public web and Web Box Office. Local seating assertions cover a connected join and unavailable neighbors. [TC-05](#tc-05-prevent-only-real-isolated-seats) · [Seating service tests](</Users/christianvaldez/Documents/Showpass/repos/showpass-frontend/packages/core/src/shared/modules/seating/services/SeatingService.test.tsx:747>) | Widget and native isolation, buyer behavior while saved connections remain active with authoring off, and full unavailable-seat comparisons. |

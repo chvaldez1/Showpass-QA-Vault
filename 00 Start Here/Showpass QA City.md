@@ -69,7 +69,7 @@ Delegate the review to a separate agent before delivering the result. For an ans
 | “Generate test cases for customer emails in their selected language. Test the customer and venue sides.” | **Customer Tester** owns customer-triggered email cases. **Organizer Tester** traces the saved Venue language, fallback and Organizer-triggered sends. Add **Box Office Tester** or **Guest Tester** when their supported entry points affect the requested outcome. Both Masters verify what controls the language for each in-scope send. The QA Lead sends back cases that omit a required saved value or could pass using the wrong language rule. |
 | “Are we ready to release this?” | **Release Engineer** scopes the review and applies the shared review policy. **QA Lead** independently reviews the exact handoff. |
 
-A question about what might go wrong is a source review. Admin access and live testing require the applicable user authorization.
+A question about what might go wrong is a source review. Live testing requires user authorization and follows the [QA Vault’s Admin access rules](../AGENTS.md#admin-access-and-readiness-checks).
 
 ### Tester ownership and progress
 
@@ -136,7 +136,7 @@ City includes Qase Police in every new draft review. For a separate copy edit, o
 
 Choose the tester who owns the requested flow. In City, select **Draft test cases with review** as the assignment's **Review path**, then open it in **Runs → Current work**. Paste existing cases to review them as written or leave the field empty for the tester to draft. Give the Masters the relevant repository-relative source paths, with line ranges for long files. Use `@commit` on the first line for an earlier local revision. Select **Start draft review** once. City sends the draft and selected excerpts to your configured Codex account and saves the evidence against each revision.
 
-1. The owning tester drafts the highest-impact journeys. Supporting testers look for a failure their actor could encounter even if the proposed checks passed.
+1. The owning tester uses [[#Check feature coverage before publishing to Qase]] to find existing cases, gaps and run evidence, then drafts the highest-impact journeys. Supporting testers look for a failure their actor could encounter even if the proposed checks passed.
 2. The QA Lead lists the outcomes the cases need to prove. For each one, record the actor, the setup or competing settings, and how a broken feature could appear to pass. Include consequential checks from any submitted baseline. Focused questions go to the Masters.
 3. The Backend Master traces the rule through the caller or job to the saved or delivered result. The Frontend Master traces the visible control through the request to what the person can see or reopen. Each cites the relevant source and names any missing evidence. City reviewers can inspect only the excerpts supplied for that revision.
 4. The Release Engineer reconciles the findings and maps each outcome to quoted setup and results in the submitted case fields. Open **Coverage map** on the revision to see missing or deferred checks, and compare restored, lost or changed proof with the previous revision. Required outcomes carry forward through splits and renumbering. Missing or deferred proof returns to the tester. Where two checks prove the same outcome, propose a combined case or parameter.
@@ -146,6 +146,16 @@ Choose the tester who owns the requested flow. In City, select **Draft test case
 Leave City running if you close the tab. Use **Pause review** to stop at the last saved stage, or **Continue review** after supplying requested information. Execution stays **Not run**. Live testing and Qase publication follow their own workflows.
 
 In Codex, use the [[06 Prompts/Showpass QA Test Case Generator|test case generator]] for the owner’s draft and hand the exact revision and supporting evidence to the same roles in separate contexts. The owner revises the same vault note. Record scope, source findings, and the final QA Lead decision for that revision. Use the [[05 Tooling/Qase Test Case Writing Rules#Copy-to-Qase Review Gate|Copy-to-Qase review]] for case fields and format.
+
+### Check feature coverage before publishing to Qase
+
+For new cases, feature or suite coverage, and changes to the behavior a case proves, review the affected outcomes before drafting and confirm the comparison on the exact revision before the [[05 Tooling/qasectl#Pre-Dry-Run Checklist|Qase dry run]]. For an exact-ID wording or metadata edit, check that the named case retains its existing proof. Record any adjacent gap you discover without expanding the edit or reopening the whole suite.
+
+1. **The owning tester starts in the vault.** Open [[03 Test Cases/Test Cases by Feature]], the owning feature note and the linked pages or runs that touch the same workflow. Read prior gaps, reported failures and affected screens or downstream results. Bring the relevant note headings and evidence into the draft review so the reviewers can use them.
+2. **The Release Engineer maps outcomes to assertions.** In the canonical note’s existing proof targets or coverage table, record what could fail, who would notice and where, the vault evidence, and the exact case ID or draft heading, step and expected result that would catch it. When comparing published coverage, use the [[05 Tooling/qasectl|Qase read workflow]] for the requested scope. When the read is incomplete, mark unverified published coverage **Unknown** and name what could not be checked. You can still report what a reviewed case specifically asserts.
+3. **The QA Lead checks for false passes.** Ask whether the mapped assertions could all pass while the person still sees the failure. If yes, record the missing proof. Add an assertion to the same journey when the same tester can verify it there. Propose a separate case when the actor, access or action changes. Use **Changes requested** for an unaccounted-for material outcome in the agreed scope. Mark a check **Blocked** when permitted evidence is unavailable, or **Deferred** when the agreed scope puts it off. Record the reason, the evidence needed, and the limits of the cases being published. For an Admin-only check, follow the vault access rules and use evidence supplied by the user. Keep any new case outside the approved write until its exact scope is confirmed.
+
+For Bandsintown, SPT-6038’s saved-fee readback can pass while **Finance → Internal fees** fails to show the rate card. The display needs its own assertion, and the Admin access restriction affects who can supply evidence for it. [[03 Test Cases/Organizations/Bandsintown Integration Test Cases#Dashboard follow-up coverage check|Bandsintown coverage example]]
 
 ## Review and scope
 
