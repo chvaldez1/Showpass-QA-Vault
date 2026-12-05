@@ -3,6 +3,7 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildPlanSchema } from "../src/lib/workspace/build-plan.ts";
+import { inferBuildTheme } from "../src/lib/workspace/build-presets.ts";
 import { readScenarioKnowledge } from "../src/lib/workspace/scenario-knowledge.ts";
 
 // Next resolves extensionless imports when it loads the app.
@@ -40,6 +41,13 @@ test("an outline needs saved proof, a comparison, and a test library reference",
   assert.equal(buildPlanSchema.safeParse({ ...outline, configuration: [] }).success, false);
   assert.equal(buildPlanSchema.safeParse({ ...outline, journey: { ...outline.journey, comparison: " " } }).success, false);
   assert.equal(buildPlanSchema.safeParse({ ...outline, library: [] }).success, false);
+});
+
+test("an explicit music festival uses the festival theme even when the lineup is EDM", () => {
+  assert.equal(inferBuildTheme("Build a single-day EDM music festival"), "music-festival");
+  assert.equal(inferBuildTheme("Music Festival Day 1 with DJ sets"), "music-festival");
+  assert.equal(inferBuildTheme("Pulse Room EDM Night"), "edm");
+  assert.equal(inferBuildTheme("Build a folk music festival"), "folk-festival");
 });
 
 test("a no-preset EDM title resolves to Event Builder, and each preset has relevant vault context", async () => {

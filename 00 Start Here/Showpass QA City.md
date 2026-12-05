@@ -161,7 +161,7 @@ For Bandsintown, SPT-6038’s saved-fee readback can pass while **Finance → In
 
 Review depth follows the work. A bounded live check or routine beta build gets short Release Engineer review and QA Lead sign-off. High-risk and release work brings in both Masters and requires QA Lead sign-off on the Release Engineer’s handoff. Draft-only work stays at the written-draft scope. A Showpass Event saved as Draft is live test-data setup.
 
-QA Lead approval applies to the reviewed plan. A changed plan needs another decision, and the user's authorization still determines what can happen in Showpass. Across roles, review protects purchase and recovery, fees, reporting, payouts, issued items, and admission where affected. [[06 Prompts/Showpass Release Engineering Handoff|Shared review policy and business cases]]
+QA Lead approval applies to the reviewed scope and proof. Testers work through routine interruptions within that scope and send material changes back for review. The user's authorization determines what can happen in Showpass. Across roles, review protects purchase and recovery, fees, reporting, payouts, issued items, and admission where affected. [[06 Prompts/Interactive Browser Release Testing#Work through recoverable interruptions|Browser recovery workflow]] · [[06 Prompts/Showpass Release Engineering Handoff|Shared review policy and business cases]]
 
 Builders and Testers state what they will verify and when they will stop. Review the safety of gathering that proof on beta. For an isolated Draft or bounded read, the approved plan can verify readiness and gather the expected proof during execution. [[06 Prompts/Showpass Release Engineering Handoff#Plan the proof and stopping point|Plan and proof guidance]]
 

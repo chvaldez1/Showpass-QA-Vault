@@ -44,12 +44,19 @@ export const buildThemes = {
   music: {
     label: "Music",
     pattern: /\b(music|concerts?|k[- ]?pop|gig|band|recital|listening party)\b/i,
-    defaults: "Set a credible doors, show and end time. Use differences such as early-bird versus standard admission or a scoped add-on when appropriate. For a Product, consider a show poster with distinct editions or merch with named sizes and pickup. For a Membership, consider a club-night discount tied to one verified Ticket Type.",
+    defaults: "Set credible doors, show and end times. Start with General Admission and add a premium ticket or a separate add-on when the event supports a distinct experience. For a Product, consider a show poster with distinct editions or merch with named sizes and pickup. For a Membership, consider a club-night discount tied to one verified Ticket Type.",
   },
   "music-festival": {
     label: "Music · Festival",
     pattern: /\b(music festival|music fest|festival|fest)\b/i,
-    defaults: "Match passes to the actual day or set schedule. Use finite inventory and a meaningful difference between tiers or passes. Products can use editions or sizes of festival merch with a booth pickup window.",
+    defaults: [
+      "Use plain English for ticket names and descriptions unless the request specifies another language. Use real festival listings as references for ticket structure. Keep the requested Event name, dates, venue and capacity.",
+      "For a one-day festival, start with General Admission valid for the whole day. Add Priority Entry for an actual express lane and VIP for a distinct experience the fixture supports, such as an earlier soundcheck. Choose finite inventory, per-order limits and base prices in the verified currency. Skip Early Bird by default.",
+      "If more admission choices are useful, use Group Admission priced per person with a saved minimum and maximum, one ticket per attendee. For a discounted arrival-cutoff ticket, put the deadline and timezone in the description, set the scan cutoff, and end sales before that cutoff. Use a multi-day pass only when the request covers the actual dates and the build can verify included admission.",
+      "Where supported, save a replacement upgrade from a lower admission tier to a higher one for the same day. Use one replacement per source and check whether its quantity fits the destination limit. Also save a separate additive upsell, such as soundcheck access or a viewing-area pass, that keeps the original admission. Use a distinct target with Sellers only visibility and enable Match source quantity when the add-on is limited to one per qualifying ticket. Reuse the same Event unless the add-on has its own date or venue and that setup is in scope.",
+      "Reopen the tickets, Upgrades and Upsells to verify the exact saved settings. Check the venue's upsell controls and whether the destination picker includes the Event before promising those paths. A missing Draft destination blocks the relationship without authorizing publication. Hand off separate checkout checks for replacement and for keeping both tickets with an add-on.",
+      "For a Product, consider editions or sizes of festival merch with a booth pickup window.",
+    ].join(" "),
   },
   edm: {
     label: "Music · Rave or EDM",
@@ -104,7 +111,10 @@ export function inferBuildTheme(text: string): BuildTheme | undefined {
     "folk-festival", "jazz", "edm", "valentines", "halloween", "christmas",
     "comedy", "music-festival", "music", "sports", "seasonal",
   ];
-  return priority.find((theme) => buildThemes[theme].pattern.test(text));
+  const explicitlyMusicFestival = /\b(?:music|edm|electronic dance)[ -]+(?:festival|fest)\b/i.test(text);
+  return priority.find((theme) =>
+    !(theme === "edm" && explicitlyMusicFestival) && buildThemes[theme].pattern.test(text)
+  );
 }
 
 export const buildPresets = {

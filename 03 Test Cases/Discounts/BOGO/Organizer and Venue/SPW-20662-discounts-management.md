@@ -10,6 +10,8 @@ status: Local draft; all cases unexecuted
 
 [[03 Test Cases/Discounts/BOGO/00 Start Here|Start Here]] · [[03 Test Cases/Discounts/BOGO/01 Acceptance Criteria|Acceptance map]]
 
+The December 3 merge added the BOGO wizard to frontend `develop`. For the current path and settings, start with the [[03 Test Cases/Discounts/BOGO/Organizer and Venue/00 Organizer and Venue - How to Test#Save and reopen a test offer|Dashboard save-and-reopen case]]. The planning notes below record the October review. [SPW-20662 merge](https://github.com/showpass/showpass-frontend/pull/7437)
+
 ## Sources Reviewed
 
 - [Jira SPW-20662](https://showpass.atlassian.net/browse/SPW-20662) — Redesign Discounts management and add BOGO configuration; status Code Review; description, comments, parent, subtasks and links read. Priority: Medium.

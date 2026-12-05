@@ -19,7 +19,7 @@ Bandsintown lists eligible Showpass Events and links fans to Showpass for ticket
 | Public catalogue visibility, native Event and ticket data, and direct link | TC-4 |
 | Event configuration, recurring performers and Ticket Type eligibility | TC-10 to TC-12 |
 | Valid and invalid click capture, replay and retention | TC-5 |
-| One fee against the referred Event, unchanged buyer charge and saved order values | TC-6 |
+| One tagged purchase with the Organizer-paid fee and expected buyer total | TC-6 |
 | A valid referral starts earning a fee when the saved catalogue adds the Event | TC-9 |
 | The receiver gets one signed conversion per referred Event | TC-7 |
 | Temporary delivery failure retries, and a rejection stops | TC-8 |
@@ -27,6 +27,8 @@ Bandsintown lists eligible Showpass Events and links fans to Showpass for ticket
 Use the assigned Showpass host and Organization. Replace `<test-host>` with that host. When a case names evidence for a setting outside your access, look for the exact record and value in the run’s notes or attachments. Record the missing value and the blocked check if it isn’t there.
 
 Running the API checks on Beta? Open [[#Beta API and stats checks]] for the links, request body and response filters.
+
+Use the [Bandsintown QA SQL file](bandsintown-qa-queries.sql) for saved snapshot membership, catalogue blockers, the Venue rate card, click capture, and saved order fees. Each read-only query names its inputs and expected output.
 
 ## Dashboard → Integrations → Marketplace
 
@@ -259,11 +261,11 @@ WHERE id IN (TICKET_IDS);
 | Compare the Music Event and Comedy date with their saved Event and Ticket Type values. | `item_id` = Event ID, `venue` = Organization, `artists` = performers, `sub_items` = tickets, `frontend_details_url` = Event link. | Both rows match the saved name, start, timezone, status, Organization and location. Music shows its own artist, `sold_out=false` and its public ticket only. Comedy shows `sold_out=true`, the parent’s comedian as `type=person`, and the child’s own ID, date, URL and ticket. Each returned ticket matches the saved ID, name, base price and `inventory_left`, including `null`. If the stored count is unavailable, mark the count check **Blocked**. |
 | Check the hostname of both `frontend_details_url` values. Open each link in a signed-out browser if the hostname matches setup. | Music Event and Comedy date links. | Each link opens the expected hostname and Event URL slug and shows the saved Event name and date. If a link points elsewhere, record its URL and stop before opening it. |
 
-### TC-5: Capture a guest’s Bandsintown click without restarting its eligibility window
+### TC-5: Verify guest referral capture and replay
 
-**Title:** Web Public - Bandsintown - Capture and replay a guest referral without extending its eligibility
+**Title:** Web Public - Bandsintown - Verify guest referral capture and replay
 
-**Description:** `click_id` identifies a Bandsintown referral on a Showpass Event link. A valid link opens the Event and sets a referral cookie. Reusing the click keeps its original dates. An invalid API request returns a validation error. A malformed or repeated click parameter in the browser still opens the Event without setting the cookie.
+**Description:** Verify that a tagged Event link saves the Bandsintown click and that sending the same click again keeps its original dates. Check how Showpass handles invalid click IDs.
 
 | Platform | View |
 | --- | --- |
@@ -271,9 +273,9 @@ WHERE id IN (TICKET_IDS);
 
 **Preconditions:**
 
-* Use an approved HTTPS Showpass test site. Get one published, public Event with no password or automatic redirect. Record its name, numeric Event ID and direct Showpass link without a `?` or query parameters.
-* Open a fresh signed-out browser session. Use a clock synchronized with the test environment and record times in UTC. To make two test click IDs, replace `<unique>` in `qa-bit-<unique>-a` and `qa-bit-<unique>-b` with the same unused value, such as your initials and the current UTC date and time without spaces.
-* In Postman, disable the cookie jar and set Authorization to **No Auth**. Sending the POST creates or reuses the test record for this click.
+* Use one published Public Event with no password or automatic redirect on the assigned HTTPS test site. Record its direct Event URL with no query parameters. To find the numeric Event ID, open `https://<test-host>/api/public/events/<event-slug>/` and read `id`.
+* Start in a fresh signed-out Chrome session. Record times in UTC with your clock synchronized to the test environment. Replace `RUN` in the test click IDs with an unused value, such as your initials and the UTC date and time with no spaces.
+* In Postman, set Authorization to **No Auth** and disable the cookie jar. The POST creates or reuses test referral records.
 
 **Postconditions:**
 
@@ -285,92 +287,111 @@ WHERE id IN (TICKET_IDS);
 
 | Step Action | Data | Expected Result |
 | --- | --- | --- |
-| Note the current UTC time, then open the Event URL with the first `click_id`. In Chrome Developer Tools, open **Application → Cookies** and select the test site. | `<Event URL>?click_id=qa-bit-<unique>-a` | The recorded Showpass Event opens. The `bit_click_id` cookie contains the first test click ID and is **Secure**, **HttpOnly** and **SameSite=Lax**. |
-| In Postman, record the current UTC time a few seconds before sending the request with the first click ID. Send the same request again a few seconds later. | `POST https://<test-host>/api/public/analytics/referrals/capture/`. Header `Content-Type` = `application/json`. Body → **raw → JSON**. Enter `{"source":"bandsintown","click_id":"qa-bit-<unique>-a","landing_event_id":<Event ID>}` with your first click ID and the numeric Showpass Event ID. | Both responses return **200 OK** with the same dates. `captured_at` is at or after the browser start time and before the time you noted before sending from Postman. `eligible_until` is 7 days after capture. `retain_until`, the date through which Showpass keeps the referral for matching, is 30 days after capture. |
-| Send the same Postman request with the second valid click, then with an invalid click. | Use `qa-bit-<unique>-b`, then `qa bit invalid`. Keep the same Event ID. | The second valid click returns **200 OK** with a later `captured_at` and its own 7-day and 30-day windows. The invalid click returns **400** for `click_id` and no `Set-Cookie` for `bit_click_id`. |
-| Open each link in a separate fresh signed-out browser session. Check **Application → Cookies** for the test site. | `<Event URL>?click_id=bad%20id` and `<Event URL>?click_id=qa-bit-a&click_id=qa-bit-b`. | The same Event opens for each link. The browser has no `bit_click_id` cookie in either session. |
+| Record the UTC time and open the tagged Event link. In Chrome DevTools, open **Application → Storage → Cookies** and select the test host. | `<Event URL>?click_id=qa-bit-RUN-a` | The expected Event opens. `bit_click_id` equals `qa-bit-RUN-a` and shows **Secure**, **HttpOnly**, and **SameSite=Lax**. |
+| In Postman, set up the request below. Record the UTC time just before sending. Send the first click, wait a few seconds, then send it again. | `POST https://<test-host>/api/public/analytics/referrals/capture/` with `Content-Type: application/json`. In **Body → raw → JSON**, enter `{"source":"bandsintown","click_id":"qa-bit-RUN-a","landing_event_id":EVENT_ID}`. Replace `EVENT_ID` with the numeric Event ID. | Both replies are **200 OK** with identical timestamps. `captured_at` is at or after the UTC time from Step 1 and before the Postman send time. `eligible_until` is 7 days after capture and `retain_until` is 30 days after capture. |
+| Change only `click_id` in the Postman body and send once. | `qa-bit-RUN-b` | **200 OK**. `captured_at` is later than for the first click, with its own 7-day eligibility and 30-day retention. |
+| Change only `click_id` in the Postman body to a value containing spaces and send once. | `qa bit invalid` | **400 Bad Request** with an error for `click_id`. The response headers contain no `Set-Cookie` for `bit_click_id`. |
+| Open each link in a fresh Chrome Incognito session. Close all Incognito windows between links. Check **Application → Storage → Cookies** for the test host each time. | `<Event URL>?click_id=bad%20id` and `<Event URL>?click_id=qa-bit-RUN-a&click_id=qa-bit-RUN-b` | Both links open the same Event. Each session has no `bit_click_id` cookie. |
 
 ## Public checkout and saved order
 
-### TC-6: Deduct the Bandsintown fee only from the referred Event’s Organizer earnings
+### TC-6: Verify the Organizer absorbs the Bandsintown fee
 
-**Title:** Web Public - Bandsintown - Save the Organizer-paid fee only on the referred Event
+**Title:** Web Public - Bandsintown - Verify the Organizer absorbs the referral fee
 
-**Description:** Buy the same two tickets in two separate guest orders. Open Showpass directly for the first order and use a Bandsintown test link for one Event in the second order. Check that the buyer pays the same amount both times and the Organizer pays the fee only for the referred Event.
+**Description:** Run one tagged Bandsintown checkout per **EventSetup** value. Match the saved click and verify the expected buyer total, Organizer earnings, and Bandsintown fee.
 
-| Platform | View |
+| EventSetup | Event and Ticket Type to use |
 | --- | --- |
-| WebPublic | Desktop |
-| Dashboard | Desktop |
+| SingleDayGeneralAdmission | **One event** scheduled for one day, with one paid General Admission ticket. |
+| RecurringDateGeneralAdmission | One catalogue-listed date from **Several dates or showtimes**, with its own Event ID, public link and paid General Admission Ticket Type. A Comedy date that inherits the series headliner is one option. |
+| SingleDayAssignedSeat | **One event** scheduled for one day. Select one available seat that can be bought on its own. |
+| PricedPresetPackage | A paid **Preset** Package with included tickets priced at zero from other Events, with no percentage allocation. Record the included Event and Ticket Type IDs. Add one Package ticket. |
+| PartiallyDiscountedTicket | One paid ticket with a partial discount code. The total stays above zero. |
+| FreeTicket | One Public ticket at zero price. Use a zero-total order with zero Organizer earnings and no paid add-ons and saved fee setup that has no Bandsintown rate card matching Free payment. |
+| CatalogueListedAttraction | A top-level Attraction with its own paid Public Ticket Type. In the saved catalogue response, match the Attraction’s own `results[].item_id` and `sub_items[].id`. Confirm its tagged page sells that ticket. If the page offers only child Event tickets, mark **Blocked** before checkout. |
+| RecurringDateAssignedSeat | One date from **Several dates or showtimes** with its own catalogue ID, seat assignment and Public Ticket Type. Select one available seat that can be bought on its own. |
+| SingleDayTicketPassword | **One event** scheduled for one day, with a password on its paid Public Ticket Type. Event-wide protection is off. Under **Buy Tickets**, use **Enter ticket password → Submit**. |
+| SingleDayPayWhatYouCan | **One event** scheduled for one day, with **Pay what you can** enabled on its paid Public Ticket Type. Verify the buyer can choose an amount. Record a positive allowed amount different from the suggested price. |
+| LockedPriceGeneralAdmission | One paid General Admission Ticket Type with saved `has_price_lock=true`. Record the locked ordinary fee and tax amounts before checkout. |
 
 **Preconditions:**
 
-**Organization and access**
+* **Integrations → Marketplace → Bandsintown** shows **Enabled**. Use the assigned test checkout approved for payment and Bandsintown delivery. Use a fresh signed-out buyer session and a separate Organizer session with **Administer Transactions**.
+* Match the selected Event ID in `event_ids` on the latest saved snapshot. For a recurring Event, use the specific date’s own public link and ID. Record the Event ID, Ticket Type name and ID, snapshot ID and a fresh `click_id`.
+* For paid setups, match the saved fee base, BIT rate card and fee-tax rate for **Web / System card**. Before checkout, calculate the buyer total from the selected price and ordinary buyer charges. Record the positive BIT fee and tax separately. Calculate Organizer earnings from the selected price and ordinary fees and taxes, then deduct the BIT fee and tax. For a discount or chosen price, use the saved fee calculation settings and the amount for that run. For **FreeTicket**, expect zero buyer total, zero Organizer earnings and zero BIT fee and tax.
+* Have the expected amounts and read-only query access before paying. Mark **Blocked** if the required fixture, snapshot or evidence is missing.
 
-* Use the run’s HTTPS host, test card and test contact details. Before paying, match the Organization ID to the run’s payment and delivery settings. The gateway must be in **test mode**, and conversion delivery must show an approved test receiver hostname or **unconfigured**.
-* **Saved Organization setting** Bandsintown participation = ON. The **Bandsintown** card shows **Enabled** under **Integrations → Marketplace**.
-* **Saved Organization setting** Allow guest checkout (`allow_guest_checkout`) = ON. In Postman, send `GET https://<test-host>/api/public/venues/<Organization ID>/` with `Accept: application/json` and **No Auth**. Check for **200**, the correct `id` and `allow_guest_checkout: true`. The checkout option is **Continue as guest**.
-* Use **Manage Events** to check Event and Ticket Type setup. Keep the Organizer signed in separately and use two fresh signed-out browser sessions for the buyer, one per order. A new tab in the same profile shares its cookies. Read saved orders with **Administer Transactions** for the same Organization. Use the run’s ticket-issuance wait time in minutes, measured from **Order confirmed**.
+**Saved ticket and referral**
 
-**Events and tickets**
-
-* Use two upcoming, published, **Public**, standalone Events in the same Organization and on the same HTTPS host. Each must open its own Showpass page without a password or automatic redirect. In **Manage → Basic info → Discovery**, verify **Categories** includes **Music** and **Headliner(s)** shows a named artist. Each Event needs one differently named, paid **Public** General Admission Ticket Type on sale with at least two tickets remaining.
-* If **Headliner(s)** is hidden, use the signed-in employee browser to open `GET https://<test-host>/api/venue/<Organization ID>/events/<Event ID>/`. Match `id` to the Event. Under `event_artists`, expect an entry with `role=headliner` and a nonblank `artist.name`.
-* Open both Events from **Dashboard → Build → Events → All events**. In each Event’s **Manage → Basic info → Event details → Advanced event details**, check **Purchase button text = Buy Tickets**.
-* In **Manage → Tickets**, edit both Ticket Types. Check **Waitlist → Enable waitlist = OFF**. If Waitlist is hidden, the run must show the saved OFF value for both Ticket Type IDs. Check **Delivery & transfers → Ticket Delivery Methods → Electronic ticket**. If that section is hidden, open `GET https://<test-host>/api/venue/<Organization ID>/events/ticket-types/<Ticket Type ID>/` in the employee browser. Match `id` and check that `shipping_type` contains `st_print`.
-* For both Event IDs, the run’s saved settings must show `single_event_purchase_only` is `false` or unset. This lets the two tickets share a cart. Before payment, the cart must show both Events together.
-* Record the Event names, IDs, direct URLs with no query string, Ticket Type names and currency. Choose one as **Event A** and make an unused test `click_id` such as `qa-bit-` followed by your initials and current UTC date and time without spaces. Call the other **Event B**. Only the second order uses the click ID, and only for Event A.
-* Keep prices, payment type and ordinary fees the same across the two orders. Use no discounts, donations, upgrades, delivery charges, payment plan or Discovery referral.
-
-**Expected amounts and catalogue record**
-
-* Before payment, match both Event IDs in `event_ids` on the test host’s latest saved Bandsintown catalogue snapshot. Record the snapshot ID and UTC capture time. If the snapshot or either Event ID is missing, mark **Blocked** and recheck after a newer snapshot is saved.
-* For Event A’s Ticket Type, use the run’s saved Bandsintown rate card and **one** matching fee-tax rate for **Web** and **System card** payment. Record the rate card IDs, fee base, percentage, fixed amount, tax rate and currency. Before checkout, record the buyer’s total for both tickets, the Bandsintown fee before tax on A, its tax and their sum. Use the saved fee base and round to cents. Both the fee and tax must be above zero for this case. If the matching rates or expected values are missing, mark **Blocked** before payment.
-
-**Saved referral check**
-
-Use read-only SQL for the same host, or the equivalent saved output from the run. Use the numeric invoice IDs from the order API in Step 4. Replace `ORG_ID`, `DIRECT_INVOICE_ID`, `REFERRED_INVOICE_ID`, `EVENT_A_ID` and `EVENT_B_ID` with the recorded IDs. The query shows which click Showpass saved for each paid line. Confirm the readback is available before paying.
+Use the numeric invoice `id` from Step 4 in both read-only queries.
 
 ```sql
-SELECT g.invoice_id, g.invoice_item_id, g.event_id, g.winning_referral_visit_id,
+SELECT g.id AS group_id, g.parent_id AS parent_group_id, g.event_id,
+       li.id AS invoice_item_id, li.ticket_type_id, li.quantity, li.payment_type,
        r.source, r.landing_event_id, r.referral_id AS click_id
 FROM tickets_ticketitemgroup g
-JOIN financials_invoice i ON i.id = g.invoice_id
+JOIN financials_invoiceitem li
+    ON li.id = g.invoice_item_id AND li.invoice_id = g.invoice_id
 LEFT JOIN analytics_referralvisit r ON r.id = g.winning_referral_visit_id
-WHERE i.venue_id = ORG_ID
-  AND g.invoice_id IN (DIRECT_INVOICE_ID, REFERRED_INVOICE_ID)
-  AND g.event_id IN (EVENT_A_ID, EVENT_B_ID);
+WHERE g.invoice_id = INVOICE_ID AND g.item_type = 'ticket'
+ORDER BY g.id;
+```
+
+**Saved fee and tax**
+
+For **LockedPriceGeneralAdmission**, omit the final `AND` condition to also compare the ordinary fee rows with the locked amounts.
+
+```sql
+SELECT li.id AS invoice_item_id,
+       CASE
+           WHEN fee->>'fee_tax_type' = 'bands_in_town_fee_tax' THEN 'BIT tax'
+           WHEN fee->>'fee_type' = 'bands_in_town_fee' THEN 'BIT fee'
+           ELSE COALESCE(fee->>'fee_tax_type', fee->>'fee_type')
+       END AS charge,
+       fee->>'fee_value' AS amount,
+       fee->>'is_matched' AS is_matched
+FROM financials_invoiceitem li
+CROSS JOIN LATERAL jsonb_array_elements(li.venue_internal_fees_stat::jsonb) AS f(fee)
+WHERE li.invoice_id = INVOICE_ID
+  AND (fee->>'fee_type' = 'bands_in_town_fee'
+       OR fee->>'fee_tax_type' = 'bands_in_town_fee_tax')
+ORDER BY li.id, charge;
 ```
 
 **Postconditions:**
 
-* Leave both test orders saved for review. Record both Order IDs and the two Event line IDs per order. Close the guest sessions and keep only redacted order evidence.
+- Record the Order ID, snapshot ID, saved click and fee amounts. Keep redacted evidence.
 
 **Tags:** public, fees-taxes, api-testing
+
+**Parameters:**
+
+EventSetup: SingleDayGeneralAdmission, RecurringDateGeneralAdmission, SingleDayAssignedSeat, PricedPresetPackage, PartiallyDiscountedTicket, FreeTicket, CatalogueListedAttraction, RecurringDateAssignedSeat, SingleDayTicketPassword, SingleDayPayWhatYouCan, LockedPriceGeneralAdmission
 
 **Steps:**
 
 | Step Action | Data | Expected Result |
 | --- | --- | --- |
-| In the first guest session, open Event A’s direct URL. Click **Buy Tickets**, set quantity to **1** and wait for the ticket to appear in the basket. Open Event B’s direct URL in the same tab, click **Buy Tickets**, set quantity to **1** and click **Checkout → Continue as guest**. | One ticket per Event. | Checkout lists one correct ticket for each Event and the prepared buyer total. Stop before payment if either line or total differs. |
-| Enter **Full name**, **Email address** and **Phone number**, then click **Continue**. In **Confirm your email**, check the address and click **Confirm**. If the tickets and total match, pay with the approved test card and click **Complete transaction** once. | Use the approved test contact and test inbox. | **Order confirmed** displays an **Order ID**. Record it and the final total. |
-| In the second guest session, open Event A with the test click. Add one ticket for A and one for B as in Step 1, using B’s direct URL in the same tab. Continue as guest with the same contact. Click **Continue**, check the address in **Confirm your email** and click **Confirm**. Compare the tickets and total with the first order, then pay once with the same test card if they match. | `<Event A URL>?click_id=<synthetic ID>`. Event B’s URL has no query string. | Checkout lists the same two tickets and buyer total as the direct order. **Order confirmed** displays a different **Order ID**. |
-| In the signed-in employee browser, open the saved-order URL once for each **Order ID**. Use the existing Dashboard session. | `GET https://<test-host>/api/venue/<Organization ID>/financials/invoices/<Order ID>/`. The **Order ID** from checkout goes in the URL. | Each returns **200 OK** with the expected Order ID in `transaction_id` and Organization ID in `venue_id`. Record the response’s numeric `id` for the next step. `final_amount` is the buyer’s total and must match both times. On the referred order, Organizer earnings (`amount_earned`) are lower and the company-side order amount (`amount_company_earned`) is higher by the expected fee plus tax. |
-| In the employee browser, read the ticket lines for both orders. Match them by `event.id` and Ticket Type. Run the **Saved referral check** and match its `invoice_item_id` to the ticket line `id`. | `GET https://<test-host>/api/venue/<Organization ID>/financials/invoices/items/?invoice=<numeric invoice id>`. `venue_internal_fees_stat` lists the fees saved against each ticket line. | Both orders return **200** with one ticket for A and one for B. Both direct lines and referred B have no winning visit and no Bandsintown fee or fee tax. Referred A has one winning visit with `source=bandsintown`, Event A as `landing_event_id`, and the test click. If that visit is missing or wrong on the verified tagged order, mark referral attribution **Failed** and the fee comparison **Inconclusive**. Referred A has one `fee_type=bands_in_town_fee` and one `fee_tax_type=bands_in_town_fee_tax` row. Both have `is_matched=false` and their recorded expected `fee_value`. A’s `amount_earned_stat` is lower by the sum and its `final_amount` is the same. B’s earnings match the direct order. |
-| In the same employee browser, check the issued tickets for both Order IDs. | `GET https://<test-host>/api/venue/<Organization ID>/financials/invoices/<Order ID>/tickets/`. Count `items` by `type_name`. Keep ticket codes out of the evidence. | Both return **200** with `ready=true` and two tickets, one of each recorded type. **202** with `ready=false` means issuance is still processing. If it remains pending at the agreed deadline, record issuance as unverified. |
+| Open the tagged link and use **Buy Tickets** or the Attraction’s verified ticket section. Follow the setup in the table and add one ticket. For **Pay what you can**, choose the recorded amount first. For assigned seating, select the recorded seat and click **Continue**, continue through **Add-ons** if shown, and verify the seat in **Review**. Choose **Checkout → Continue as guest**. | `https://<test-host>/<event-slug>/?click_id=<fresh ID>` | Cart shows the recorded Ticket Type and quantity one. The selected seat, Package contents or **Pay what you can** amount matches where applicable. |
+| Enter the test contact and click **Continue**. Verify the address in **Confirm your email** and click **Confirm**. For **PartiallyDiscountedTicket**, click **Add discount or gift cards**, enter the code in **Discount**, and click **Apply**. | Expected buyer total for the selected setup. | Checkout shows the expected total. For the partial discount, **Applied discount** appears. Stop before payment if the ticket or total differs. |
+| Enter test card details for a paid order. For **FreeTicket**, verify the total is zero. Click **Complete transaction** once. | Verified checkout from Step 2. | **Order confirmed** shows an **Order ID**. Record it. |
+| In the Organizer browser, read the order and record its numeric `id`. | `GET https://<test-host>/api/venue/<Organization ID>/financials/invoices/<Order ID>/` | **200** with the correct `transaction_id` and `venue_id`. `final_amount` and `amount_earned` match the expected buyer total and Organizer earnings. |
+| Run **Saved ticket and referral** using the numeric `id` from the order API. | Match the recorded Event, Ticket Type and `click_id`. | The selected ticket line has quantity one, `source=bandsintown`, the exact `landing_event_id` and test click. The line saves `payment_type=2` for System card or `5` for FreeTicket. For a Package, match the priced group's ID to the included lines' `parent_group_id` and verify their Event and Ticket Type IDs. The priced line alone saves the winning click. |
+| Run **Saved fee and tax** and match its `invoice_item_id` to the selected line. | Expected fee, tax and locked ordinary amounts when applicable. | Across the paid invoice, exactly two BIT rows appear on the selected line. One **BIT fee** and one **BIT tax** match the expected amounts and show `is_matched=false`. Package included lines have no BIT rows. **FreeTicket** has zero BIT rows. Locked ordinary fee amounts match the recorded values. |
 
 ## Bandsintown conversion delivery
 
-### TC-7: Send one signed purchase notification for each referred Event
+### TC-7: Verify one purchase message per referred Event
 
-**Title:** Web Public - Bandsintown - Send one signed conversion for each referred Event in an order
+**Title:** Web Public - Bandsintown - Verify one purchase message per referred Event
 
-**Description:** Buy tickets for two Events in one order. A conversion is the purchase notification that Showpass sends to Bandsintown. Check that the receiver gets one signed conversion per referred Event, with the click ID, quantity and amounts for that Event. Run once per referral pattern.
+**Description:** Add tickets from **two different Events** to **one basket** and check out **once** as a guest. Check that Showpass sends one accepted purchase message for each Event opened with a Bandsintown click ID.
 
-| ReferralPattern | Links to open in the same guest session | Expected conversions |
-| --- | --- | --- |
-| EventAOnly | Event A with click A, then Event B’s direct link | One for A. None for B. |
-| BothEvents | Event A with click A, then Event B with a different click B | One for A and one for B, both with the same Order ID. |
+| ReferralPattern | Event A link | Event B link | Expected messages |
+| --- | --- | --- | --- |
+| EventAOnly | Tagged with click A | Plain Event link | A only, reporting 3 tickets |
+| BothEvents | Tagged with click A | Tagged with a different click B | A reports 3 tickets and B reports 1. Both have the same Order ID. |
 
 | Platform | View |
 | --- | --- |
@@ -379,20 +400,64 @@ WHERE i.venue_id = ORG_ID
 
 **Preconditions:**
 
-**Organization and receiver**
+**Before buying**
 
-* Use an HTTPS Showpass host with conversion delivery available and an Organization approved for test purchases. **Integrations → Marketplace → Bandsintown** shows **Enabled**. The Organization allows guest checkout and uses a test-mode card gateway. Have a test card and test name, email and phone number.
-* Use a fresh signed-out buyer session for each run. Stay in that session from the first Event link through payment. Keep the Organizer signed in separately.
-* The run needs the configured test receiver hostname, a link or file for its redacted request receipts, a delivery wait time after **Order confirmed**, and a duplicate-request observation time after reload. Valid test notifications get **2xx**. Receipts must include authorization and `X-BIT-Signature` verification results. If the destination, receipts or either wait time is unavailable, record **Blocked** before payment.
-* Before payment, confirm the run has a readback or redacted export for saved allocations and deliveries. It must support lookup by Order ID and Event ID and include allocation ID, winning click, paid line IDs, delivery ID, `attempt_count`, `status` and `next_attempt_at`. Mark **Blocked** before paying if this evidence will be unavailable.
-* Before payment, match both Event IDs in `event_ids` on the test host’s latest saved Bandsintown catalogue snapshot. Record the snapshot ID and UTC capture time. If the snapshot or either Event ID is missing, mark **Blocked** and recheck after a newer snapshot is saved. Use the signed-in employee session for the same Organization with **Administer Transactions** and the run’s ticket-issuance wait time after **Order confirmed**.
+* Open the configured test receiver’s request log. You need the redacted request body, HTTP status, and verification results for authorization and `X-BIT-Signature`. Make sure you can run the read-only SQL below on the same test environment. Mark **Blocked** before buying if either source is unavailable.
+* Use one Organization with **Bandsintown Enabled**, guest checkout and a verified test-mode payment gateway. Use its approved test card and contact details. Start in a fresh signed-out browser. Use a separate Organizer session with **Administer Transactions** for the order checks.
+* Record the deadlines for ticket issuance and message delivery after **Order confirmed**, and how long the run will check for extra messages after reload.
 
-**Events, links and expected values**
+**Choose two Events**
 
-* Use two future, published public Music Events on the same Showpass host and Organization. Each has one artist in **Headliner(s)** in **Manage → Basic info**, a local start and timezone, **Buy Tickets**, no redirect and no Waitlist. Keep those details unchanged through delivery. Match the two Event IDs to `single_event_purchase_only=false` or unset in the run’s saved settings.
-* Event A has stock for **2 General Admission** and **1 VIP**. Event B has stock for **1 General Admission**. Use ordinary tickets that admit the buyer. All three Ticket Types are **Public**, on sale and use **Electronic ticket**. If **Delivery & transfers → Ticket Delivery Methods** is hidden, open `GET https://<test-host>/api/venue/<Organization ID>/events/ticket-types/<Ticket Type ID>/` for each in the employee browser. Match `id` and check that `shipping_type` contains `st_print`. Use distinct Ticket Type names and different Event totals. Record the IDs, local date and time, headliners, currency, prices and direct links without query parameters.
-* Use no discounts, credits, delivery charges, buyer taxes, other buyer fees or ordinary Organizer-paid fees. Match the saved Bandsintown rate and fee-tax values to the Organization. Before paying, record the expected pre-tax fee and any tax for each referred Event. For each Event, record **face value** (its ticket prices × quantities), **buyer total** (the same amount for this setup) and **Organizer net** (face value minus the Bandsintown fee and its tax). The order’s buyer total is A plus B. If an amount or required fixture value is missing, mark **Blocked** before payment.
-* Make two new test click IDs using letters, numbers or hyphens. Record which belongs to which Event. Append each only where the selected **ReferralPattern** calls for it.
+* Use two future, published **Public** Music Events in the same Organization with one named headliner each under **Manage → Basic info → Headliner(s)**. Both direct links must open **Buy Tickets** without a redirect. Record the Event IDs, links, headliners, local starts and timezones. Both Events must allow tickets in the same cart (`single_event_purchase_only` off or unset).
+* A needs **General Admission** and **VIP**. B needs **General Admission**. Record distinct Ticket Type names, IDs and prices. Each ticket is Public, on sale, in stock and admits the buyer. Check **Waitlist** is off and **Electronic ticket** is selected under **Manage → Tickets → Edit ticket type → Delivery & transfers → Ticket Delivery Methods**. If hidden, check `shipping_type` contains `st_print` in `GET /api/venue/<Organization ID>/events/ticket-types/<Ticket Type ID>/` on the test host.
+* Use different ticket totals for A and B. Use no discounts, credits, delivery charges, buyer taxes, or other buyer or Organizer fees. For each Event, record its currency and ticket total (price × quantity). For each referred Event, calculate the expected positive BIT fee and any tax using the saved rates. Subtract both from the ticket total to get that Event’s Organizer net.
+* Append `?click_id=qa-bit-RUN-a` and `?click_id=qa-bit-RUN-b` as directed by **ReferralPattern**. Replace `RUN` with a fresh value.
+
+**Saved snapshot**
+
+Replace `EVENT_A_ID` and `EVENT_B_ID` with the two numeric Event IDs. Expect `both_events_listed = true`. Record the snapshot ID and time. Mark **Blocked** if the result is empty or false.
+
+```sql
+SELECT id, created AT TIME ZONE 'UTC' AS saved_utc,
+       ARRAY[EVENT_A_ID, EVENT_B_ID]::bigint[] <@ event_ids AS both_events_listed
+FROM integrations_bandsintownsuppliedevent
+WHERE created <= statement_timestamp()
+ORDER BY created DESC, id DESC
+LIMIT 1;
+```
+
+**Saved deliveries**
+
+Replace `VENUE_ID` with the Organization ID and `ORDER_ID` with the value from **Order confirmed**. A purchase message can have several ticket lines under the same allocation and delivery ID.
+
+```sql
+SELECT a.event_id, a.id AS allocation_id, r.referral_id AS click_id,
+       li.id AS invoice_item_id, li.ticket_type_id, g.quantity,
+       (r.source = 'bandsintown' AND r.landing_event_id = a.event_id
+        AND g.winning_referral_visit_id = r.id AND g.event_id = a.event_id
+        AND g.invoice_id = i.id AND li.invoice_id = i.id
+        AND li.event_id = a.event_id AND li.ticket_type_id = g.type_id) IS TRUE AS line_matches,
+       d.id AS delivery_id, d.attempt_count, d.status, d.next_attempt_at
+FROM financials_invoice AS i
+JOIN analytics_purchaseattributionallocation AS a ON a.invoice_id = i.id
+LEFT JOIN analytics_referralvisit AS r ON r.id = a.referral_visit_id
+LEFT JOIN analytics_purchaseattributionallocation_item_groups AS link ON link.allocation_id = a.id
+LEFT JOIN tickets_ticketitemgroup AS g ON g.id = link.item_group_id
+LEFT JOIN financials_invoiceitem AS li ON li.id = g.invoice_item_id
+LEFT JOIN analytics_bandsintownsyncing AS d ON d.allocation_id = a.id
+WHERE i.venue_id = VENUE_ID AND i.transaction_id = 'ORDER_ID'
+ORDER BY a.event_id, g.id;
+```
+
+**Message check**
+
+| In each message | Match against |
+| --- | --- |
+| `transaction_id`, `event_id`, `click_id` | The Order ID, this Event’s ID as text and this Event’s click ID |
+| `tickets_count` | A = 3. B = 1 when tagged. |
+| `transaction_amount`, `face_value`, `net_amount` | This Event’s ticket total, the same ticket total, and its Organizer net |
+| `currency`, `artist_name`, `event_date`, `event_time` | The order currency and this Event’s headliner, local date and local start time |
+| `transaction_timestamp` | Order `created` in UTC to the second |
 
 **Postconditions:**
 
@@ -408,21 +473,23 @@ ReferralPattern: EventAOnly, BothEvents
 
 | Step Action | Data | Expected Result |
 | --- | --- | --- |
-| In a fresh signed-out session, open A with click A and check the cookie. Click **Buy Tickets**, select both quantities below and wait for both lines in the cart. In the same tab, open B using your pattern and check the cookie if you used click B. Click **Buy Tickets**, select one ticket and open **Checkout → Continue as guest**. | `?click_id=<test-click>` on the referred link. In Chrome **Developer Tools → Application → Cookies**, check `bit_click_id` for the site. A has 2 General Admission and 1 VIP. B has 1 General Admission. | Each referred link sets its own click ID. Checkout shows three lines, four tickets and the prepared buyer total. Stop before payment if any of these checks fails. |
-| Enter the test contact details and click **Continue**. In **Confirm your email**, check the address and click **Confirm**. If the tickets and total match, pay with the test card and click **Complete transaction** once. Record the **Order ID**, then check issued tickets in the Organizer browser. | `GET https://<test-host>/api/venue/<Organization ID>/financials/invoices/<Order ID>/tickets/`. Count `items` by `type_name` in the signed-in employee session. Keep ticket codes out of evidence. | Checkout says **Order confirmed**. The tickets response reaches **200** with `ready=true` and four entries for the recorded types. **202** means tickets are still being issued. If it stays pending at the agreed deadline, record issuance as unverified. |
-| Read the saved order in the Organizer browser. Within the run’s delivery wait time, match the receiver receipts and saved allocations by Order ID and Event ID. Compare the request body to the expected values for each Event. | `GET https://<test-host>/api/venue/<Organization ID>/financials/invoices/<Order ID>/` gives `created` in the saved order. Each allocation must name the Event ID, winning referral and paid line IDs. | Each referred Event has one allocation for its own click and paid lines. The body’s `transaction_id` is this Order ID and `event_id` is that Event’s native ID as a string. A has `tickets_count=3`. B has `tickets_count=1` only when referred. Match `click_id`, `currency`, `artist_name`, `event_date` and `event_time` to the Event, and `transaction_timestamp` to the order time in UTC to the second. Match `transaction_amount` to that Event’s prepared buyer total, `face_value` to its ticket face value and `net_amount` to its Organizer net. The receiver verifies authorization and signature and returns **2xx**. |
-| Reload the order confirmation once. When the recorded observation time ends, compare the receiver request count and saved delivery record for the same Order ID and Event IDs. | The delivery evidence must show `attempt_count`, `status` and `next_attempt_at` for each expected conversion. | Each expected conversion has one request and one acceptance, `attempt_count=1`, `status=success` and no next attempt. In **EventAOnly**, B has zero saved allocations and zero receiver requests. If the evidence source is unavailable, mark the check **Blocked**. With a verified fixture and working evidence sources, an expected record or request still missing at the deadline is **Failed**. |
+| Open A for your **ReferralPattern**. Under **Buy Tickets**, add **2 GA + 1 VIP** and wait for both cart lines. Open B in the same tab and add **1 GA**. Choose **Checkout → Continue as guest**. | On each tagged page, check `bit_click_id` in Chrome **DevTools → Application → Storage → Cookies** for the test host. | Each tagged page saves its assigned click. Checkout shows 2 A GA, 1 A VIP, 1 B GA and the expected combined total. Stop before paying if a click, ticket or total differs. |
+| Enter the test contact and click **Continue**. Check the test address in **Confirm your email** and click **Confirm**. Pay with the approved test card and click **Complete transaction** once. | Checked cart from Step 1. | **Order confirmed** displays an **Order ID**. Record it. |
+| In the Organizer browser, open the order API. Record its `created` time. Append `tickets/` to the URL and count the issued tickets by `type_name`. Omit ticket codes from evidence. | `GET https://<test-host>/api/venue/<Organization ID>/financials/invoices/<Order ID>/` | The order matches the Order ID. The tickets response reaches **200**, `ready=true`, with 2 A GA, 1 A VIP and 1 B GA. **202** means issuance is pending. Mark issuance unverified if it is still pending at the deadline. |
+| Run **Saved deliveries** for the Order ID by the delivery deadline. | Expected Event, click and Ticket Type IDs. | One allocation ID per tagged Event, with its own click and `line_matches=true` on each line. Match A’s GA quantity 2 and VIP quantity 1. Match B’s GA quantity 1 in **BothEvents**. B has zero allocation rows in **EventAOnly**. |
+| By the delivery deadline, find the Order ID in the test receiver log and compare each request with **Message check**. | Expected message count for **ReferralPattern**. | Exactly the requests in **ReferralPattern** appear. All fields in **Message check** match, authorization and signature verify, and the receiver returns **2xx** for each. |
+| Record the allocation and delivery IDs with **Saved deliveries**. Reload **Order confirmed** once. At the observation deadline, check the receiver log and rerun **Saved deliveries**. | Same Order ID. | The request count stays at 1 for **EventAOnly** or 2 for **BothEvents**. Each tagged Event keeps its one allocation and delivery ID with `attempt_count=1`, `status=success` and no `next_attempt_at`. In **EventAOnly**, B has zero allocations, deliveries and requests. A missing or incorrect result by the deadline is **Failed** with working evidence sources. Unavailable evidence is **Blocked**. |
 
 ### TC-8: Retry a temporary delivery error and stop after a rejection
 
 **Title:** Web Public - Bandsintown - Retry a temporary conversion failure and stop after a rejection
 
-**Description:** A purchase can succeed while the Bandsintown notification fails. Check that Showpass retries a temporary receiver error with the original payload and stops after a rejection. Run once per receiver response.
+**Description:** Buy one ticket through a Bandsintown test link. After **Order confirmed**, check the first delivery failure and what Showpass does next. Run once per **ReceiverResponse**.
 
-| ReceiverResponse | What the test receiver returns | Expected Showpass result |
-| --- | --- | --- |
-| TemporaryError | **500** once, then **200** | Two attempts with the same body. Final status `success`. |
-| Rejected | **403** on the first attempt | One attempt. Final status `failure` with no retry scheduled. |
+| ReceiverResponse | Receiver rule | First saved state | At the observation deadline |
+| --- | --- | --- | --- |
+| TemporaryError | Return **500**, then **200** | `failure`, `attempt_count=1`, retry due about one minute after the failure is recorded | Two receipts with matching raw-body hashes. `success`, `attempt_count=2`, no next attempt. |
+| Rejected | Return **403** on the first attempt | `failure`, `attempt_count=1`, no next attempt | One receipt. `failure`, `attempt_count=1`, no next attempt. |
 
 | Platform | View |
 | --- | --- |
@@ -430,10 +497,19 @@ ReferralPattern: EventAOnly, BothEvents
 
 **Preconditions:**
 
-* Use an HTTPS Showpass host and test Organization with Bandsintown **Enabled** in **Integrations → Marketplace**, guest checkout enabled, and a test-mode gateway. Have an approved test card and test name, email and phone. Use one upcoming, standalone, published **Public** Music Event with a named artist in **Manage → Basic info → Discovery → Headliner(s)**. It needs **Buy Tickets**, no redirect or Waitlist, and one paid **Public** Ticket Type with stock and an open sale. Record its numeric Event ID and direct link without query parameters.
-* Before payment, match the Event ID in `event_ids` on the test host’s latest saved Bandsintown catalogue snapshot. Record the snapshot ID and UTC capture time. If the snapshot or Event ID is missing, mark **Blocked** and recheck after a newer snapshot is saved. The run’s rate evidence must show a positive Organizer-paid Bandsintown fee for the selected ticket. Record the expected buyer total for one ticket. Use a new test click ID and fresh signed-out buyer session for each run. Keep the Organizer session separate.
-* Before paying, verify the run has the approved receiver hostname, confirmation that scheduled delivery is running, and a receiver rule for this exact test click. Match the rule’s response to the selected parameter. Have a link or file for receipts with the test click, matched rule, response code, UTC time, Event ID, Order ID, authorization and signature results, and a hash of the exact request body.
-* Before payment, check the run’s wait times for the first receipt after **Order confirmed** and for a retry. The retry deadline must allow time for the scheduler and worker after the retry becomes due. Verify where the timestamped first-attempt state will be saved before the next attempt can replace it. The **Rejected** observation must extend past the first retry opportunity. Mark **Blocked** before payment if a required input or evidence location is missing.
+**Checkout setup**
+
+* Use the assigned HTTPS test host. **Integrations → Marketplace → Bandsintown** shows **Enabled**. Confirm guest checkout and match the saved test-mode gateway evidence to the Organization ID. Use a fresh signed-out session, test card and test contact. Keep the Organizer session separate.
+* Use one upcoming, standalone, published **Public** Music Event with **Buy Tickets**, no redirect and a named artist in **Manage → Basic info → Discovery → Headliner(s)**. Record its ID and direct URL without query parameters.
+* Use one paid **Public** Ticket Type with stock, an open sale and Waitlist OFF. Record its name and ID.
+* Verify the Event ID in `event_ids` on the latest saved catalogue snapshot. Record snapshot ID and UTC time. If absent, recheck after a newer snapshot is saved. Record the expected buyer total and evidence of a positive Organizer-paid Bandsintown fee for the selected ticket.
+
+**Receiver and evidence**
+
+* Verify the approved test receiver hostname and that the scheduler and worker are running. Match the rule for a fresh click ID to the **ReceiverResponse** row.
+* Have the redacted receipt link or file with click, matched rule, UTC time, Event ID, Order ID, response code, authorization, `X-BIT-Signature` and exact raw-body hash. Have the saved delivery readback keyed to the same Order ID and Event ID.
+* Record a first-receipt deadline from **Order confirmed** and a final deadline beyond the first retry opportunity. Allow time for the scheduler and worker. Be ready to capture the first saved failure before it is replaced.
+* Mark **Blocked** before paying if a prerequisite or evidence source is missing. During the run, unreadable evidence is **Blocked**. An incorrect result or missing receipt by its deadline with working sources is **Failed**.
 
 **Postconditions:**
 
@@ -449,9 +525,11 @@ ReceiverResponse: TemporaryError, Rejected
 
 | Step Action | Data | Expected Result |
 | --- | --- | --- |
-| In a fresh signed-out session, open the Event link with the test click. Click **Buy Tickets** and add one ticket. Click **Checkout → Continue as guest**, enter the test contact and click **Continue**. In **Confirm your email**, check the address and click **Confirm**. If the ticket and total match, pay with the test card and click **Complete transaction** once. | `<Event URL>?click_id=<test-click>` and the approved test card. | **Order confirmed** shows an Order ID. The purchase completes even if its notification fails later. |
-| Match the first receiver receipt and saved failure to the Order ID, Event ID and test click. Capture the saved failure before the worker retries. | Record the matched rule, authorization and signature results, delivery ID, first response, `attempt_count`, `status`, `next_attempt_at` in UTC and body hash. | The receipt has valid authorization and signature and matches the configured rule. **TemporaryError:** first receipt is **500**, saved state is `failure` with `attempt_count=1`, and the retry is due about one minute after Showpass records the failure. **Rejected:** first receipt is **403**, with `failure`, `attempt_count=1` and no next attempt. Unavailable evidence is **Blocked**. No first receipt by the deadline with a working receiver and worker is **Failed**. If the first saved state was overwritten before it was captured, mark that state check **Inconclusive**. |
-| Let normal delivery processing run until the recorded deadline. Read the receiver and saved state again for the same delivery record, Order ID and Event ID. | Compare the two raw-body hashes and signature checks when both attempts ran. | **TemporaryError:** the second receipt returns **200** with the same body hash and a valid signature. The saved delivery record has `success`, `attempt_count=2` and no next attempt. **Rejected:** the receiver shows no second request, `attempt_count` stays 1 and no next attempt is scheduled. Unavailable evidence is **Blocked**. With working evidence sources, a missing expected receipt or wrong saved result at the deadline is **Failed**. |
+| In the signed-out session, open the tagged Event link. Click **Buy Tickets**, add one of the recorded Ticket Type and click **Checkout → Continue as guest**. Enter the test contact and click **Continue**. In **Confirm your email**, check the address and click **Confirm**. | `<Event URL>?click_id=<test-click>` | Checkout shows the recorded Ticket Type, quantity one and the expected buyer total. Stop before payment if any check differs. |
+| If the ticket and total match, pay with the approved test card and click **Complete transaction** once. Record the confirmation time and Order ID. | Selected ticket and expected buyer total | **Order confirmed** shows an Order ID. The purchase succeeds while delivery is handled separately. |
+| By the first-receipt deadline, look up the first receipt for the Order ID, Event ID and click ID. Record its UTC time, response code, rule and raw-body hash. | Receiver receipt link or file | The receipt matches the configured rule and first response in the selected row. Authorization and `X-BIT-Signature` both verify. |
+| Read the timestamped first failure before a retry can replace it. Record the delivery ID, `status`, `attempt_count` and `next_attempt_at` in UTC when present. | Saved delivery evidence for the same Order ID and Event ID | The values match **First saved state** in the selected row. If the retry replaced that state before it was captured, mark this check **Inconclusive**. |
+| At the final observation deadline, check the receiver again and reopen the same saved delivery record. Count the receipts and check their hashes and verification results. | Same delivery ID, Order ID and Event ID | The receipt count and saved state match **At the observation deadline**. For **TemporaryError**, the second response is **200**, authorization and signature both verify and the hash matches the first raw body. For **Rejected**, no second receipt or retry is recorded. |
 
 ## Catalogue changes and purchase fees
 
@@ -459,7 +537,13 @@ ReceiverResponse: TemporaryError, Rejected
 
 **Title:** Web Public - Bandsintown - Charge a newly eligible Event after it enters the saved catalogue
 
-**Description:** Add a Music headliner so an Event appears in the public Bandsintown API. Compare two referred orders for the same Event, one while the latest saved catalogue still omits it and one after the saved catalogue includes it. Both orders should have a valid referral. The saved fee should change when the Event enters the saved list.
+**Description:** Add a headliner and buy the same referred ticket twice. The public catalogue can show the Event before the saved catalogue used by checkout includes it.
+
+| Saved order result | First order | Second order |
+| --- | --- | --- |
+| Snapshot at payment | First snapshot omits the Event. | Newer snapshot includes the Event. |
+| Winning referral | First click ID on the Event’s ticket line. | Second click ID on the same Event’s ticket line. |
+| Bandsintown fee | Zero. | Expected fee and tax, paid by the Organizer. |
 
 | Platform | View |
 | --- | --- |
@@ -470,20 +554,26 @@ ReceiverResponse: TemporaryError, Rejected
 
 **Test host and access**
 
-* Use an HTTPS test host where a catalogue GET may save a shared snapshot. Start when the host has no saved snapshot or the latest is more than 60 minutes old. Plan for more than one hour between the catalogue requests that save the two snapshots. Use a test-mode card gateway and test card, with a test name, email and phone. Conversion delivery must be unconfigured or pointed to an approved test receiver.
-* In the Organizer Dashboard, use an employee with **Manage Events** and **Administer Transactions** for the Event’s Organization. **Integrations → Marketplace → Bandsintown** shows **Enabled**. The Organization allows **Continue as guest**.
-* Have a read-only SQL session for the test host. Use the queries below to record snapshot membership, the saved referral and order-level fees. If you cannot read these records, mark **Blocked** before checkout.
+* Use an HTTPS test host approved for catalogue requests that can save a shared snapshot. Start when no snapshot exists or the latest is more than 60 minutes old.
+* Match the Organization to the test-mode card gateway and the approved test conversion receiver or unconfigured state. Have a test card and test contact details.
+* Use an Organizer session with **Manage Events** and **Administer Transactions**. The Organization allows **Continue as guest** and **Integrations → Marketplace → Bandsintown** shows **Enabled**.
+* Have read-only SQL access for the two checks below. If either saved readback is unavailable, mark **Blocked** before checkout.
 
-**Events, ticket and amounts**
+**Events and amounts**
 
-* Use one approved standalone Music Event to edit. Open it in **Build → Events → All events → Manage → Basic info**. It is **Live** and **Public**, starts after the run ends, and has a start, end, timezone and no password. **Discovery → Categories** includes **Music**. **Headliner(s)** is empty. **Event details → Advanced event details → Purchase button text** is **Buy Tickets**. Record the Event ID, direct URL and the named artist to add.
-* On the same host, have a second eligible Event with a lower numeric Event ID. It must stay eligible through both catalogue requests, including the wait for the second saved snapshot. Record its ID. This lets `page_size=1` omit the Event being tested.
-* In **Manage → Tickets**, confirm one **Public** paid Ticket Type has at least two tickets left and is on sale throughout the run. Verify the Event and Ticket Type purchase limits allow this buyer to buy one ticket on each of two orders. Record the Ticket Type ID, name, price and currency. Use the same ticket, online card payment, test contact, delivery and ordinary fees in both orders. Use no discount, credit, payment plan, add-on or Discovery referral. Make two unused `click_id` values. Use a fresh signed-out buyer session for each order and keep the Organizer signed in separately.
-* Record the active Bandsintown rate card’s percent, flat amount, fee base and tax for this ticket. Before paying, write down the expected buyer total and the expected Bandsintown fee before tax, fee tax and their sum when the Event is in the saved catalogue. The fee plus tax should reduce Organizer earnings by that total.
+| Record | Starting state |
+| --- | --- |
+| Event to test | Approved standalone Event. **Live**, **Public**, and scheduled after the run, with start, end, timezone and no password. In **Build → Events → All events → Manage → Basic info**, check **Discovery → Categories** includes **Music** and **Headliner(s)** is empty. Confirm **Event details → Advanced event details → Purchase button text = Buy Tickets**. Record its ID, direct URL and the artist to add. |
+| Control Event | Eligible Event on the same host with a lower numeric ID. It stays eligible through the second saved snapshot. Record its ID. |
+| Ticket Type | In **Manage → Tickets**, check a paid **Public** Ticket Type is on sale through the run and has at least two tickets remaining. Event and Ticket Type limits allow one ticket on each of two orders. Record ID, name, price and currency. |
+
+* Use the same ticket, Online card, delivery, contact and ordinary fees in both orders. Use no discounts, credits, payment plans, add-ons or Discovery referrals.
+* Record the active rate card’s percent, fixed amount, fee base and tax rate. Before paying, record the expected buyer total, pre-tax Bandsintown fee, fee tax and sum for the listed Event.
+* Create two unused `click_id` values and use a different fresh guest browser profile for each order. Keep the Organizer session separate.
 
 **Latest saved snapshot**
 
-In the read-only SQL tool, replace `<Event ID>` with the numeric ID. Run this before and after each purchase and record the returned row.
+Run in read-only SQL with the tested Event’s numeric ID. Record the returned ID, UTC timestamp and membership.
 
 ```sql
 SELECT id, created, <Event ID> = ANY(event_ids) AS contains_event
@@ -495,7 +585,7 @@ LIMIT 1;
 
 **Saved order and ticket line**
 
-In the employee browser, open `GET https://<test-host>/api/venue/<Organization ID>/financials/invoices/<Order ID>/`, using the **Order ID** from **Order confirmed**. Match `transaction_id` and `venue_id`, then use the response’s numeric `id` in this query. Replace `<Event ID>` with the same Event ID used above.
+In the Organizer browser, open `GET https://<test-host>/api/venue/<Organization ID>/financials/invoices/<Order ID>/`. Use the **Order ID** from **Order confirmed**. Match `transaction_id` and `venue_id`. Put the response’s numeric `id` and the tested Event ID into this read-only SQL query.
 
 ```sql
 SELECT i.id AS invoice_id, li.id AS invoice_item_id, g.event_id,
@@ -514,6 +604,8 @@ LEFT JOIN analytics_referralvisit r ON r.id = g.winning_referral_visit_id
 WHERE i.id = <numeric invoice ID> AND g.event_id = <Event ID>;
 ```
 
+For each order, expect one row for the selected Ticket Type, `quantity=1`, `payment_type=2` and `purchase_source_platform=psp_web`. The winner must have `source=bandsintown`, the tested `landing_event_id` and that order’s click ID. A missing or wrong winner is referral **Failed** and fee comparison **Inconclusive**.
+
 **Postconditions:**
 
 * Leave the headliner saved on the approved test Event and keep both orders for comparison. Record the snapshot IDs and UTC capture times, public API `item_id`, both Order IDs and both fee results. Close the guest sessions.
@@ -524,12 +616,15 @@ WHERE i.id = <numeric invoice ID> AND g.event_id = <Event ID>;
 
 | Step Action | Data | Expected Result |
 | --- | --- | --- |
-| Read the latest snapshot before the request. In Postman, request the catalogue with no authorization or cookies, then read the latest snapshot again. Follow `next` until it is null. | `GET https://<test-host>/api/public/events/bands-in-town/?page=1&page_size=1000`, `Accept: application/json`. | **200** on each page. The Event is absent and the lower-ID control appears. A new snapshot appears during the first request and has `contains_event=false`. Record its ID and UTC time. If another pull captured it, keep the API result and mark proof of this request’s write **Inconclusive**. |
-| In the Event’s **Manage → Basic info → Discovery**, select the named artist under **Music → Headliner(s)** and click **Save changes**. Reopen **Basic info**, request the catalogue again within 60 minutes of the first snapshot and run the snapshot query. | Same Event and public Ticket Type. Find its native `item_id` in the full page scan. | The saved headliner appears, and the public API returns exactly one row for this Event with its headliner, direct link and ticket. The latest snapshot still has the first ID and `contains_event=false`. If a different snapshot is already saved, record **Inconclusive** for the timing comparison. |
-| In a fresh guest session, open the tagged Event link and use **Buy Tickets** to add **1** selected ticket. Open **Checkout → Continue as guest**, enter the test contact and click **Continue**. In **Confirm your email**, check the address and click **Confirm**. Stop before paying if the ticket, quantity or buyer total differs. Read the latest snapshot. If missing, mark **Blocked**. If its ID changed or now contains the Event, stop and mark the timing comparison **Inconclusive**. Otherwise use the test card, click **Complete transaction** once and read the snapshot again after **Order confirmed**. | `<Event URL>?click_id=<first unused click ID>`. Stay in the same session through payment. | Checkout shows the prepared ticket and total. **Order confirmed** gives an **Order ID**. Both snapshot reads have the first ID and `contains_event=false`. If the ID changed during payment, mark the timing comparison **Inconclusive**. |
-| Look up the first order and run the saved order and ticket-line query. | First Order ID, its numeric invoice ID and the Event ID. | One row for the selected Ticket Type, quantity `1`, `payment_type=2` and `purchase_source_platform=psp_web`. The winning referral has `source=bandsintown`, the selected landing Event ID and the first test click. If the verified tagged order has a missing or wrong winner, mark referral attribution **Failed** and its fee comparison **Inconclusive**. Pre-tax fee, tax and total are zero or unset on the invoice and line. The line has no Bandsintown fee or fee-tax rows. Record buyer total and Organizer earnings. |
-| Once the first snapshot is more than 60 minutes old, read the latest snapshot, request only page 1 with one result, and immediately read the latest snapshot again. | `GET https://<test-host>/api/public/events/bands-in-town/?page=1&page_size=1`. | **200** with one row for a lower Event ID plus a `next` link. When the first snapshot was still latest immediately before the request, expect a newer snapshot with `contains_event=true`. If another pull replaced the snapshot, record the one-page snapshot check as **Inconclusive**. Record the latest qualifying snapshot ID. If the snapshot or Event is missing, mark the second payment **Blocked**. |
-| In another fresh guest session, open the same Event with the second click ID. Add **1** of the same ticket and repeat guest checkout, including **Confirm** on the email dialog. Stop before paying if the ticket, quantity or buyer total differs. Read the latest snapshot. Pay only if it matches the newer ID and `contains_event=true`. Otherwise stop and mark **Blocked**. After **Order confirmed**, read the snapshot again and look up both saved order lines. | `<Event URL>?click_id=<second unused click ID>`. Use the same card, delivery, test contact and price. | A new **Order ID** with the same Ticket Type, quantity, platform and payment type. The newer snapshot contains the Event on both reads. The winning referral has `source=bandsintown`, the selected Event and the second click ID. If the verified tagged order has a missing or wrong winner, mark referral attribution **Failed** and its fee comparison **Inconclusive**. The line and invoice have the expected pre-tax fee, tax and total. The line has one `fee_type=bands_in_town_fee` row with `is_matched=false` and a `fee_tax_type=bands_in_town_fee_tax` row when tax applies. The buyer total matches the first order and Organizer earnings are lower by the fee plus tax. The first order still shows zero and the original earnings. If the snapshot changed during payment, mark the timing comparison **Inconclusive**. |
+| Read the latest snapshot. In Postman, request page 1 and immediately read the snapshot again. Follow `next` until it is null. | `GET https://<test-host>/api/public/events/bands-in-town/?page=1&page_size=1000`. Use `Accept: application/json`, no authorization or cookies. | **200** on every page. The lower-ID control appears and the tested Event is absent. Record the new snapshot ID and UTC time. It was saved during the page 1 request and has `contains_event=false`. If another pull saved it, mark this request’s write **Inconclusive**. |
+| Add the artist in **Manage → Basic info → Discovery → Music → Headliner(s)**. Click **Save changes** and reopen **Basic info**. Run the full catalogue scan again and read the latest snapshot. | Run the scan within 60 minutes of the first saved snapshot. Find the Event by native `item_id`. | The saved headliner appears. The catalogue returns one matching row with the headliner, direct link and ticket. The first snapshot still has `contains_event=false`. If its ID changed, mark the timing comparison **Inconclusive**. |
+| Open the first tagged link in the first guest profile. Click **Buy Tickets**, add one of the recorded Ticket Type and choose **Checkout → Continue as guest**. Enter the test contact and click **Continue**. In **Confirm your email**, check the address and click **Confirm**. | `<Event URL>?click_id=<first unused click ID>` | The prepared Ticket Type, quantity and buyer total match. Stop before payment if anything differs. |
+| Read the snapshot before paying. If it is still the first snapshot with `contains_event=false`, pay with the test card and click **Complete transaction** once. Read the snapshot again. | Missing snapshot means **Blocked**. A different ID or `contains_event=true` before payment means stop and mark **Inconclusive**. | **Order confirmed** shows an **Order ID**. The first snapshot still omits the Event. If the snapshot changed during payment, mark the timing comparison **Inconclusive**. |
+| Run the **Saved order and ticket line** check for the first order. | First **Order ID** and first test click. | The first click wins. Pre-tax fee, tax and total are zero or unset on the invoice and line. The line has no Bandsintown fee or fee-tax rows. Record the buyer total and Organizer earnings. |
+| Once the first snapshot is more than 60 minutes old, read the latest snapshot, request only page 1 and immediately read the snapshot again. | `GET https://<test-host>/api/public/events/bands-in-town/?page=1&page_size=1` | **200** with one lower-ID Event and a `next` link. If the first snapshot was still latest before the request, a newer snapshot now has `contains_event=true`. A competing pull makes this one-page proof **Inconclusive**. Record the latest qualifying snapshot ID. |
+| Repeat Step 3 in the second guest profile using the second tagged link. Read the latest snapshot before payment. | `<Event URL>?click_id=<second unused click ID>`. Use the same ticket, contact, delivery and price. | The same ticket, quantity and buyer total match. The snapshot matches the recorded newer ID and has `contains_event=true`. If the snapshot is missing, different, or omits the Event, mark **Blocked** before paying. |
+| Pay with the same test card and click **Complete transaction** once. After **Order confirmed**, read the latest snapshot again. | Second guest profile. | A different **Order ID** appears. The recorded newer snapshot still contains the Event. If the ID changed during payment, mark the timing comparison **Inconclusive**. |
+| Run the **Saved order and ticket line** check for both orders and compare their saved amounts. | Both **Order IDs** and their clicks. | The second click wins on order 2. Its invoice and line have the expected pre-tax fee, tax and total. Its line has one `fee_type=bands_in_town_fee` with `is_matched=false`, plus a `fee_tax_type=bands_in_town_fee_tax` row when tax applies. Buyer totals match. Organizer earnings drop by fee plus tax on order 2. Order 1 keeps zero fee and its original earnings. |
 
 ## Event configuration and catalogue membership
 
@@ -810,10 +905,10 @@ Replace the uppercase placeholders before opening the URL. Use a signed-in emplo
 | Public Event ID or slug | `https://beta.showpass.com/api/public/events/EVENT_ID_OR_SLUG/` | For either TC-4 public fixture, expect **200**, the matching `id` and `status=sp_event_active`. Expect `public_inventory_sold_out=false` for Music and `true` for the Comedy date. |
 | Event ID, need Ticket Type IDs | `https://beta.showpass.com/api/venue/1859/events/ticket-types/?event=EVENT_ID` | Expect **200** and the assigned Ticket Types for that Event. Match each `event` to the Event ID, then record the `id` of the required named Ticket Type. |
 | Ticket Type ID | `https://beta.showpass.com/api/venue/1859/events/ticket-types/TICKET_TYPE_ID/` | Expect **200** with matching `id` and `event`. For **Electronic ticket**, `shipping_type` includes `st_print`. |
-| Order ID shown at checkout | `https://beta.showpass.com/api/venue/1859/financials/invoices/ORDER_ID/` | Expect **200**, `venue_id=1859`, `transaction_id` matching the Order ID and numeric `id`. For TC-6, both orders have the same expected `final_amount`. The referred order’s `amount_earned` is lower by the expected Bandsintown fee plus tax. |
-| Numeric invoice `id` from that response | `https://beta.showpass.com/api/venue/1859/financials/invoices/items/?invoice=INVOICE_ID` | Expect **200** and, in TC-6, one ticket line each for A and B. The direct order has no Bandsintown fee rows. In the referred order, only A has the matching pre-tax fee and tax rows in `venue_internal_fees_stat`. The two buyer line amounts stay the same across orders. Follow `next` if present. |
-| Numeric invoice `id` plus one Event or Ticket Type ID | `https://beta.showpass.com/api/venue/1859/financials/invoices/items/?invoice=INVOICE_ID&event=EVENT_ID&ticket_type=TICKET_TYPE_ID` | Expect **200** and lines that match the supplied IDs. Drop either optional filter as needed. For TC-6, use the unfiltered order lines first to include Event B in the zero-fee comparison. |
-| Order ID, need to count issued tickets | `https://beta.showpass.com/api/venue/1859/financials/invoices/ORDER_ID/tickets/` | Expect **200** with `ready=true`. TC-6 has two tickets, one of each selected type. TC-7 has four tickets, two GA and one VIP for A plus one GA for B. **202** with `ready=false` means issuance is pending. Keep ticket codes out of evidence. |
+| Order ID shown at checkout | `https://beta.showpass.com/api/venue/1859/financials/invoices/ORDER_ID/` | Expect **200**, `venue_id=1859`, `transaction_id` matching the Order ID and numeric `id`. For TC-6, `final_amount` matches the expected buyer total and `amount_earned` matches the expected Organizer earnings after deducting the Bandsintown fee and tax. |
+| Numeric invoice `id` from that response | `https://beta.showpass.com/api/venue/1859/financials/invoices/items/?invoice=INVOICE_ID` | Expect **200**. For TC-6, the referred ticket line has the expected fee and tax rows in `venue_internal_fees_stat`. Follow `next` if present. |
+| Numeric invoice `id` plus one Event or Ticket Type ID | `https://beta.showpass.com/api/venue/1859/financials/invoices/items/?invoice=INVOICE_ID&event=EVENT_ID&ticket_type=TICKET_TYPE_ID` | Expect **200** and lines that match the supplied IDs. Drop either optional filter as needed. |
+| Order ID, need to count issued tickets | `https://beta.showpass.com/api/venue/1859/financials/invoices/ORDER_ID/tickets/` | Expect **200** with `ready=true`. TC-7 has four tickets, two GA and one VIP for A plus one GA for B. **202** with `ready=false` means issuance is pending. Keep ticket codes out of evidence. |
 | Event ID plus a UTC time range | `https://beta.showpass.com/api/venue/1859/financials/invoices/stats/?invoice_items__event_for_filtering=EVENT_ID&created__gte=UTC_START&created__lt=UTC_END` | With totals access, expect **200** with `net_sales`, `revenue`, `total_refunds`, `gst_total` and `organizer_charges_total`. Compare amounts with the expected totals for the matching transactions. Use ISO UTC times such as `2026-12-01T16:00:00Z`. An empty **200** leaves totals unverified. The totals permission is **View Transaction Totals** where enabled, or **Manage Transactions** on the legacy permission. |
 
 ### Filter the JSON response
@@ -845,7 +940,7 @@ pbpaste | jq '{next, lines: [.results[] | {
 }]}'
 ```
 
-`fee_value` is the saved amount. Read the pre-tax fee on `bands_in_town_fee` and any fee tax on `bands_in_town_fee_tax`. For TC-6, the direct order and the unreferred Event B should have empty `bit` lists.
+`fee_value` is the saved amount. Read the pre-tax fee on `bands_in_town_fee` and any fee tax on `bands_in_town_fee_tax`. For TC-6, match both values to the amounts calculated before paying.
 
 **Issued tickets by Ticket Type**
 
@@ -882,7 +977,7 @@ These are aggregate transaction totals for the supplied filters. The saved order
 | Check | Evidence to look for in the run | Expected result |
 | --- | --- | --- |
 | Rate card | Organization ID, active Bandsintown Fee ID, linked rate card ID, saved percentage, fixed amount and currency. | TC-1 changes zero fee and rate card records to one active fee and one applicable rate card. Use the saved rate and fee tax to calculate expected purchase amounts. |
-| Catalogue snapshot | Latest snapshot ID, UTC capture time and `event_ids`. | The saved snapshot contains both Event IDs for TC-6 and TC-7 or the single Event ID for TC-8 before checkout. For TC-9, it omits the Event for the first order and contains it for the second. |
+| Catalogue snapshot | Latest snapshot ID, UTC capture time and `event_ids`. | The saved snapshot contains the tested Event ID for TC-6 and TC-8, and both Event IDs for TC-7. For TC-9, it omits the Event for the first order and contains it for the second. |
 | Allocation and delivery | Order ID, Event ID, allocation and delivery record IDs, winning click, linked paid lines, `attempt_count`, `status`, `next_attempt_at` and receiver receipts. | TC-7 has one signed and accepted **2xx** request per referred Event. The unreferred Event has zero requests and allocations. TC-8 **500 → 200** retries with the same body and ends in `success`. **403** leaves `failure` with one attempt and no next attempt. |
 
 If an evidence item is missing, mark that check **Blocked**. For fee-dependent checkout, confirm the applicable saved rate and snapshot before payment.
@@ -902,14 +997,14 @@ LIMIT 1;
 
 ## Other checks from the supplied plan
 
-The attachment adds network proof for consent (TC-1), page and link checks for the catalogue (TC-4), invalid links (TC-5), ticket issuance (TC-6), and two conversion cases (TC-7 and TC-8). The checks below need separate test records or saved evidence.
+The attachment adds network proof for consent (TC-1), page and link checks for the catalogue (TC-4), invalid links (TC-5), and two conversion cases (TC-7 and TC-8). The checks below need separate test records or saved evidence.
 
 | Supplied check | Evidence still needed |
 | --- | --- |
 | Disable sharing and preserve historical charges | Use a prepared disabled Organization with before/after evidence for its catalogue entries, snapshot ID, rate card IDs and paid invoice. The reviewed source requires active participation for new fees, even while an Event remains in the last saved snapshot. Resolve the policy difference with the disclosure before sign-off. |
 | Live catalogue changes and saved history | Use an Event that becomes ineligible after a recorded snapshot. Compare its ID in the previous and replacement snapshots by snapshot ID and UTC capture time. A due GET can save the full eligible Event set even when only a single row is returned. |
 | Catalogue configuration and API limits | TC-10 through TC-12 cover saved Event, recurring performer and Ticket Type variants. Throttling, exact clock boundaries, empty snapshots and unsupported request options require separate engineering evidence. |
-| Referral continuity and purchase exclusions | Replay and malformed links are in TC-5. TC-6 proves zero fee on its direct order. To verify no referral, allocation or conversion on that order, obtain the saved group and allocation counts and receiver readback after normal processing. Signed-in or widget entry, expired visits, unsupplied Events, offline purchases and unpaid baskets need their own fixtures. A zero fee can coexist with a referral or allocation. |
+| Referral continuity and purchase exclusions | Replay and malformed links are in TC-5. TC-6 verifies the fee on a tagged order. Signed-in or widget entry, expired visits, unsupplied Events, offline purchases and unpaid baskets need their own fixtures. A zero fee can coexist with a referral or allocation. |
 | Refund, real partner listing and reporting | Require an approved refund and settlement fixture, a real partner sandbox listing with a receipt, or a supported reconciliation report respectively. Domo reporting, refunds and real partner ingestion remain unverified. |
 
 For an example fee calculation, two tickets at 100.00 and one at 150.00 give 350.00 face value. With a confirmed 1% fee, zero fixed amount, 5% tax on that fee and no other charges, the Organizer deduction is 3.68 after line rounding. Use the saved rate and tax for the actual test Organization.
@@ -1048,3 +1143,77 @@ The December 1 SPT snapshot retrieved all 2,504 cases. Both direct Dashboard sui
 The Backend and Frontend Masters traced the saved rate and both fee layouts at backend `5c1a47288d` and frontend `1c325f5a56`. The Release Engineer and Qase Police asked for the authorized Finance role, a way to match the displayed card to the saved record, and **Grouped View** when available. Those checks are in TC-13. Vault agents use user-supplied evidence for this Admin-only screen. Execution is **Not run**.
 
 The QA Lead marked TC-13 **Ready to use**. The December 1 dry run previewed one create in Dashboard suite `1268`. Qase saved [SPT-6050](https://app.qase.io/case/SPT-6050). Readback matched the title, description, Dashboard/Desktop, Preconditions, Postconditions, both tags, and all three steps. The case has no Single parameters.
+
+### Checkout EventSetup parameters
+
+On December 2, 2026, Qase readback verified that [SPT-6042](https://app.qase.io/case/SPT-6042) in Checkout suite 1269 saved one Single **EventSetup** parameter with 11 values and six steps. Each run uses one tagged Bandsintown checkout. The update renamed `PackagedTicket` to `PricedPresetPackage`, `TicketWithDiscount` to `PartiallyDiscountedTicket`, `FreeEvent` to `FreeTicket`, and `AttractionEvent` to `CatalogueListedAttraction`. A FreeTicket expects zero BIT rows. A CatalogueListedAttraction must sell its own paid ticket, listed under that Attraction’s Event ID. Two read-only queries verify the saved click and fee amounts. The title, postconditions and tags match the prior saved case. The QA Lead signed off on the exact update after the Backend Master, Frontend Master, Release Engineer and Qase Police reviews. Execution is **Not run**.
+
+The one-order publication of [SPT-6042](https://app.qase.io/case/SPT-6042) used one Qase Single parameter, **EventSetup**, for single-day General Admission, one date of a recurring Event with General Admission, and single-day assigned seating. Each value uses one Event, one Bandsintown click and one paid order to check the saved referral, exact fee and tax, buyer total and Organizer earnings. **Northline Sessions** is the prepared single-day General Admission fixture once it is Live and in the saved catalogue. The recurrence and seating runs need their own eligible fixtures. [[03 Test Cases/Organizations/Bandsintown Beta Sidebar Run#Event preparation handoff|Beta fixture handoff]]
+
+Before this update, the December 2 Qase readback showed four additional saved values, `PackagedTicket`, `TicketWithDiscount`, `FreeEvent`, and `AttractionEvent`. That revision required a paid Public Ticket Type and a positive fee and tax. A partial discount fits if the expected fee uses the configured base. A free checkout needs a zero-fee expectation. An attraction child is excluded from the catalogue. A priced Package needs a line-level check for the paid Package and its included tickets. Its Step 4 expected the saved referral and Event and Ticket Type IDs. The SQL returned only the fee and tax rows for Step 5.
+
+| Added EventSetup value | Additional proof from one tagged purchase |
+| --- | --- |
+| `RecurringDateAssignedSeat` | Use an individual date with a mapped Public Ticket Type. Select one available seat. Verify the paid line uses the date's Event ID and Ticket Type and saves the expected click and fee. |
+| `SingleDayTicketPassword` | Use a Public Ticket Type with its own password on a catalogue-eligible Event. Enter the ticket password, buy one ticket, and verify the same click and fee on the saved line. |
+| `SingleDayPayWhatYouCan` | Select a positive amount different from the suggested amount. Verify the order reflects the selected amount and the fee and tax use the configured base for that ticket. |
+| `LockedPriceGeneralAdmission` | Use a Ticket Type with saved `has_price_lock=true` and independently recorded locked fees. Verify those amounts stay in place and the current BIT fee and tax are added once. |
+
+For broader Event setup coverage, `MultiDayGeneralAdmission` and `PublicOnlyGeneralAdmission` use the same buyer actions. A generated date that inherits its Comedy headliner is a stronger fixture for the existing recurring-date value. Check its performer, Event ID and Ticket Type in the catalogue, then verify attribution and fee on the selected date. These are proposals. Execution is **Not run**. [Recurring seat inheritance](/Users/christianvaldez/Documents/Showpass/repos/web-app/apps/tickets/tests/api/venue/events/test_api_venue_based_recurring.py:1921) · [Ticket password field](/Users/christianvaldez/Documents/Showpass/repos/showpass-frontend/packages/core/src/shared/modules/events/components/ItemPasswordEntry/ItemPasswordEntry.web.tsx:57) · [Pay What You Can price](/Users/christianvaldez/Documents/Showpass/repos/web-app/apps/tickets/models/order_management/order_items.py:842) · [Locked price fee test](/Users/christianvaldez/Documents/Showpass/repos/web-app/apps/financials/tests/services/fees/test_bands_in_town_fee_isolation.py:996)
+
+| Other checkout setup | Coverage decision |
+| --- | --- |
+| Event-wide password | SPT-6047 already checks that a protected Event is excluded from the catalogue. A checkout check would unlock the Event and expect zero Bandsintown fee once its ID is absent from the saved catalogue. A click can still be recorded. |
+| Ticket Type password | Separate from Event-wide protection. The catalogue query does not filter by Ticket Type password. The published checkout variant verifies that both IDs are listed, unlocks the ticket with **Enter ticket password**, and checks the saved fee. The fixture still needs verification. |
+| Priced Package | The published checkout variant uses an eligible Preset Package with one priced ticket and zero-priced included tickets. Check the fee is absorbed on the priced Package line once. Verify the included tickets have their own Event IDs and carry no duplicate fee. Backend integration coverage uses a prepared snapshot, so the manual fixture still needs catalogue and checkout checks. |
+| Multi-day standalone Event | Eligible before its start when it meets the same listing rules. The proposed fee runs focus on distinct checkout paths. The separate calendar-boundary check belongs with catalogue timing. |
+
+Sources at backend `5c1a47288d` and frontend `1c325f5a56`. [Catalogue rules](../../../web-app/apps/tickets/queries/event_management/bands_in_town.py#L27) · [Package pricing assertion](../../../web-app/apps/financials/tests/services/fees/test_bands_in_town_fee_isolation.py#L1135) · [Public checkout steps](../../../showpass-frontend/packages/core/src/app-contexts/public/features/event-purchase/ui/components/EventPurchaseContent.tsx#L223)
+
+The QA Lead marked the first local TC-6 parameter revision **Ready to use** after the Backend Master, Frontend Master, Release Engineer and Qase Police reviews. Execution is **Not run**.
+
+#### December 2 checkout readability review
+
+The follow-up [SPT-6043](https://app.qase.io/case/SPT-6043) copy edit puts test receiver access first and supplies two read-only queries for the snapshot and the saved deliveries. Qase readback matched the updated title, description, preconditions and six steps, including both existing ReferralPattern values. The QA Lead signed off after independent backend and Qase wording reviews. Both SQL queries passed synthetic PostgreSQL checks. The guest purchase and receiver delivery are **Not run**.
+
+A later copy edit shortened [SPT-6041](https://app.qase.io/case/SPT-6041) and split the new-click and invalid-POST checks into separate steps. Qase readback matched the title, description, preconditions and all five steps. It preserved the Platform/View, Checkout suite 1269, tags and postconditions. Qase Police and the QA Lead reviewed the saved wording. Execution is **Not run**.
+
+Reviewed all five saved cases in checkout suite `1269`. Before the copy edit above, SPT-6041 had four steps. SPT-6043 and SPT-6044 group multiple receiver assertions in individual steps. SPT-6045 has the longest expected result. Its best readability improvement would separate catalogue timing, payment and saved fee proof. The saved definitions of those four cases were reviewed for this pass.
+
+The Release Engineer and Qase Police checked TC-6 against the saved SPT-6042. The QA Lead signed off on the exact nine-step revision. Steps 1–4 preserve the direct and tagged order comparison. Steps 5–8 preserve the same buyer charge, exact Organizer and company amounts, the winning referral and the fee rows. Step 9 preserves ticket issuance. The existing general-admission scenario remains and **EventSetup** adds the recurring date and assigned-seat runs. The write scope is **Description, Preconditions, Steps and the Single parameter** of SPT-6042 in suite `1269`.
+
+Published the reviewed update to [SPT-6042](https://app.qase.io/case/SPT-6042) on December 2, 2026. Qase readback matched the exact description, preconditions, all nine steps, and `EventSetup` as one Single parameter with the three intended values. The longest expected result dropped from 692 to 331 characters. The title, suite, Platform/View, tags, metadata and postconditions match the baseline. Execution is **Not run**.
+
+Verified a Description-only readback on SPT-6042 using the **Create event** choices **One event** and **Several dates or showtimes** under **When can people attend?**. The case still requires a one-day Event for the one-day variants and the selected date’s own public link, Event ID and Ticket Type for the recurring-date variant. [Showpass labels](../../../showpass-frontend/packages/core/src/app-contexts/dashboard/features/events/event-create/constants/event-create.ts#L258)
+
+The Guest Tester’s readability revisions for SPT-6043 through SPT-6045 were checked against the current saved cases by the Release Engineer and Qase Police. The QA Lead signed off on the exact six, five and nine step revisions. TC-7 retains per-Event allocations, signed payload fields, ticket issuance and duplicate detection. TC-8 retains the first saved failure, matching signed retry body or terminal rejection and the final observation. TC-9 retains both catalogue comparisons, the snapshot checks around each payment, both winning clicks and invoice fee proof. The write changes only Description, Preconditions and Steps in suite `1269`. Both saved Single parameters keep their existing values. SPT-6045 remains one fixed scenario.
+
+Published the three-case update on December 2, 2026. Qase readback matched the exact updated fields, all 20 steps, and the prior metadata and postconditions. [SPT-6043](https://app.qase.io/case/SPT-6043) still has `ReferralPattern` with `EventAOnly` and `BothEvents`. [SPT-6044](https://app.qase.io/case/SPT-6044) still has `ReceiverResponse` with `TemporaryError` and `Rejected`. [SPT-6045](https://app.qase.io/case/SPT-6045) still has a single fixed scenario. Execution is **Not run**.
+
+The next [SPT-6042](https://app.qase.io/case/SPT-6042) readback started from the user’s shortened saved case. The Description now says both Events must be in the latest saved Bandsintown catalogue, which link carries the click, and which saved ticket line should carry the fee and tax. Qase readback verified that the user’s deletions, nine steps and three saved EventSetup values were preserved.
+
+The user narrowed [SPT-6042](https://app.qase.io/case/SPT-6042) to one Bandsintown purchase. The QA Lead signed off on the five-step case. Qase readback matched the title and all revised fields and preserved the three Single EventSetup values. Execution is **Not run**.
+
+### Checkout coverage beyond Event setup
+
+The Guest Tester owns the purchase paths and the Organizer Tester owns saved order proof. The December 1 publication covers click capture and replay (SPT-6041), a fresh guest’s full-price card purchase (SPT-6042), conversion delivery and retry (SPT-6043 and SPT-6044), and a newly listed Event gaining fee eligibility (SPT-6045). Those cases can all pass while an already-open cart uses the wrong click or an otherwise eligible ticket saves the wrong fee. The EventSetup draft varies what the buyer buys. These candidates vary when the fee changes, how much it is, and which lines pay it.
+
+| Proposed checkout candidate | Suggested parameter | Action and expected saved result |
+| --- | --- | --- |
+| Apply a click to an existing cart | `ReferralChange`: `FirstClickAfterCart`, `NewerClickThenReplay` | Start with one eligible ticket already in the cart. In the same browser, open the Event with its first click, or capture a newer click then revisit the older link. Reprice the same basket and complete checkout with the test card. The Event’s saved winner is the newly eligible click. The buyer total stays the same and the Organizer pays one fee plus its tax. Use the basket ID and the saved winner on the paid invoice line. |
+| Recalculate the fee when quantity changes | `FeeCalculation`: `Regular`, `Itemized` when both saved configurations are available | Use one paid Ticket Type with a purchase limit and stock of at least three. With a qualifying click, change quantity on the same basket from 1 to 3, back to 1, then to 3 again. Use a fee base and tax rate recorded before the run. Check saved fee and tax after each change. Pay with quantity 3 and match the final basket values to the saved invoice line. In a fixture with $100 tickets, a 1% fee, no fixed fee and 5% tax on the fee, the absorbed amounts are $1.05, $3.15, $1.05 and $3.15. The invoice line saves $3.15 once. |
+| Apply and remove a partial discount | `FeeBase`: `BeforeDiscount`, `AfterDiscount` with independently verified company fee settings | In the same referred checkout, use **Add discount or gift cards → Add discount → Apply** with a ticket-only partial code. Remove it and check the original amounts return. Apply it again and complete payment. The same referral wins throughout. The Bandsintown calculation uses the Organization’s company fee inputs, which can include either subtotal. For a $100 ticket reduced to $80, with just the selected subtotal as the fee base, a 1% fee, no fixed fee and 5% tax on the fee, the discounted invoice line saves $1.05 before-discount or $0.84 after-discount. The coupon reduces the ticket price by $20 in either setup. |
+| Charge the paid ticket alongside an ineligible ticket for the same Event | `CompanionTicket`: `Free`, `FullyDiscounted`, `PaymentPlan` with a verified buyer flow | Add one full-price ticket and one named companion for the same referred Event. Apply the 100% code to the companion only, or select the prepared installment plan for the companion. Both lines can save the winning referral. The paid ticket has the exact Organizer-paid fee and tax. The companion saves zero, and if conversion is checked, only the qualifying paid ticket contributes to its quantity and amounts. A delivery charge on the fully discounted ticket must not make that ticket fee-eligible. Use a supported buyer setup for installments. |
+| Remove a referred Event from the cart | One scenario | Add referred Event A and direct Event B. Verify A’s positive fee in the basket, then remove A and buy only B. The saved basket and B’s invoice line have zero Bandsintown fee and tax. B has no winning referral. Ordinary prices and fees for B still match the prepared amounts. |
+| Replace Discovery charges when Bandsintown wins | One scenario | Start with a paid ticket from a Discovery link. Verify a positive Discovery fee and zero Bandsintown fee. Open the same Event’s tagged link in that session and reprice the same basket. The saved winning click is the Bandsintown click, Discovery charges become zero, and the Organizer absorbs the expected Bandsintown amount. Ordinary service fees remain correct. Both cards must apply to the test purchase. |
+| Stop charging when a purchase no longer qualifies | `EligibilityChange`: `RemovedFromSnapshot`, `ReferralExpired` with a prepared checkout | For a still-purchasable Event, start with proof of a positive fee. In `RemovedFromSnapshot`, keep the same unexpired visit and reprice after the latest saved catalogue omits the Event. The visit still wins and the fee is zero. In `ReferralExpired`, keep the Event in the latest saved catalogue and confirm the session has no other eligible visit. Reprice after the saved `eligible_until` has passed. The winner and fee both clear. Use the current snapshot ID, UTC time and saved expiry to prove the setup did not change in another way. |
+| Preserve the referral through sign-in and repeat checkout | `BuyerSession`: `SignInDuringCheckout`, `RepeatInSameBrowser`, `FreshBrowserSameEmail` | Start with an eligible click in a guest session. For sign-in, continue that basket after signing into a test account. For a repeat, open the Event’s direct link and create a different basket within the original eligibility window. Both paths should save the original click as winner and the exact Organizer fee. A different browser with the same guest email and no click must save zero Bandsintown fee and no winner. Keep basket and Order IDs so the repeat and control can be distinguished. |
+| Follow a tagged link into direct Widget checkout | One separate entry-point scenario | On the assigned Showpass host, open `/widget/tickets/events/purchase/<Event slug>/?click_id=<fresh ID>` in the top-level browser and finish the approved test purchase. Verify the saved platform is `psp_widget`, the winner matches the Event, and the matching Widget card produces the expected Organizer-paid fee. A top-level run leaves embedded cross-site Widget and native Mobile coverage open. |
+
+Pending basket checks need approved read-only evidence for the same basket ID, native Event ID, Ticket Type, quantity, saved winner, `pre_tax_bit_charges`, `bit_charges_tax`, `bit_charges` and buyer total. When Discovery is under test, also record its charge and ordinary service fees before and after. For the final order, match each saved ticket line by Order ID, Event and Ticket Type and use the same fee and Organizer earnings checks as TC-6. These observations establish which price or referral changed. A paid order alone cannot prove an earlier cart calculation.
+
+**Rate-card overlap needs a priority regression.** The recorded local selector result shows one standard card and one narrower Web-only card can pass activation readiness. With two eligible Organizer-paid cards for the same Web ticket, pricing drops the fee. The Finance display case can pass without exposing this. Use a pre-existing approved test fixture with independently confirmed card IDs and selectors and get the intended overlap handling confirmed before writing a pass expectation. There is no verified Beta purchase for this setup.
+
+**Further checkout paths.** A Public attraction child that can still sell directly is a useful zero-fee purchase fixture because the catalogue excludes attraction children. A separate browser run is needed for each supported payment handoff such as Affirm. A provisioned Afterpay selector or Mobile selector alone does not establish a usable buyer entry point. A decline and retry case needs a test gateway that can provide both outcomes and saved payment evidence. Keep these visible as candidate or blocked coverage until their exact fixtures and supported paths are verified.
+
+Source-backed comparison, no new Qase cases. Execution is **Not run**. [Late capture, replay and Discovery assertions](../../../web-app/apps/tickets/tests/api/user/baskets/test_api_user_based_basket_referral_context.py#L227) · [Expiry assertion](../../../web-app/apps/tickets/tests/api/user/baskets/test_api_user_based_basket_referral_context.py#L638) · [Fee and tax at quantity](../../../web-app/apps/financials/tests/services/fees/test_bands_in_town_fee_isolation.py#L904) · [Ineligible companion assertions](../../../web-app/apps/financials/tests/services/fees/test_bands_in_town_fee_isolation.py#L334) · [Bandsintown fee calculation inputs](../../../web-app/apps/core/models/abstract/fees.py#L1207) · [Checkout card selection](../../../web-app/apps/tickets/models/order_management/order_basket.py#L3321) · [Widget route](../../../showpass-frontend/packages/next-app/pages/widget/tickets/events/purchase/[eventSlug].tsx#L79)

@@ -75,7 +75,7 @@ When a transfer assignment leaves quantities open and partial transfer is applic
 
 Give checkout, send, and acceptance separate assignments, account scopes, stopping points and review decisions. Use the original case’s supported path. The City partial-transfer pilot uses the four-ticket and three-ticket defaults, with a distinct buyer and recipient.
 
-Pause at the first blocked action. Leave the browser on the relevant screen for sign-in, a verification code, agreement to terms, or an approved payment handoff. For sandbox checkout, use the approved test card and billing details when they are available and verify the active payment method is in test mode. State the record, quantity, expected outcome, and exact action the user needs to take. If a submit times out or its outcome is unclear, reopen the order or transfer state before considering another submit. Resume at the first unfinished action using the same record and proof. Keep the shared review policy for plan changes and reuse earlier readiness answers that still apply.
+Use [[#Work through recoverable interruptions]] for checkout and transfer friction. Pause the dependent action when it needs sign-in, a verification code, agreement to terms, a payment handoff, or a decision from the user. Leave the browser on the relevant screen and state the record, quantity, expected outcome, and exact action the user needs to take. For sandbox checkout, use the approved test card and billing details when available and verify test mode on the active payment method. If a submit times out or its outcome is unclear, reopen the order or transfer state before considering another submit. Resume at the first unfinished action using the same record and proof. Reuse earlier readiness answers that still apply.
 
 #### Sandbox checkout defaults
 
@@ -88,16 +88,24 @@ Use these defaults when the case does not specify a payment or protection scenar
 ### Check test data and cleanup before changing it
 
 - Confirm the selected record can support the intended action: sale window, available quantity, required role/flag and relevant sold/locked/used state. A public listing or `sold_out=false` does not establish that sales are currently open.
-- If the record cannot support the check, prefer a ready alternative already supplied. Avoid a long search through unrelated records; name the missing setup and continue independent in-scope work when no suitable replacement is available.
+- Prefer the user's named QA fixture and reuse its suitable records. If a required test-only record is missing, have the Organizer Tester handle the scoped Dashboard setup within the same reviewed live plan, then hand the verified record to the tester who runs the downstream check. Apply the [QA Vault's fixture authorization](../AGENTS.md#projects-and-changes) and carry forward the user's existing choices.
 - Before adding an item or saving a change, identify its supported removal/restoration action and record the baseline. Prefer data with quick, reversible cleanup for smoke checks. Do not add more items to solve an existing cleanup problem or repeatedly extend a reservation while investigating another feature.
 - Verify cleanup through the same host, session and purchase flow that created the change. An empty first-party checkout does not prove an embedded host's cart is empty. A quantity of zero in an unsaved picker does not prove the saved item was removed.
 - If cleanup becomes blocked, prioritize safe restoration and stop dependent mutations. Use only authorized supported actions. If a timed reservation must expire, distinguish expiry from explicit removal, verify the fresh final cart and report any unverified inventory release. Do not clear unrelated browser/session data as a shortcut.
 
 ### 2. Test and Follow Through
 
-Execute the selected checks in risk order using the relevant source rules and handbook guidance. Establish the required starting state before judging the result. An unavailable browser capability or missing test record is a named gap, not a reason to silently substitute another check or claim success.
+Execute the selected checks in risk order using the relevant source rules and handbook guidance. Establish the required starting state before judging the result. When a browser capability or record is unavailable, name the affected assertion and continue collecting evidence for the others.
 
-Investigate suspicious results safely. Check whether the failure repeats and whether the actual configuration explains it. Continue independent checks covered by the current approval. If new evidence changes the plan, record the revision and the reason in the same note. Use the shared review policy and wait for fresh QA Lead sign-off before acting on the revised plan. Apply the user's authorization to any expanded scope or data change.
+#### Work through recoverable interruptions
+
+1. Identify what the message, disabled control, or error actually prevents. Keep the requested starting data and expected result in view. Check which in-scope actions remain available and whether they reach the same result.
+2. Try the nearest supported path within the approved scope. Use **Back**, edit an existing selection, reopen a panel, or correct a test input that the case leaves open. Preserve in-progress data when it is part of the test. If a write may already have succeeded, verify the saved state before retrying. Keep application validation and the plan's stop conditions in effect.
+3. Record which assertions you executed and what each proved. Mark only a genuinely prevented assertion **Blocked** and name the missing evidence or prerequisite. Label an unattempted check **Not run**. Record any useful supplemental variant with its own result. Continue independent checks before handing work back to the user.
+
+For example, a checkout test asks you to fill only guest entries 2, 3, and 5 and reduce five tickets to two. If required fields disable **Continue**, return to **Review** and reopen **Questions** once. Confirm that 2, 3, and 5 still have their answers and 1 and 4 are blank. If navigation clears the answers, record that starting-state gap before drawing any conclusion about reduction. If they remain, go back to **Review**, reduce the same cart to two, and reopen **Questions**. Check that the original entries 2 and 3 and their answers appear in order. Verify saved answers with a fresh read and compare group IDs through available request evidence. Filling the other entries changes the scenario and gives a separate result.
+
+Initial sign-off covers routine recovery inside the approved scope under the same plan revision. Return to the [[06 Prompts/Showpass Release Engineering Handoff#Plan the proof and stopping point|shared review workflow]] when the next action changes the agreed target, actor, proof, data effects, cleanup, or stopping point. Apply the user's authorization to the changed work before proceeding.
 
 ### 3. Bring Back Evidence
 

@@ -10,6 +10,8 @@ status: Local draft; all cases unexecuted
 
 [[03 Test Cases/Discounts/BOGO/00 Start Here|Start Here]] · [[03 Test Cases/Discounts/BOGO/01 Acceptance Criteria|Acceptance map]]
 
+This card records the October automatic-offer scope. On develop, the checkout code field also accepts eligible offers configured for customer-entered activation. TC-C06 below is specific to an automatic offer. [[03 Test Cases/Discounts/BOGO/Customer/00 Customer - How to Test#Start with these three tests on develop|Current develop cases]]
+
 ## Sources Reviewed
 
 - [Jira SPW-20177](https://showpass.atlassian.net/browse/SPW-20177) — [Fan Expo P2] BOGO Backend: Integrate automatic basket application and purchase validation; status BETA QA; description, comments, parent, subtasks and links read. Priority: Medium.
@@ -34,7 +36,7 @@ We are testing whether the relevant actor can complete this card’s V1 workflow
 
 ## Source-backed Behavior
 
-POST/full PUT recalculate and clear historical BOGO state atomically; GET is read-only. Manual BOGO codes are rejected. Compatible Apply to each discounts require existing stacking controls; Apply once suppresses BOGO. Locked payment setup rejects changed allocations; confirmed provider completion uses saved values rather than repricing after irreversible payment. Complimentary/auto-generated, waitlist and payment-plan contexts do not receive BOGO.
+POST/full PUT recalculate and clear historical BOGO state atomically; GET is read-only. Checkout rejects the internal identifier of an automatic offer when entered as a customer code. Compatible Apply to each discounts require existing stacking controls; Apply once suppresses BOGO. Locked payment setup rejects changed allocations; confirmed provider completion uses saved values rather than repricing after irreversible payment. Complimentary/auto-generated, waitlist and payment-plan contexts do not receive BOGO in this October snapshot.
 
 ## Recommended Test Data and Setup
 
@@ -131,7 +133,7 @@ TC-C02/C03/C06/C07/C09/C10/C11; shared Box Office TC-B01. Backend: full PUT hist
 
 **Title:** Public Checkout - Discounts - Reject a Buy Get identifier entered as a discount code
 
-**Description:** Checks that entering an internal Buy/Get promotion identifier does not activate BOGO. The customer receives the normal invalid-code result without changing selected tickets.
+**Description:** An automatic Buy/Get offer has an internal identifier for staff. Entering that identifier into checkout shows the invalid-code message and keeps the selected tickets unchanged.
 
 | Platform | View |
 | --- | --- |
@@ -144,7 +146,7 @@ TC-C02/C03/C06/C07/C09/C10/C11; shared Box Office TC-B01. Backend: full PUT hist
 
 * An administrator has enabled global switches enable_bogo_discounts and enable_multi_auto_discount, included the selected venue in multi_auto_discount_venue_ids, and saved Allow auto discount and Allow multi discounts on that Standard or Premium venue.
 * The administrator has saved a public, non-deleted Buy/Get promotion for one published event, allowed Online public checkout, and selected the stated standalone ticket types on the Buy and Get sides. A standalone ticket type is sold by itself and is not recurring, a package, a package component, or an issued-ticket link.
-* Administrator supplies the internal identifier for one Buy 2/Get 1 promotion on a $20 ticket type. Start with only two selected eligible tickets and no other discounts.
+* Use the internal identifier for one **Automatic** Buy 2/Get 1 promotion on a $20 ticket type. Start with only two selected eligible tickets and no other discounts.
 
 | Step Action | Data | Expected Result |
 | --- | --- | --- |
