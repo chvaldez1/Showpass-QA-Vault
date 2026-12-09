@@ -146,9 +146,9 @@ The first group checkout showed persistent loading in Payment. The card form loa
 
    **Actual — Not run.** The rerun created the qualifying 120-ticket order. The follow-up checkout with that buyer was not attempted.
 
-## Qase regression case draft
+## Qase regression case
 
-The SPT search found standard public Group Sale hold checkout in [SPT-4030](https://app.qase.io/case/SPT-4030) and above-ticket-type-limit hold creation in [SPT-4027](https://app.qase.io/case/SPT-4027). The saved cases do not require a signed-out customer to complete a hold above the event's saved **Maximum tickets per customer**. This draft covers that specific condition. Publication is pending. Execution of the Qase draft is **Not run**.
+Published as [SPT-6053](https://app.qase.io/case/SPT-6053) in **Group Sales + Holds (688)** on December 6, 2026. The case checks that a signed-out customer can complete a Group Sale hold above the Event's saved **Maximum tickets per customer**. Qase execution is **Not run**. [SPT-4030](https://app.qase.io/case/SPT-4030) covers standard public Group Sale hold checkout, and [SPT-4027](https://app.qase.io/case/SPT-4027) covers above-ticket-type-limit hold creation.
 
 ### TC-6: Complete a Group Sale hold above Maximum tickets per customer
 
@@ -205,9 +205,19 @@ The SPT search found standard public Group Sale hold checkout in [SPT-4030](http
 
 ## Postconditions and references
 
-Qase search on November 30, 2026, around 1:20 p.m. Mountain time retrieved **2,492 unique active SPT cases**. The search covered IDs, titles, tags, descriptions, prerequisites, parameters and steps for Group Sale holds and event, basket and customer purchase limits. The six cases in suite **688** and nearby limit cases were reviewed. The proposed create is **TC-6** in **Group Sales + Holds (688)**, which contains SPT-4030. The ordinary checkout, regular hold and returning buyer checks are separate from this successful purchase case.
+Qase search on November 30, 2026, around 1:20 p.m. Mountain time retrieved **2,492 unique active SPT cases**. The search covered IDs, titles, tags, descriptions, prerequisites, parameters and steps for Group Sale holds and event, basket and customer purchase limits. The six cases in suite **688** and nearby limit cases were reviewed. The ordinary checkout, regular hold and returning buyer checks are separate from this successful purchase case.
 
-Qase Police marked the final submitted fields **Ready to copy** and the independent QA Lead marked them **Ready to use**. The Qase create dry run verified suite **688**, **7 steps**, no parameters and tags `box-office`, `group-sales`, `holds`. Publication is awaiting the user's exact-case approval.
+Qase Police marked the final submitted fields **Ready to copy** and the independent QA Lead marked them **Ready to use**. On December 6, the user approved the exact TC-6 create in the existing suite **688**. Qase assigned **SPT-6053**. Readback matched the approved title, description and Platform/View table, preconditions, postconditions, all **7 steps** in order, no parameters, and tags `box-office`, `group-sales`, `holds`. [SPT-6053](https://app.qase.io/case/SPT-6053)
+
+### Coverage check for publication
+
+| Failure and who would see it | Vault evidence | Assertion |
+| --- | --- | --- |
+| An Organizer tests the wrong Event or a cap that never saved. | [TC-01](#tc-01-create-and-publish-the-event) · [[03 Test Cases/Holds/Holds QA Library#Setup and proof|Hold setup]] | TC-6 step 1 reopens the recorded Event and verifies the **50-ticket Event cap**, **50 online**, **500 Box Office**, and a blank ticket-type **Per-user limit**. |
+| The Box Office employee saves a regular hold, reserves the wrong quantity, or assigns it to the wrong buyer. | [TC-02 rerun](#rerun-with-a-separate-qa-order) · [SPT-4027](https://app.qase.io/case/SPT-4027) covers creating holds above the online ticket-type limit. | TC-6 steps 2–4 verify **Group sale override**, the selected group, and a saved active **Group sale** row with the buyer link and **120 Adult**. |
+| The signed-out buyer is blocked by the Event cap or loses tickets before Payment. | [TC-02 rerun](#rerun-with-a-separate-qa-order) · [SPT-4030](https://app.qase.io/case/SPT-4030) covers standard public link checkout. | TC-6 step 5 requires Payment to open without a limit error and show the correct buyer, 120 tickets, CAD $600.00 subtotal and the recorded hold total. |
+| The buyer sees confirmation, but the employee finds a missing, duplicate, or incomplete paid order. | [TC-02 rerun](#rerun-with-a-separate-qa-order), Beta invoice **960871** | TC-6 steps 6–7 verify checkout completion and exactly one matching sale, with 120 Adult tickets and the held total. |
+| The Event cap fails to block ordinary checkout, a regular hold, or a later order by the group buyer. | [TC-03](#tc-03-reject-a-51-ticket-ordinary-checkout), [TC-04](#tc-04-reject-a-51-ticket-regular-hold), [TC-05](#tc-05-count-the-paid-group-order-toward-the-buyers-limit) are **Not run**. | Deferred from this publication. Each needs its own buyer attempt and proof that the event-limit message appears without a new sale. |
 
 The event remains on sale. The first unpaid hold was released and stock was restored. Chrome stopped responding later in that first attempt, so its local cart could not be rechecked. The rerun kept the separate paid QA order as evidence. A third **GA** tier with 1,000 tickets appeared on the first attempt's final Dashboard readback outside this run's setup. [Tickets](https://beta.showpass.com/manage/events/spd-2928-qa/ticket-types/)
 
