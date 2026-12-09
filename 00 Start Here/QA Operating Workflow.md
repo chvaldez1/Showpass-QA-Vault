@@ -12,6 +12,13 @@ Help the team release with evidence, turn repeated checks into reliable automati
 
 Use [[06 Prompts/Showpass Release Engineering Handoff#Apply the review layer|the shared review policy]] to choose full review, short review, or draft-only scope. Keep any reviewer findings and QA Lead sign-off in the same work note and reuse them when the same revision moves between prompts.
 
+## From request to evidence
+
+1. Identify the requested result, format and stop point. Route the owner and independent reviewer in [[00 Start Here/Showpass QA City#Route short QA prompts|QA City]]. Start with the existing feature/work note and retain prior proof.
+2. Retrieve the affected records and constraints from the [[02 Feature QA/Domain/Showpass Product Domain|domain index]]. Select the [[00 Start Here/Showpass QA Handbook/00 Index#Retrieve only what applies|handbook sections]] needed to choose an assertion. Record the documented expectation, current implementation or question, and the live proof still needed.
+3. Trace changed, disputed or incomplete rules from the [[01 Repositories/Showpass QA Source Map|source map]]. Compare existing exact assertions when coverage is in scope. Prioritize the failure with the biggest user effect, a supported clean control and the distinct boundary or recovery that could produce a false pass.
+4. Use the appropriate workflow below. Pass the scoped evidence packet to reviewers. Execute only under the relevant approval, and pair each result with reproducible proof or a named blocker. Capture new verified learning in the existing source or domain note using [[00 Start Here/Showpass QA Handbook/11 Sources and Maintenance#Refresh the domain records|the refresh procedure]].
+
 ## Choose the work
 
 | Request | Start with | Finish with |

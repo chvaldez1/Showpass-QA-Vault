@@ -10,7 +10,7 @@ status: Source-informed walkthrough; not an executed test result
 
 [[00 Start Here/Showpass QA Handbook/00 Index|Handbook index]] · [[00 Start Here/Showpass QA Handbook/12 Venue Client and Scenario Setup|Venue, client, and scenario setup]] · [[00 Start Here/Showpass QA Handbook/11 Sources and Maintenance|Source map]]
 
-**Roles:** Organizer configures allowed fees/taxes; Admin-managed internal fees/rate cards use the approved setup owner; Customer purchases; permitted Venue Employee performs adjustment.
+**Roles:** Organizer configures allowed fees/taxes and the user supplies applicable saved Admin-managed fee or rate-card values. Customer purchases and the permitted Venue Employee performs the adjustment.
 
 ## Prepare the settings and independent calculation
 Choose currency, gateway/method, pricing mode, actual Venue/Event/item inheritance, and one isolated Event or Ticket + Product Package. Do not change a shared Venue rate card just to get a variation.

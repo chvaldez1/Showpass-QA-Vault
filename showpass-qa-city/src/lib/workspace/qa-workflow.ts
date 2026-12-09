@@ -119,10 +119,19 @@ export const browserOutcomeLabels = {
 export const browserResultSchema = z.object({
   outcome: z.enum(browserOutcomes).default("passed"),
   summary: z.string().trim().min(1, "Enter what was verified in Codex.").max(2000),
+  evidenceReference: z.string().trim().min(1).max(1000).optional(),
   preview: z.string().trim().max(1000),
   records: builderRecordsSchema.optional(),
   findings: browserFindingsSchema.optional(),
   pilotProof: pilotProofSchema.optional(),
+});
+
+// Historical results retain their original shape. Newly submitted results need an explicit decision.
+export const browserResultSubmissionSchema = browserResultSchema.extend({
+  outcome: z.enum(browserOutcomes),
+}).refine(({ outcome, evidenceReference }) => outcome !== "passed" || Boolean(evidenceReference), {
+  path: ["evidenceReference"],
+  message: "Add the report and check that show the approved outcome was verified.",
 });
 
 export type Proposal = z.infer<typeof proposalSchema>;

@@ -35,7 +35,7 @@ Start here before creating or buying an Event, Product, Package, or Membership. 
 
 ## 2. Check configuration before creating the item
 
-Read first; change only owned test settings required by the scenario. For Admin-managed gateway/flag/rate-card values, obtain the saved value through the approved setup owner. Do not infer them from a visible checkbox or silently grant broader permissions.
+Read first; change only owned test settings required by the scenario. For Admin-managed gateway/flag/rate-card values, ask the user for the exact saved value. Do not infer them from a visible checkbox or silently grant broader permissions.
 
 | Configuration | What you need to know | Connected behavior to check |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Read first; change only owned test settings required by the scenario. For Admin-
 TEA is the team's test environment. A newly created generic Event is a control, not proof that the Organizer's real on-sale configuration works. Begin with an approved read-only production comparison; perform preparation only in the authorized TEA Organization. This handbook does not grant production access or permission to copy records.
 
 1. Select the production Organization and start at **Organization Info**. Record the business details that affect this run, currency, timezone, and visible configuration. Compare the same pages in TEA; do not rely on matching names.
-2. Have an authorized Admin/setup owner compare the owning **Venue** and linked configuration in Django Admin. Review saved gateway type/account ownership, payment mode, fees/rate card, flags, shipping, and enabled integrations. Some values are not shown in Organization Info. Do not save a production record to inspect it.
+2. Ask the user for the applicable saved values for the owning **Venue** and linked configuration. Name the exact gateway/account ownership, test payment mode, fees/rate card, flag, shipping, or integration value needed and tie it to the Venue ID. Work from authorized Dashboard evidence and user-supplied values. If a required value is missing, hold the dependent comparison and finish independent checks.
 3. Reproduce the supported behavior in TEA with approved sandbox gateways, controlled inboxes, and test integration/analytics destinations. Copy relevant settings and relationships—not live credentials, payment tokens, real Customer information, or production transaction history.
 4. Save and reopen each TEA page/record. Check effective values after defaults, inheritance, and normalization. A successful save is not proof that the desired value took effect.
 5. Complete one small clean paid test purchase. Establish that TEA can charge the approved test account, issue the expected items, and reach its enabled downstream destinations before starting the launch matrix.

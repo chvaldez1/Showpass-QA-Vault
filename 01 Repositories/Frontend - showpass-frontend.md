@@ -36,7 +36,7 @@ Frontend feature inventory is derived from:
 - `packages/core/src/app-contexts/user/features/`
 - `packages/core/src/shared/modules/`
 
-The QA folders use product-facing names instead of mirroring the code tree one-to-one. Features shared across Dashboard, Public, User, or shared modules use one test folder.
+Use the [[01 Repositories/Showpass QA Source Map|source map]] for the current domain review revisions. Treat the inventory below as dated navigation and case leads. The QA folders use product-facing names instead of mirroring the code tree one-to-one. Features shared across Dashboard, Public, User, or shared modules use one test folder.
 
 | Frontend source examples | QA feature folder |
 | --- | --- |

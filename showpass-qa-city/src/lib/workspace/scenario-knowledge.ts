@@ -18,6 +18,9 @@ const featureTerms: Record<string, string[]> = {
 const alternateFolders = new Set(["Check-In", "Widgets"]);
 const handbook = "00 Start Here/Showpass QA Handbook/13 Senior QA Integration Passes.md";
 const libraryIndex = `${testCasesFolder}/Test Cases by Feature.md`;
+const domainIndex = "02 Feature QA/Domain/Showpass Product Domain.md";
+const handbookFolder = "00 Start Here/Showpass QA Handbook";
+const sourceMap = "01 Repositories/Showpass QA Source Map.md";
 const builderNotes: Record<BuildPreset, Record<string, string[]>> = {
   event: {
     "Events/00 Create and shared checks/Create event.md": ["SPT-764"],
@@ -85,6 +88,21 @@ async function readSection(vault: string, note: string, heading: string) {
   return lines.slice(start, end === -1 ? undefined : end).join("\n").trim();
 }
 
+async function readDomainChecks(vault: string, subject: string) {
+  const index = await readSection(vault, domainIndex, "## Retrieval");
+  const terms = searchable(subject);
+  const candidates = [...index.matchAll(/^\| \[\[(02 Feature QA\/Domain\/[^\[\]|#]+)\]\] \| ([^|]+) \|$/gm)];
+  const matches = candidates.filter(([, path, keywords]) =>
+    !path.split("/").some((part) => part.startsWith(".") || part.includes("\\")) &&
+    keywords.split(",").some((keyword) => keyword.trim() && terms.includes(searchable(keyword))),
+  );
+  const paths = [...new Set(matches.map(([, note]) => `${note}.md`))];
+  return Promise.all(paths.map(async (path) => {
+    const text = await readSection(vault, path, "## QA checks");
+    return { path, text: text.length <= 1300 ? text : "" };
+  }));
+}
+
 async function readMatchingFeatures(vault: string, subject: string, build: boolean) {
   if (!subject.trim()) return [];
   const terms = searchable(subject);
@@ -100,7 +118,8 @@ async function readMatchingFeatures(vault: string, subject: string, build: boole
     if (!folder.isDirectory() || alternateFolders.has(folder.name)) continue;
     const name = searchable(folder.name);
     const aliases = featureTerms[folder.name] ?? [];
-    if (!matches.has(name) && [name, ...aliases.map(searchable)].some((term) => terms.includes(term))) {
+    const subjectTerms = folder.name === "Orders" ? terms.replace(/\border form\b/g, " ") : terms;
+    if (!matches.has(name) && [name, ...aliases.map(searchable)].some((term) => subjectTerms.includes(term))) {
       matches.set(name, folder.name);
     }
   }
@@ -111,34 +130,48 @@ async function readMatchingFeatures(vault: string, subject: string, build: boole
     const note = library ? libraryNote : indexedNote(index, name);
     const markdown = library || (note ? await readNote(vault, note) : "");
     if (!markdown) return [];
-    const introduction = markdown.split(/^## Draft cases\s*$/m)[0].trim().slice(0, build ? 6500 : 2400);
-    const drafts = markdown.match(/^### TC-\d+:.+$/gm)?.slice(0, 5).join("\n") ?? "";
+    const introduction = markdown.split(/^## Draft cases\s*$/m)[0].trim().slice(0, build ? 6500 : 1000);
+    const drafts = markdown.match(/^### TC-\d+:.+$/gm)?.filter((heading) => !introduction.includes(heading)).slice(0, 5).join("\n") ?? "";
     return [{ path: note, text: [introduction, drafts].filter(Boolean).join("\n\n") }];
   }));
   return entries.flat();
 }
 
-export async function readScenarioKnowledge(vault: string, subject = "", build?: BuildPreset) {
-  const [handbookGuidance, journeys, matches, selected, buildStandard] = await Promise.all([
-    readSection(vault, handbook, "### Start with the setup and follow the records"),
-    readSection(vault, libraryIndex, "## Connected feature journeys"),
+export async function readScenarioKnowledge(vault: string, subject = "", build?: BuildPreset, purpose: "browser" | "draft" = "browser") {
+  const technique = purpose === "draft"
+    ? ["02 Early Risk Review and Test Design.md", "### Use risk combinations instead of every permutation"]
+    : ["04 Manual and Exploratory Testing.md", "### Investigate one unexpected result"];
+  const [handbookGuidance, journeys, matches, selected, buildStandard, domainChecks] = await Promise.all([
+    build ? readSection(vault, handbook, "### Start with the setup and follow the records")
+      : readSection(vault, `${handbookFolder}/${technique[0]}`, technique[1]),
+    build ? readSection(vault, libraryIndex, "## Connected feature journeys") : "",
     readMatchingFeatures(vault, subject, Boolean(build)),
     Promise.all(Object.entries(build ? builderNotes[build] : {}).map(async ([name, sections]) => {
       const path = `${testCasesFolder}/${name}`;
       return { path, text: builderExcerpt(await readNote(vault, path), sections) };
     })),
     build ? readSection(vault, handbook, "### Build standard for /manage/") : "",
+    readDomainChecks(vault, subject),
   ]);
   const notes = new Map(matches.map(({ path, text }) => [path, text]));
   for (const { path, text } of selected) if (text) notes.set(path, text);
   if (build && !notes.size && journeys) notes.set(libraryIndex, journeys);
   const references = build ? [...new Set(Array.from(notes, ([path, text]) =>
     noteHeadings(text).map((heading) => `${path}#${heading[2].trim()}`)).flat())] : [];
-  const guidance = [handbookGuidance, buildStandard, journeys, ...Array.from(notes, ([path, text]) => `${path}\n\n${text}`),
+  const domainGuidance = domainChecks.flatMap(({ path, text }) =>
+    text ? [`${path}#QA checks\n${text}`] : [`No usable QA checks excerpt in ${path}. Verify the rule from current evidence.`]);
+  const techniqueReference = build ? `${handbook}#Start with the setup and follow the records`
+    : `${handbookFolder}/${technique[0]}#${technique[1].replace(/^#+ /, "")}`;
+  const guidance = [
+    handbookGuidance && `${techniqueReference}\n${handbookGuidance}`,
+    buildStandard,
+    ...domainGuidance,
+    journeys,
+    ...Array.from(notes, ([path, text]) => `${path}\n\n${text}`),
     references.length ? `Exact test library references for the build plan:\n${references.join("\n")}` : ""]
     .filter(Boolean).join("\n\n");
   return {
-    context: guidance ? `Showpass QA Master Handbook and Test Cases knowledge base. Use relevant journeys as leads. Verify applicability from the available source, assignment details and saved evidence.\n\n${guidance}` : "",
+    context: `Start from the assignment and cite the selected handbook technique and business proof. Domain excerpts and historical cases are research leads. Establish expectations from the applicable requirement or public documentation. Use pinned source for implemented behavior and scoped browser evidence for observed behavior. Mark unresolved rules and combinations as unknown. See ${domainIndex} and ${sourceMap} for discovery and revisions.${guidance ? `\n\n${guidance}` : ""}`,
     references,
   };
 }

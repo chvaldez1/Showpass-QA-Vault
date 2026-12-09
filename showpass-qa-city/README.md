@@ -9,6 +9,10 @@ pnpm dev
 
 Open [QA City Runs](http://127.0.0.1:3000/runs). City’s manual assignment plans and release reviews use the local Codex App Server and the vault’s repository skills. The City starts a turn only after Codex confirms included usage and reports that workspace credits are unavailable. The City uses loopback. Workspace storage uses Convex when configured and the local workspace file otherwise.
 
+## Domain and handbook context
+
+QA City reads the [domain index](../02%20Feature%20QA/Domain/Showpass%20Product%20Domain.md) from the vault at plan time. Matched records supply short QA checks with their note names. Manual draft intake and the initial QA Lead challenge use the case-design excerpt. Browser plans use the exploratory charter. Builder presets also retain their selected setup and test-library references. Source reviewers trace the pinned excerpts supplied for the exact case. Qase Police receives the submitted fields for one case at a time.
+
 ## Playwright automation
 
 Open **Playwright** to start a prompt, a plan, or work already on a branch. City looks for a sibling `showpass-playwright` checkout with its [team workflow](../../showpass-playwright/docs/agent-workflows/playwright-team.md). For another checkout or worktree, set `QA_CITY_PLAYWRIGHT_PATH` to its absolute path in City’s local environment and restart City.
@@ -69,7 +73,7 @@ After live plan approval, paired Organizer assignments can use **Run in Codex**.
 
 ### Run an approved Organizer plan in Codex
 
-In `.env.local`, `QA_CITY_ORGANIZER_CODEX_THREAD_ID` pairs the Organizer Builder with its local Codex chat. `QA_CITY_ORGANIZER_TESTER_CODEX_THREAD_ID` optionally pairs the Organizer Tester with its own chat. In Runs, open an assignment approved by the QA Lead after pairing, confirm the plan, and select **Run in Codex**. Runs displays live status, commentary, and browser action labels from the paired chat. The reply appears there after the turn finishes. Review the evidence before using **Record browser result**.
+In `.env.local`, `QA_CITY_ORGANIZER_CODEX_THREAD_ID` pairs the Organizer Builder with its local Codex chat. `QA_CITY_ORGANIZER_TESTER_CODEX_THREAD_ID` optionally pairs the Organizer Tester with its own chat. In Runs, open an assignment approved by the QA Lead after pairing, confirm the plan, and select **Run in Codex**. Runs displays live status, commentary, and browser action labels from the paired chat. The reply appears there after the turn finishes. Review the evidence before using **Record browser result**. Choose the actual outcome. For a pass, cite the vault report and check or an equivalent traceable reference, then verify it proves the approved result. Existing results can still be read with their original fields.
 
 ### Record a browser result
 

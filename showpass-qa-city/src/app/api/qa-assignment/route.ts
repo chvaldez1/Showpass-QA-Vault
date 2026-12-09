@@ -278,23 +278,25 @@ export async function POST(request: Request) {
     const roleSkill = workflowSkills[workflow];
     const skill = review ? "showpass-qa-lead" : roleSkill;
     const skillsDirectory = resolve(cwd, ".agents", "skills");
+    const compareCompetitors = /\b(competitors?|benchmarks?|reference products?)\b/i.test(subject);
+    const checkUx = /\b(ux|ui|design|responsive|accessibility|keyboard|screen reader|competitors?)\b/i.test(subject);
     const referencePaths = [
       resolve(skillsDirectory, skill, "SKILL.md"),
-      resolve(cwd, "01 Repositories", "Backend - web-app.md"),
-      resolve(cwd, "01 Repositories", "Frontend - showpass-frontend.md"),
-      resolve(cwd, "06 Prompts", "Showpass QA Competitor Comparisons.md"),
-      resolve(cwd, "06 Prompts", "Interactive Browser Release Testing.md"),
       resolve(cwd, "06 Prompts", "Showpass Release Engineering Handoff.md"),
       ...guides.map((file) => resolve(skillsDirectory, roleSkill, "references", file)),
     ];
     // Read the role and workflow guides from the Vault checkout at runtime.
-    const [[skillText, backend, frontend, competitorGuide, browserGuide, engineeringGuide, ...builderGuides], scenarioKnowledge] =
+    const [[skillText, engineeringGuide, ...builderGuides], scenarioKnowledge, competitorGuide, browserGuide] =
       await Promise.all([
         Promise.all(referencePaths.map((path) => readFile(/* turbopackIgnore: true */ path, "utf8"))),
-        builderKnowledge ?? readScenarioKnowledge(cwd, subject),
+        builderKnowledge ?? readScenarioKnowledge(cwd, subject, undefined, input.assignment.reviewMode === "draft" ? "draft" : "browser"),
+        compareCompetitors
+          ? readFile(/* turbopackIgnore: true */ resolve(cwd, "06 Prompts", "Showpass QA Competitor Comparisons.md"), "utf8") : "",
+        checkUx
+          ? readFile(/* turbopackIgnore: true */ resolve(cwd, "06 Prompts", "Interactive Browser Release Testing.md"), "utf8") : "",
       ]);
-    const uxChecks = browserGuide.match(/^## UX and UI checks\n([\s\S]*?)(?=^## )/m)?.[1];
-    if (!uxChecks) throw new CodexError("The shared UX and UI workflow section is missing from the QA Vault.");
+    const uxChecks = browserGuide ? browserGuide.match(/^## UX and UI checks\n([\s\S]*?)(?=^## )/m)?.[1] : "";
+    if (checkUx && !uxChecks) throw new CodexError("The shared UX and UI workflow section is missing from the QA Vault.");
     const job = input.assignment.job;
     const owner = locations[input.assignment.role].agentName;
     const context = `${policy}
@@ -316,17 +318,8 @@ ${skillText}
 
 ${builder ? `Builder setup guides (apply only to the requested configuration):\n${builderGuides.join("\n\n")}` : ""}
 
-Backend reference:
-${backend}
-
-Frontend reference:
-${frontend}
-
-Competitor comparison guide:
 ${competitorGuide}
-
-Shared UX and UI workflow:
-${uxChecks}
+${uxChecks ? `Shared UX and UI workflow:\n${uxChecks}` : ""}
 
 ${engineeringGuide}`;
     const draftOnly = input.assignment.reviewMode === "draft";

@@ -49,6 +49,12 @@ Run one focused exploratory story after the planned high-risk checks. Record the
 
 These are hypothesis-driven charters, not claims that every client supports every action. Use the actual supported workflow and stop before an unsafe or unauthorized mutation.
 
+### Investigate one unexpected result
+
+Set a charter with the actor, environment, starting record, threatened outcome, time or evidence limit, and allowed changes. Record the baseline and expected result with its underlying requirement. For a surprise, log the exact action, first difference, current saved state and relevant timing. State one hypothesis and one safe comparison that could disprove it. Vary one factor, such as item eligibility, role, viewport or fresh versus stale read. Track the observed result against both the baseline and the hypothesis.
+
+If a request timed out after payment or Save, reopen the exact order or record and reconcile before trying again. For a slower load or asynchronous operation, use the agreed observation window and exact final state. Keep the tool or environment failure separate from the product result. Continue independent approved checks, and escalate a change in scope, risk or data effects for review. Stop once the outcome is reproducible, a named blocker prevents discrimination, or the time or safety boundary is reached.
+
 ### Include non-functional risk when the change warrants it
 
 | Trigger | Test or review to select | Decision evidence |

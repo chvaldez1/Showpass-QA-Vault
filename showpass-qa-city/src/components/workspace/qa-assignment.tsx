@@ -26,7 +26,7 @@ import { manualCaseVariant } from "@/lib/workspace/manual-case";
 import { buildPresets, buildThemes } from "@/lib/workspace/build-presets";
 import { buildPlanDetails } from "@/lib/workspace/build-plan";
 import {
-  asBuilderWorkflow, browserOutcomeLabels, browserResultSchema, builderSourceReviewsSchema, canReviewBuilderSources, getPlanReviewMode, getQaWorkflow,
+  asBuilderWorkflow, browserOutcomeLabels, browserResultSubmissionSchema, builderSourceReviewsSchema, canReviewBuilderSources, getPlanReviewMode, getQaWorkflow,
   isPlanReviewReady, leadResponseSchema, liveProposalSchema, needsEventPreview, planReviewLabels, savedProposalSchema, type Revision,
 } from "@/lib/workspace/qa-workflow";
 import { type AgentRole, type Run } from "@/lib/workspace/schema";
@@ -330,9 +330,10 @@ export function QaAssignment({ run, role, owner, previousRun, liveStatus }: {
         retained: Number(fields.get("retained")),
         accepted: Number(fields.get("accepted")),
       }) : undefined;
-      const result = browserResultSchema.parse({
+      const result = browserResultSubmissionSchema.parse({
         outcome,
         summary: String(fields.get("summary") ?? ""),
+        evidenceReference: String(fields.get("evidenceReference") ?? "").trim() || undefined,
         preview: String(fields.get("preview") ?? ""),
         records: parseRecords(String(fields.get("records") ?? "").trim()),
         findings: findings.length ? findings : undefined,
@@ -470,6 +471,9 @@ export function QaAssignment({ run, role, owner, previousRun, liveStatus }: {
         <Disclosure testId="run-reported-result" label={`Reported browser result · ${browserOutcomeLabels[browserResult.outcome]}`} className="rounded-lg border p-3">
           {browserResult.summary !== revision?.draftExecution?.summary && (
             <p className="text-muted-foreground wrap-anywhere whitespace-pre-wrap">{browserResult.summary}</p>
+          )}
+          {browserResult.evidenceReference && (
+            <p className="text-muted-foreground wrap-anywhere">Evidence · {browserResult.evidenceReference}</p>
           )}
           {!!browserResult.findings?.length && <ReportedFindings findings={browserResult.findings} />}
           {browserResult.preview && <p className="text-muted-foreground wrap-anywhere">{browserResult.preview}</p>}

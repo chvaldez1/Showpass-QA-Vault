@@ -72,14 +72,17 @@ async function pinSources(input: CaseReviewInput) {
   return source;
 }
 
-type ReviewContext = Record<string, unknown> & { assignment?: { title: string; instructions?: string } };
+type ReviewContext = Record<string, unknown> & { assignment?: { title: string; instructions?: string }; review?: CaseReview };
 
 async function reviewAs<Schema extends z.ZodType>(skill: string, task: string, data: ReviewContext, schema: Schema, signal: AbortSignal, extraGuidance = "") {
   const copyReview = skill === "qase-police";
+  const needsScenarioKnowledge = !copyReview && (!data.review || (skill === "showpass-qa-lead" && !data.review.scope));
   const assignmentText = [data.assignment?.title, data.assignment?.instructions].filter(Boolean).join(" ");
   const [guidance, scenarioKnowledge] = await Promise.all([
     readFile(/* turbopackIgnore: true */ resolve(vault, ".agents/skills", skill, "SKILL.md"), "utf8"),
-    copyReview ? "" : readScenarioKnowledge(vault, assignmentText).then(({ context }) => context),
+    needsScenarioKnowledge
+      ? readScenarioKnowledge(vault, assignmentText, undefined, "draft").then(({ context }) => context)
+      : "",
   ]);
   const reviewInstructions = copyReview ? extraGuidance : [scopeInstructions, coverageInstructions, proofInstructions, scenarioKnowledge].filter(Boolean).join("\n\n");
   const cwd = await mkdtemp(resolve(tmpdir(), "qa-city-case-review-"));

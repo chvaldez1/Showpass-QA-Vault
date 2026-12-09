@@ -34,7 +34,7 @@ Examples: [[06 Prompts/Example - Generate Test Cases]] · [[06 Prompts/Example -
 
 ## Efficient Investigation
 
-1. Start with [[03 Test Cases/Test Cases by Feature]] and find or reuse the active note for the same request, feature, Jira ticket, or Qase work item. Read existing user edits and evidence before searching again. Use [[00 Start Here/Showpass QA City#Check feature coverage before publishing to Qase|the feature coverage check]] to carry known gaps and affected screens into the draft's proof targets.
+1. Start with the [[02 Feature QA/Domain/Showpass Product Domain#Retrieval|domain records]] and [[03 Test Cases/Test Cases by Feature]] and find or reuse the active note for the same request, feature, Jira ticket, or Qase work item. Read existing user edits and evidence before searching again. Use [[00 Start Here/Showpass QA City#Check feature coverage before publishing to Qase|the feature coverage check]] to carry known gaps and affected screens into the draft's proof targets.
 2. Set breadth: **focused workflow** by default; **full page** when requested; **finite full matrix** only when explicitly requested. Full-page coverage inventories all relevant controls, child controls, states, validation, effects, and cleanup within that page/context. A focused request accounts for its own paths and dependencies; record unrelated observations separately.
 3. Read the canonical standard and applicable writing rules once per task. From the handbook index, select only the relevant setup sections, product playbook, and integration passes below. Do not load the whole handbook or all repository guides.
 4. Search the nearest backend implementation first, then frontend callers and relevant tests. Expand along actual dependencies and affected consumers. Batch independent reads; reuse reviewed paths, source revisions, and valid evidence. Re-read when source, build, state, or scope changes.
@@ -52,7 +52,7 @@ Examples: [[06 Prompts/Example - Generate Test Cases]] · [[06 Prompts/Example -
 | Purchase or post-purchase effects | [[00 Start Here/Showpass QA Handbook/14 Checkout and Post-Purchase Coverage]] | Applicable issuance, answers, delivery, admission, fulfillment, accounting, analytics and external consumers; disabled versus inaccessible outcomes |
 | Automation candidates or physical devices | [[00 Start Here/Showpass QA Handbook/06 Automation Strategy]] | Existing assertions to extend, right testing layer, and named native/hardware checks |
 
-Record selected sections in Sources Reviewed and apply useful facts directly. Do not copy handbook checklists or require every offering, payment method, adjustment, or integration in every case. Keep selected Refund, Void, and Exchange branches on independent orders; preserve an untouched control where it helps detect collateral change.
+Record selected domain IDs and handbook sections in Sources Reviewed, and name the assertion or exclusion each one changed. Check the [[01 Repositories/Showpass QA Source Map|pinned source and refresh status]] before using a summarized rule as an implementation claim. Do not copy handbook checklists or require every offering, payment method, adjustment, or integration in every case. Keep selected Refund, Void, and Exchange branches on independent orders; preserve an untouched control where it helps detect collateral change.
 
 ## Testing Intent Gate
 

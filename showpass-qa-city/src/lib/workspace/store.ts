@@ -22,7 +22,7 @@ import {
 import { isMatchingBetaPreview, matchesBuild } from "./builder-result";
 import type { DraftExecutionResult } from "./event-draft";
 import {
-  asBuilderWorkflow, browserResultSchema, builderSourceReviewsSchema, canReviewBuilderSources, getPlanReviewMode, getQaWorkflow, isPlanReviewReady, planStageSchemas, shortReviewSchema,
+  asBuilderWorkflow, browserResultSubmissionSchema, builderSourceReviewsSchema, canReviewBuilderSources, getPlanReviewMode, getQaWorkflow, isPlanReviewReady, planStageSchemas, shortReviewSchema,
   needsEventPreview,
   type LeadDecision, type Revision,
 } from "./qa-workflow";
@@ -425,7 +425,7 @@ export function saveBuilderSourceReviews(id: string, number: number, value: unkn
 }
 
 export function saveBrowserResult(id: string, number: number, values: Run["browserResult"]) {
-  const browserResult = browserResultSchema.parse(values);
+  const browserResult = browserResultSubmissionSchema.parse(values);
   return updateWorkspace((workspace) => {
     const run = workspace.runs.find((entry) => entry.id === id);
     if (run?.status !== "needs-input" || run.changeRequest || run.revision?.number !== number ||

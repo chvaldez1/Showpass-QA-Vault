@@ -93,6 +93,12 @@ Use these defaults when the case does not specify a payment or protection scenar
 - Verify cleanup through the same host, session and purchase flow that created the change. An empty first-party checkout does not prove an embedded host's cart is empty. A quantity of zero in an unsaved picker does not prove the saved item was removed.
 - If cleanup becomes blocked, prioritize safe restoration and stop dependent mutations. Use only authorized supported actions. If a timed reservation must expire, distinguish expiry from explicit removal, verify the fresh final cart and report any unverified inventory release. Do not clear unrelated browser/session data as a shortcut.
 
+### Exploratory charter and evidence limits
+
+Choose the relevant [[02 Feature QA/Domain/Showpass Product Domain|domain risks]] and apply [[00 Start Here/Showpass QA Handbook/04 Manual and Exploratory Testing#Investigate one unexpected result|the handbook charter]]. Write the outcome, environment and actor, test record, clean control, finish or time limit, and authorized data effects. Preserve a scoped screenshot or observation of the first mismatch before varying one condition. Cite what established the expectation and what remains a hypothesis. Recognize effect boundaries such as form acceptance, fresh saved state, issuance, admission and delivery. Record every planned check's actual disposition in the [[03 Test Cases/Browser Test Report Template|report]].
+
+Before execution, use the supported browser inventory and confirm the matching authorized session. Assign one owner for any mutable browser session and fixture. Use the [[00 Start Here/Showpass QA City#Pass a scoped evidence packet|handoff contract]] for competing assignments. If the matching session, flag or fixture is unavailable, name the specific assertion it blocks, keep the plan separate, and run any independent authorized checks.
+
 ### 2. Test and Follow Through
 
 Execute the selected checks in risk order using the relevant source rules and handbook guidance. Establish the required starting state before judging the result. When a browser capability or record is unavailable, name the affected assertion and continue collecting evidence for the others.

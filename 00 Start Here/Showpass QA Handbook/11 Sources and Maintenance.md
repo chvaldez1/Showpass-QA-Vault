@@ -108,3 +108,20 @@ Where a current visible control, admin-managed value, deployed flag, or policy w
 ### Keep this handbook current
 
 Update the relevant recipe when an escaped bug adds a new business failure, a client/flag changes supported behavior, or evidence disproves an expectation. Preserve case IDs and existing notes. Detailed cases and run evidence belong in the feature/run's canonical note; do not turn this handbook into a growing incident log. New product areas should begin with backend rules and actor workflows, then join this map with explicit proof targets and coverage gaps.
+
+### Refresh the domain records
+
+Use the [[01 Repositories/Showpass QA Source Map|source map]] when a feature changes, a live observation contradicts a rule, or an audit finds a stale assumption. Run the following from the vault.
+
+```sh
+python3 "05 Tooling/scripts/check-domain-evidence.py"
+```
+
+For sibling checkouts stored elsewhere, add `--repos-dir /path/to/checkouts`. Verify the named changes using pinned Git reads. A changed cited path identifies work to review. An unchanged path cannot rule out new callers or rollout changes, so trace the current changed diff for the particular assignment.
+
+1. Find the affected `domain_id`, current claim, linked use cases, and pinned paths. Identify the source change, requirement decision or observed failure that triggered the review.
+2. Compare the pinned code and current caller, validation and saved result. Record changed scope, related records, clients and known rollout conditions. Keep conflicts and prior observations with their provenance.
+3. Update the smallest relevant domain record. Move the pins in the source map only after checking all changed cited paths against the target revisions. For a focused check with a newer commit, cite its revision in the work note and leave the common snapshot intact until the broader refresh is reviewed.
+4. Run the validator and the applicable [[02 Feature QA/QA Process/Workspace Audit - 2026-12-09#Repeat the evaluation|workspace control]]. Have the independent reviewer verify the changed evidence and any critical assumption. Log the practical effect and pending proof in the [[00 Start Here/QA Improvement Log]].
+
+This command checks the domain records and cited Git paths. Historical investigations and local screenshot links retain their original context.

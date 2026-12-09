@@ -24,9 +24,23 @@ For a QA City assignment, use this handbook to design the test and [[03 Test Cas
 
 Apply [[06 Prompts/Showpass Release Engineering Handoff#Apply the review layer|the shared review layer]] to the scoped work. Use one reviewed handoff across any playbooks supporting that revision.
 
+## Retrieve only what applies
+
+Use the [[02 Feature QA/Domain/Showpass Product Domain#Retrieval|product domain index]] first to identify the owning record and downstream result. Use the appropriate handbook section below to decide what to test. Record the chosen technique and the assertion it changed in the work note.
+
+| Work | Read | Apply |
+| --- | --- | --- |
+| Design or challenge a case | [[00 Start Here/Showpass QA Handbook/02 Early Risk Review and Test Design#Use risk combinations instead of every permutation]] | A clean control and the setting, quantity, state or actor that can change the outcome. |
+| Expected result unclear, especially money, ownership or delayed work | [[00 Start Here/Showpass QA Handbook/03 Evidence and Expected Results#Build expected results that can catch a wrong system]] | Calculate or identify the result independently and cite the basis. Record conflicts and the proof needed to resolve them. |
+| Live or exploratory check | [[00 Start Here/Showpass QA Handbook/04 Manual and Exploratory Testing#Investigate one unexpected result]] | A charter, one discriminating comparison and a stop or recovery check. |
+| Failure or recovery | [[00 Start Here/Showpass QA Handbook/05 Failure and Recovery#Failure and recovery testing without unsafe experiments]] | An authorized failure state with a saved or delivered outcome. Reconcile before retry. |
+| Release, escaped bug or stale knowledge | [[00 Start Here/Showpass QA Handbook/07 Release Confidence]] · [[00 Start Here/Showpass QA Handbook/08 Escaped Bugs and Lessons]] · [[00 Start Here/Showpass QA Handbook/11 Sources and Maintenance#Refresh the domain records]] | Candidate-bound proof, prevention for an observed gap, or a targeted source refresh. |
+
+For cases use the existing [[05 Tooling/Qase Test Case Writing Rules|Qase format]]. For live evidence use [[03 Test Cases/Browser Test Report Template]]. Safety, scope, evidence and release decisions belong to the [[00 Start Here/World-Class Software Quality Standard|standard]].
+
 ## Start with a real workflow
 
-1. [[00 Start Here/Showpass QA Handbook/12 Venue Client and Scenario Setup|Choose the Venue and verify configuration]]. For an existing Organizer, compare Organization Info, hidden Admin settings and Event/catalog relationships; document safe sandbox substitutions instead of assuming a generic TEA Event is equivalent.
+1. [[00 Start Here/Showpass QA Handbook/12 Venue Client and Scenario Setup|Choose the Venue and verify configuration]]. For an existing Organizer, compare Organization Info, Event/catalog relationships, and specific saved values the user supplies for Admin-managed settings. Document safe sandbox substitutions instead of assuming a generic TEA Event is equivalent.
 2. [[00 Start Here/Showpass QA Handbook/13 Senior QA Integration Passes#Discover how Customers actually buy|Study actual Customer behavior and design scenario charters]]. Use approved aggregate evidence and business-impact risks to choose realistic combinations. Mark unsupported choices explicitly.
 3. Open the relevant walkthrough below. Establish a clean successful control, then follow the selected branches on independent orders. Preserve earlier orders when rehearsing VIP → general on-sale.
 4. [[00 Start Here/Showpass QA Handbook/14 Checkout and Post-Purchase Coverage|Account for all applicable checkout and post-purchase outcomes]]. Declare what must happen after payment, who receives/uses it, how long it may take, and what evidence proves it. Analytics is one outcome, not a replacement for the others.

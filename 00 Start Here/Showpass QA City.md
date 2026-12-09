@@ -14,7 +14,7 @@ QA City gives Showpass's AI manual testers and assistants a shared way to take a
 
 1. Start at [[03 Test Cases/Test Cases by Feature|03 Test Cases, QA City's knowledge base]]. Find the owning screen or feature, then use [[03 Test Cases/Test Cases by Feature#Connected feature journeys|Connected feature journeys]] to see what the next actor needs to verify.
 2. Use the matching walkthrough in the [[00 Start Here/Showpass QA Handbook/00 Index|Showpass QA Master Handbook]] to choose setup, test data and proof. Assign the work using [[#Route short QA prompts]]. When a second actor takes over, name the record that must already exist, its safe reference and verified state, the action that creates or changes the next record, and the exact outcome to verify.
-3. Attach the relevant vault note and heading, saved Qase ID and selected parameters when applicable, and the verified setup or run evidence. City brings the handbook’s scenario guidance, journey index and matching feature notes into planning. For draft review, paste the needed case fields and supply the pinned source excerpts for that revision so reviewers can verify the specific behavior.
+3. Attach the relevant vault note and heading, saved Qase ID and selected parameters when applicable, and the verified setup or run evidence. City supplies matched domain checks and a purpose-specific handbook excerpt in planning. Builder presets also retain their test-library and joined-journey guidance. For draft review, paste the needed case fields and supply the pinned source excerpts for that revision so reviewers can verify the specific behavior.
 4. When a link or case is missing, use [[03 Test Cases/Test Cases by Feature#Fill a gap|the gap workflow]]. Put the result in the owning feature note and link it from any affected feature so the next assignment can find it.
 
 ### Build a connected scenario
@@ -56,7 +56,7 @@ Each assignment owns one job, one starting session, and one stopping point. A ro
 
 Every Showpass QA prompt, including a follow-up or a document edit, has an owning role and an independent reviewer. Choose the owner based on the requested outcome and use its skill from the [[#Codex skill directory]]. Honor skills the user names.
 
-For an existing feature, use [[#Find cases and plan a handoff]] to give the owner the relevant case, walkthrough and related checks.
+Use [[00 Start Here/QA Operating Workflow#From request to evidence|the operating workflow]] and [[#Find cases and plan a handoff]] to give the owner the relevant domain note, handbook technique, case and checks.
 
 Delegate the review to a separate agent before delivering the result. For an answer or small edit, give one reviewer the exact draft or diff. Ask them to check that it answers the request, stays within scope, and preserves content the user wanted to keep. Use the existing review path for manual drafts, live tests, and release work.
 
@@ -67,9 +67,18 @@ Delegate the review to a separate agent before delivering the result. For an ans
 | “Can you try it?” | Start with **Customer Tester** for signed-in public or Account work, **Guest Tester** for signed-out public work, **Organizer Tester** for the Organizer Dashboard, or **Box Office Tester** for staff operations. The owner uses the shared **Browser QA** workflow for live checks. |
 | “Can you design or improve this screen or flow?” | **UX/UI Designer** owns the design proposal and works with **Frontend Master** and the QA testers for every affected journey. See [[#UX/UI Designer]]. |
 | “Generate test cases for customer emails in their selected language. Test the customer and venue sides.” | **Customer Tester** owns customer-triggered email cases. **Organizer Tester** traces the saved Venue language, fallback and Organizer-triggered sends. Add **Box Office Tester** or **Guest Tester** when their supported entry points affect the requested outcome. Both Masters verify what controls the language for each in-scope send. The QA Lead sends back cases that omit a required saved value or could pass using the wrong language rule. |
+| “Audit or improve the QA workspace.” | **Release Engineer** coordinates source and workflow checks. **QA Lead** independently challenges the original scope, actual evidence and the exact changes. |
 | “Are we ready to release this?” | **Release Engineer** scopes the review and applies the shared review policy. **QA Lead** independently reviews the exact handoff. |
 
 A question about what might go wrong is a source review. Live testing requires user authorization and follows the [QA Vault’s Admin access rules](../AGENTS.md#admin-access-and-readiness-checks).
+
+### Pass a scoped evidence packet
+
+Keep one canonical work note and one writer for shared findings. Use separate owner or reviewer contexts for independent source work, plan challenge and per-case Qase reads. Give each person the original requested outcome and acceptance criteria, the assigned question, revision or deployed context, relevant domain IDs and handbook heading, and exact evidence required. Include verified rules, open questions, planned proof, result or blocker, and next action. Reviewers should inspect the cited evidence and name a plausible false pass or confirm what rules it out. Reuse previous findings that still apply to the exact revision under review.
+
+For live work, assign a single owner per mutable browser session, account and fixture. Include the target, actor, safe fixture reference, changes, cleanup and stop. Another role receives the verified existing record and expected new record or state. Run independent read-only source tasks in parallel when available. Run live tasks sequentially unless environments, sessions and affected data are proven isolated. City's per-run locks do not separate different browser assignments.
+
+On another agent host, open the existing role skill as a role brief in a separate review context with the same packet. Tools and permissions follow the host and the user's authorization. For unavailable independent review or browser isolation, record the exact gap and keep dependent sign-off or execution pending. Preserve per-case Qase Police inputs as submitted fields only.
 
 ### Tester ownership and progress
 

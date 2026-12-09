@@ -3,7 +3,7 @@
 Repo path:
 `/Users/christianvaldez/Documents/Showpass/repos/web-app`
 
-Backend code is the first source of truth for expected system behavior.
+Use backend code to establish implemented behavior at a named revision. Use the applicable requirement or documentation to establish the expected outcome. Find the inspected commits and portable checkout locations in [[01 Repositories/Showpass QA Source Map]].
 
 ## What QA Should Inspect
 

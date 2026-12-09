@@ -4,25 +4,13 @@ Use this vault for Showpass QA work and follow the requested deliverable for eve
 
 ## Stay True To The Request
 
-Decide what the user wants before choosing a skill, workflow, or tool.
+Use [[00 Start Here/QA Operating Workflow#From request to evidence|the QA workflow]] to choose the deliverable. [[00 Start Here/Showpass QA City#Route short QA prompts|Route every Showpass QA request]] to an owner and a separate reviewer. Honor named skills. Apply the existing review stages and report unavailable reviews as pending. For research or proposals, give reviewers the original request and the evidence so they can test assumptions and find conflicting evidence, missing dependencies or plausible failures. State what the findings change.
 
-For every Showpass QA prompt, including follow-ups and document edits, use the [[00 Start Here/Showpass QA City#Route short QA prompts|QA City role guide]]. Name the owning role and delegate independent review to at least one separate agent before delivering the result. Honor any skill the user names. Apply the existing review workflow when it calls for specific reviewers or sign-off.
+Start with the [[02 Feature QA/Domain/Showpass Product Domain|domain index]], the [[00 Start Here/Showpass QA Handbook/00 Index#Retrieve only what applies|relevant handbook sections]], and the existing feature or run note. Trace uncertain rules through the [[01 Repositories/Showpass QA Source Map|pinned source]]. Record the rule, technique, proof and uncertainty that affected the result. Name the existing record and the new record or state when a journey crosses actors. Keep material role decisions, blockers and verified results visible during the work.
 
-For research, comparisons, and proposals, treat the supplied material as a starting point. Have the assigned roles test its assumptions, fill gaps with relevant source or firsthand evidence, and look for conflicting evidence, hidden dependencies, and ways the plan could fail in practice. Bring back what the user could not learn from the supplied material alone. Explain what each finding changes and what still needs to be checked.
-
-If two records are involved, name which one must already exist and which one the action creates.
-
-For a test request, start with the tester who matches the actor, surface, and intended session. That tester is the first point of contact and owns the plan, revisions, execution, and evidence. The Release Engineer and QA Lead review the tester's plan at the appropriate stage.
-
-When a control is disabled or an action fails, identify the exact result that depends on it. Use supported actions within the approved scope to reach the requested check and finish independent checks. Initial sign-off covers routine navigation and recovery within that scope under the same plan revision. Follow [[06 Prompts/Interactive Browser Release Testing#Work through recoverable interruptions|the browser recovery workflow]] before calling a check blocked or handing it back to the user.
-
-For requests to draft or flesh out manual test cases, follow [[00 Start Here/Showpass QA City#Draft test cases with review|QA City's draft review workflow]]. Name the owning tester. Add supporting testers for affected actors or setup dependencies. Delegate the initial QA Lead challenge and both Master reviews to independent reviewers. Give their findings to the Release Engineer. Give Qase Police each case's submitted fields on their own. If the tester must translate a diagnostic into an action, guess which record to use, or consult another review to know what passes, return the case to its owner. Send the exact revision and findings to the independent QA Lead for sign-off. On each revision, reviewers check whether the case now catches the failure and can be followed as written. Start the review once and follow it through the loop. Ask the user only for missing material evidence, a decision, authorization or a blocker the team cannot resolve. Report unavailable reviews as pending. Execution stays **Not run**.
-
-Treat short test-case requests as intake. Use the owning tester’s skill and have the relevant roles discover the entry points, saved settings, actor choices, and observable results. When the request spans Customer and Venue sides, cover the Customer action and the Venue configuration or staff action that affects it. Use the Organizer Tester for Dashboard settings and the Box Office Tester for relevant staff operations. Put the required saved values and how to verify them in each case that depends on them. Ask for an actual Venue or record only when the draft needs a fact that the roles cannot establish or express as a reusable prerequisite.
-
-Have the roles trace the feature far enough to find important paths and consequences the user did not name. Prioritize the cases that protect the most consequential user outcomes. Verify related checks together when they belong to one journey. Add a separate case when it proves a different business outcome, permission boundary, or recovery path that the other cases would miss. Have the QA Lead challenge both missing high-impact coverage and cases that repeat the same proof.
-
-For QA City work, show the user the owner, key steps, decisions, blockers, and verified results as the work progresses. Group related actions in one brief update.
+- **Manual cases.** Follow [[00 Start Here/Showpass QA City#Draft test cases with review|the full draft review]] from owning Tester through independent QA Lead sign-off on the exact revision. Use supporting testers for affected actors. Execution stays **Not run**.
+- **Live checks.** The Tester who matches the actor, surface and session owns plan, revisions, execution and proof. Follow the [[06 Prompts/Showpass Release Engineering Handoff#Apply the review layer|shared review policy]]. Use the [[06 Prompts/Interactive Browser Release Testing#Work through recoverable interruptions|browser recovery workflow]] for routine interruptions and finish independent checks.
+- **Scenario builds.** Plan the smallest realistic setup for the next Tester, including dependent records, reuse criteria and saved proof. Batch related form edits and reopen the result. Follow the shared review and publication rules.
 
 | Request | What to deliver |
 | --- | --- |
@@ -34,8 +22,6 @@ For QA City work, show the user the owner, key steps, decisions, blockers, and v
 For a mixed request, deliver the part that is clear. If “prototype” could mean an example in chat or a project build, clarify before creating project files. Skills and linked workflows guide authorized work. Apply scope corrections immediately, use known answers, and keep setup, source review, screenshots, and verification proportional to the task.
 
 Use the package manager the user specifies. For an existing project, otherwise follow its declared `packageManager` or lockfile. Default to `pnpm` for new Showpass JavaScript and TypeScript projects, including the commands you give the user.
-
-For a scenario build, start with what the next tester needs to exercise. Use saved QA venue and scenario defaults where they fit. Include essential supporting records and the conditions for reusing or creating them in one plan. Batch related form edits and reopen the saved record once for the agreed proof. Use the existing review policy for material changes, including publication.
 
 ## Permissions
 
@@ -114,13 +100,9 @@ Trace the backend first for behavior. Use frontend evidence for how people reach
 
 ### Manual Test Case Readability And Route Stability
 
-- Give QA a first action for each prerequisite. Name the screen or permitted request, the record and the value to check. When the tester cannot read a required value, name the evidence the run must include, the ID it must match and exactly which action stops if it is missing. A direction to contact an unspecified person leaves the setup unfinished. Use the assigned host unless the case proves something specific to an environment.
-- Use visible product navigation and precise actions, such as Dashboard → Events → Manage Events → Edit. Put route and source details in the description or sources. Hard-code a route in an execution step only when the route is being tested or no visible navigation exists. Group Dashboard cases by [[03 Test Cases/Test Cases by Feature#Dashboard UI Organization|the visible menu and owning screen]].
-- For migrations, confirm old business functions are reachable from the real landing page. Apply [[00 Start Here/World-Class Software Quality Standard#Preserve Access During Page Migrations]]. Direct URLs alone do not prove discoverability.
-- For manual reproduction and human checks, use [[00 Start Here/World-Class Software Quality Standard#Executable Reproduction Handoff]]. State how to reach the required starting state and provide numbered Expected/Actual steps. Use the separate Qase format for standalone cases.
-- Combine cases with the same actions and result using a readable parameter. Split cases when permission or entry-point differences make the steps confusing. Use `TC-*` for local drafts and `SPT-*` only for existing Qase IDs. Keep local IDs out of Qase titles and execution fields. Keep Jira traceability outside the case description.
-- Follow [[05 Tooling/Qase Test Case Writing Rules]] for standalone prerequisites, form coverage, source verification, and Copy-to-Qase review. Apply its [[05 Tooling/Qase Test Case Writing Rules#Explain Showpass Terms And Where To Find Them|setup wording]] and [[05 Tooling/Qase Test Case Writing Rules#Scannable Preconditions And Explicit Event Setup|prerequisite format]]. Name exact permissions, flags, setup locations, and values. Use [[05 Tooling/Qase Test Case Writing Rules#Package Events And Guest Information]] for parent versus child Events and whose information each ticket collects. Preserve Platform/View, verify saved Single parameters across the scoped cases, and carry setup corrections through every affected field and the canonical note.
-- Use [[06 Prompts/Showpass Qase Gap Analysis]] for focused standalone drafts first and compact findings afterward. Split distinct behaviors so each case can be followed on its own.
+Follow [[05 Tooling/Qase Test Case Writing Rules]] for standalone setup, exact fields, copy review and resulting proof. Follow [[06 Prompts/Showpass Qase Gap Analysis]] for gap analysis. Use actual Dashboard navigation and put source routes in supporting notes unless the route itself is under test or no visible navigation exists. Group Dashboard work by [[03 Test Cases/Test Cases by Feature#Dashboard UI Organization|the visible menu]]. For a migration, [[00 Start Here/World-Class Software Quality Standard#Preserve Access During Page Migrations|start from the real landing page]].
+
+Use the standard's [[00 Start Here/World-Class Software Quality Standard#Executable Reproduction Handoff|numbered Expected/Actual walkthrough]] for manual reproductions or human checks. Keep local `TC-*` IDs and Jira references outside Qase execution fields. Reserve `SPT-*` for saved Qase IDs. Verify saved Platform/View and Single parameters after scoped updates.
 
 ## Sentry Record Details
 

@@ -1,12 +1,14 @@
 # Start Here
 
-This vault is the local source of truth for Showpass QA standards, test design, browser execution, Qase workflows, and automation planning. Application and Playwright repositories remain the source of truth for product behavior and implementation patterns.
+This vault is the local source of truth for Showpass QA standards, test design, browser execution, Qase workflows, and automation planning. Product requirements establish expected behavior. Application source establishes implementation, and the Playwright repository owns its test assertions and automation workflow.
 
 ## Put the goals into practice
 
 Our goals are to help the team release with more confidence, automate useful repeatable work, and keep improving how QA works.
 
-- [[00 Start Here/QA Operating Workflow|Run QA from early risk review through release and follow-up]].
+- [[00 Start Here/QA Operating Workflow#From request to evidence|Start a QA assignment and choose what to read]].
+- [[02 Feature QA/Domain/Showpass Product Domain|Find Showpass records, rules and cross-feature checks]].
+- [[01 Repositories/Showpass QA Source Map|Locate product source, verified revisions, and official documentation]].
 - [[00 Start Here/Showpass QA City|See how the City UI, agents, and review layers fit together]]. [[00 Start Here/Showpass QA City#Codex skill directory|Find a Showpass Codex skill by name]].
 - [[06 Prompts/Release Coverage Review|Gather and compare actual Qase, Playwright and browser coverage for a change]].
 - [[03 Test Cases/Release Decision Template|See Qase, Playwright and browser coverage, actual results and remaining release checks in one note]].
@@ -37,7 +39,7 @@ Use [[00 Start Here/Showpass QA Handbook/00 Index|Showpass QA Master Handbook]] 
 ## Basic Workflow
 
 1. Declare the scope, testing intent, proof targets, and data-safety boundaries.
-2. Inspect backend behavior as first product source of truth.
+2. Identify the documented expectation and trace the relevant backend rules at the inspected revision.
 3. Confirm how the frontend exposes the behavior and its state-distinct entry paths.
 4. Build the coverage contract and account for controls, states, validation, mutations, outcomes, and cleanup.
 5. Write focused cases or execute authorized tests under the [[06 Prompts/Showpass Release Engineering Handoff#Apply the review layer|shared review policy]]. Keep the coverage ledger current.

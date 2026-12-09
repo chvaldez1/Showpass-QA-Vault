@@ -36,6 +36,8 @@ export function BrowserResultForm({ result, workflow, eventPreview, pilotJob, pe
   const [checkFindings, setCheckFindings] = useState(false);
   const outcomeRef = useRef<HTMLButtonElement>(null);
   const summaryRef = useRef<HTMLTextAreaElement>(null);
+  const evidenceRef = useRef<HTMLInputElement>(null);
+  const [evidenceError, setEvidenceError] = useState("");
   const addFindingRef = useRef<HTMLButtonElement>(null);
   const newFindingId = useRef<string>(null);
   const builderWorkflow = asBuilderWorkflow(workflow);
@@ -66,6 +68,11 @@ export function BrowserResultForm({ result, workflow, eventPreview, pilotJob, pe
     if (!summary.success) {
       setSummaryError(summary.error.issues[0].message);
       summaryRef.current?.focus();
+      return;
+    }
+    if (outcome === "passed" && !String(fields.get("evidenceReference") ?? "").trim()) {
+      setEvidenceError("Enter the report and check that show the approved outcome was verified.");
+      evidenceRef.current?.focus();
       return;
     }
     if (!parsedFindings.success) {
@@ -99,7 +106,10 @@ export function BrowserResultForm({ result, workflow, eventPreview, pilotJob, pe
         )}
       </FormField>
       <FormField testId="run-result-summary" label="What happened?" error={summaryError}>
-        {(field) => <Textarea {...field} ref={summaryRef} name="summary" maxLength={browserResultSchema.shape.summary.maxLength ?? undefined} rows={3} defaultValue={result?.summary} onChange={() => setSummaryError("")} placeholder="What worked, any issues, and the evidence or report link" required />}
+        {(field) => <Textarea {...field} ref={summaryRef} name="summary" maxLength={browserResultSchema.shape.summary.maxLength ?? undefined} rows={3} defaultValue={result?.summary} onChange={() => setSummaryError("")} placeholder="Describe the approved result you observed or the exact check that stopped" required />}
+      </FormField>
+      <FormField testId="run-result-evidence" label="Evidence reference" error={outcome === "passed" ? evidenceError : undefined}>
+        {(field) => <Input {...field} ref={evidenceRef} name="evidenceReference" maxLength={1000} defaultValue={result?.evidenceReference} onChange={() => setEvidenceError("")} placeholder="Vault report link and check ID, or a traceable evidence reference" />}
       </FormField>
       {eventPreview && (
         <FormField testId="run-result-preview" label="Beta Event Preview URL">

@@ -16,6 +16,8 @@ tags:
 
 Start with the bugs below, follow a test through the [test index](#test-index), or jump to [all results](#results).
 
+If a charter produced a surprise, add the first mismatch, one varied condition and the resulting comparison beneath the affected check. Link the evidence that supports a confirmed outcome or state what keeps it inconclusive.
+
 ## Confirmed bugs
 
 [Use one short row per distinct confirmed bug, linked to its detailed Jira draft. If none were confirmed, replace this table with that statement. Keep known issues and uncertain observations clearly labelled outside this list. Do not invent impact or severity.]
@@ -55,7 +57,7 @@ Apply [[00 Start Here/World-Class Software Quality Standard#Executable Reproduct
 
 1. **[Action and target.]** [Say what to select, enter or open, where it is, and the exact item/text/value to use. A reader should be able to perform this without the earlier conversation.]
 
-   **Expected:** [Name the visible message, fields, controls, values or saved result to check. For example, name the two links that must be absent instead of saying “restricted links are unavailable.”]
+   **Expected:** [Name the visible result or fresh saved/downstream state that proves the check. Cite the applicable requirement or evidence for any disputed or consequential expectation. Record uncertainty and the needed proof when the rule is unresolved.]
 
    **Actual — [Passed / Failed / Blocked / Not run]:** [What was observed. Separate a tool problem from a product failure.]
 

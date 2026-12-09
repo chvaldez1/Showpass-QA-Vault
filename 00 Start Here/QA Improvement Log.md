@@ -19,6 +19,8 @@ Use evidence to improve how the team releases. [[00 Start Here/World-Class Softw
 
 This is a working practice, not a scheduled automation or a newly imposed meeting. Use an existing release review where possible. Keep any original incident investigation as the canonical evidence; this log only links the prevention and process decision.
 
+At the next applicable release review or after a failed QA output, replay the affected [[02 Feature QA/QA Process/Workspace Audit - 2026-12-09#Repeat the evaluation|workspace control]]. Compare the assertion, evidence quality, scope and repeated research against the baseline. Use [[00 Start Here/Showpass QA Handbook/11 Sources and Maintenance#Refresh the domain records|source refresh]] for stale rules. Record the actual result and the smallest durable correction in the relevant workflow, skill or domain note. Keep the original run or finding linked.
+
 ## Initial improvement queue
 
 | ID | Problem and trial | State | Review point and success evidence |
@@ -28,6 +30,7 @@ This is a working practice, not a scheduled automation or a newly imposed meetin
 | IMP-03 | Reuse safe test-data cleanup and final-state reads | Existing pending-basket helper strengthened and connected to failed-Affirm tests; static checks/discovery passed; live outcome unrun | Verify the captured basket has no invoice, expires and reads back EXPIRED. Provider-wide charging and another buyer's stock remain separate proof. New last-seat/member setup builders were not added. |
 | IMP-04 | Local document health checker | Retired on user feedback, 2026-10-31 | Removed the checker, its tests and guide. It added maintenance without directly proving Showpass coverage; no release-template validation step is required. |
 | IMP-05 | Turn confirmed escaped bugs into demonstrated regression protection | [[06 Prompts/Escaped Bug To Regression]] implemented and linked from agent instructions; no incident-specific regression executed in this process task | Apply it to the next scoped confirmed incident, then record which assertion catches the original failure and the actual result against the fix. |
+| IMP-06 | Help City find interacting domain rules and reject new unsupported pass reports | Local retrieval and result controls verified. Live evidence pending a matching beta session. | Replay the two controls and assess a real new assignment during the next applicable QA review. [[02 Feature QA/QA Process/Workspace Audit - 2026-12-09#Repeat the evaluation]] |
 
 ## Release measures
 

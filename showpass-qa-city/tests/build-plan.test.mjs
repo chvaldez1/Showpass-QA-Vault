@@ -17,7 +17,10 @@ const hooks = registerHooks({
     }
   },
 });
-const { getQaWorkflow, needsEventPreview, revisionSchema, savedProposalSchema } = await import("../src/lib/workspace/qa-workflow.ts");
+const {
+  browserResultSchema, browserResultSubmissionSchema, getQaWorkflow,
+  needsEventPreview, revisionSchema, savedProposalSchema,
+} = await import("../src/lib/workspace/qa-workflow.ts");
 const { handoffText } = await import("../src/lib/workspace/handoff.ts");
 hooks.deregister();
 
@@ -72,6 +75,48 @@ test("a no-preset EDM title resolves to Event Builder, and each preset has relev
   for (const id of ["SPT-5731", "SPT-5733", "SPT-5734", "SPT-3253"]) {
     assert.ok(event.references.some((reference) => reference.includes(`#${id}:`)), `Event guidance should include ${id}`);
   }
+});
+
+test("a mixed purchase retrieves the related rules and case-design technique from natural language", async () => {
+  const subject = "Verify a purchase with assigned seats, a general-admission ticket, required per-ticket attendee questions and a promo code that qualifies for only one ticket type.";
+  const { context } = await readScenarioKnowledge(vault, subject, undefined, "draft");
+  for (const note of ["Tickets and Inventory", "Questions and Purchaser Information", "Pricing and Promotions", "Checkout and Payments"]) {
+    assert.ok(context.includes(`02 Feature QA/Domain/${note}.md#QA checks`), `should retrieve ${note}`);
+  }
+  assert.match(context, /Use risk combinations instead of every permutation/);
+  assert.doesNotMatch(context, /Investigate one unexpected result|## Connected feature journeys/);
+  assert.match(context, /Mark unresolved rules and combinations as unknown/);
+  assert.ok(context.length < 10_000, "keep this mixed checkout brief smaller than the old generic context");
+});
+
+test("a short buyer prompt starts with tickets and checkout, and order form does not imply order-email cases", async () => {
+  const purchase = await readScenarioKnowledge(vault, "Buy a couple of tickets with a code");
+  assert.match(purchase.context, /Tickets and Inventory\.md#QA checks/);
+  assert.match(purchase.context, /Checkout and Payments\.md#QA checks/);
+  assert.match(purchase.context, /Investigate one unexpected result/);
+
+  const product = await readScenarioKnowledge(vault, "Product inventory purchase with required order form questions");
+  assert.match(product.context, /Questions and Purchaser Information\.md#QA checks/);
+  assert.match(product.context, /Offerings and Memberships\.md#QA checks/);
+  assert.doesNotMatch(product.context, /customer-email-language-test-cases/);
+
+  const unrelated = await readScenarioKnowledge(vault, "Review YAML examples");
+  assert.doesNotMatch(unrelated.context, /\.md#QA checks/);
+});
+
+test("new browser results require an explicit outcome and an evidence reference for a pass", () => {
+  const toast = { summary: "Clicked Save and saw a success toast.", preview: "" };
+  assert.equal(browserResultSchema.parse(toast).outcome, "passed", "existing records remain readable");
+  assert.equal(browserResultSubmissionSchema.safeParse(toast).success, false);
+  assert.equal(browserResultSubmissionSchema.safeParse({ ...toast, outcome: "passed" }).success, false);
+  assert.equal(browserResultSubmissionSchema.safeParse({ ...toast, outcome: "passed", evidenceReference: " " }).success, false);
+  assert.ok(browserResultSubmissionSchema.safeParse({
+    outcome: "passed", summary: "Order form reopened with the intended question and Required enabled.",
+    evidenceReference: "Browser test report #TC-01", preview: "",
+  }).success);
+  assert.ok(browserResultSubmissionSchema.safeParse({
+    outcome: "blocked", summary: "No matching beta session was open.", preview: "",
+  }).success);
 });
 
 test("short hockey requests route to Event Builder without overriding a specified Builder workflow", () => {
