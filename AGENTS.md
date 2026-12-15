@@ -33,6 +33,11 @@ Use the package manager the user specifies. For an existing project, otherwise f
 - Keep shared settings, permissions, gateways, existing sold records, public visibility, production data, and irreversible cleanup outside that setup scope. Ask once only when a material decision or authorization genuinely remains. Apply the existing purchase, publication, and access rules. For example, a Box Office test on a named Beta QA Event can add one clearly named **Sellers only** test ticket needed for the requested comparison. Reuse the named Event and the existing ordinary ticket types.
 - Follow task-specific access restrictions, including any requirements for production or test-data access. A workflow or a tool approval does not extend the user's authorization.
 
+### Image Generation
+
+- Generate or regenerate images only when the user explicitly requests image generation for the current task. This requirement applies to all tools, skills, workflows, and delegated work in this vault.
+- For QA fixtures, use artwork already supplied or approved for the task. Leave optional image fields blank when artwork is unavailable. If the form requires an image, finish the independent setup and ask which existing image to use.
+
 ### Pasted Links And Browser Use
 
 - A pasted URL is context. For investigations and test design, trace the backend and frontend first. Use the URL to identify the route or record. A URL or code default does not establish live state or deployed behavior. For a requested content edit, use the supplied page and its controls. Read source only to resolve a specific uncertainty.

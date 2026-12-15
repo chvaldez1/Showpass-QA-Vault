@@ -108,6 +108,7 @@ The QA Lead and Qase Police marked all 12 written drafts **Ready to use**. Case-
 - **Check-In**
   - [[03 Test Cases/Check-In/Check-In QA Library|Setup, cases and related features]]
 - **Checkout**
+  - [[03 Test Cases/Checkout/Checkout Add-ons Test Cases]]
   - [[03 Test Cases/Checkout/Checkout Money Movement Test Drafts]]
   - [[03 Test Cases/Checkout/qase-case-3290-free-event-ticket-update|Qase Case 3290 Free Event Ticket Update]]
 - **Consent**

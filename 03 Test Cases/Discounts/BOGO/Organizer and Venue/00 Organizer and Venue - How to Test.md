@@ -71,6 +71,36 @@ If a setup record is missing, the affected test is **Blocked** at its first depe
 
 The wizard was added to frontend `develop` in SPW-20662. [Redesign Discounts management and add BOGO configuration](https://github.com/showpass/showpass-frontend/pull/7437)
 
+## Beta theatre fixture
+
+Verified December 14, 2026 in Showpass Beta, Organization **1859-qa-cad**. The Organizer Builder created **The Second Act — Improv Night (QA)**, Event **651566**, as a Draft with one **General Admission** ticket type, ID **1632169**. It is $20 CAD, has inventory of 40, allows one to four tickets per order, and stops sales at show start. The Draft Preview shows the cover and the saved one-night schedule for January 23, 2027, with doors at 7 p.m. and show at 7:30–9 p.m. Mountain time. The location is **Rapid Fire Theatre (QA reference)** at 10437 83 Ave NW in Edmonton. [Event editor](https://beta.showpass.com/manage/events/the-second-act-improv-night-qa/basic-info/) · [Tickets](https://beta.showpass.com/manage/events/the-second-act-improv-night-qa/ticket-types/) · [Draft Preview](https://beta.showpass.com/preview/the-second-act-improv-night-qa/)
+
+**Discount setup blocked.** The Organizer's **Buy X, Get Y** wizard was available. With **Event Type → Single** selected, searching **The Second Act** under **Customer buys → Search event** returned **No results found**. The Event remained Draft and the discount form was left unsaved. Publishing the Event as Hidden in Beta and activating a matching BOGO code are pending user approval. The checkout case was **Not run**.
+
+### Expanded ticketing fixture
+
+On December 14, 2026, I matched the renamed **The Second Act — Improv Night** to the same Draft, Event **651566**, in Beta **1859-qa-cad**. The Event still runs January 23, 2027, from 7:30 to 9:00 p.m. MT in Edmonton. The QA Lead approved Build Plan B1 before the saved changes. [Tickets](https://beta.showpass.com/manage/events/the-second-act-improv-night/ticket-types/) · [Current Draft Preview](https://beta.showpass.com/preview/the-second-act-improv-night/)
+
+| Ticket type | Saved price and stock | What it gives QA |
+| --- | --- | --- |
+| General Admission **1632169** | $20 CAD, 40 | Original one-to-four-ticket comparison. Standard doors at 7:00 p.m. MT. |
+| Group Admission **1632173** | $18 CAD per person, 24 | Online orders must select four to six. Draft Preview shows the minimum of four. |
+| Priority Early Entry **1632174** | $32 CAD, 12 | Up to two per online order. Saved custom doors are January 23 at 6:40 p.m. MT. Show and scan times inherit the Event. |
+| House Pass **1632175** | Free, 6 | **Sellers only**, with a limit of two per Box Office transaction. It is absent from the Draft Preview's ticket picker. |
+
+Fresh ticket readback confirmed the three new types use electronic tickets. **Small Room Capacity** shares **28** across Group Admission and Priority Early Entry. **Edit pool** showed those two members, protected quantity zero on each, blank member maximums, and 28 available to share. The General Admission and House Pass types are outside the pool. Draft Preview showed the three customer ticket types and their fees separately from the base prices above.
+
+**Important Info** in the Draft Preview shows the two arrival times. The **Order form** reopened with the saved post-purchase arrival message, and customer information collection still showed its existing settings. The Preview also displays inherited Organization contact copy for a different Event. [Important info](https://beta.showpass.com/manage/events/the-second-act-improv-night/legal/) · [Order form](https://beta.showpass.com/manage/events/the-second-act-improv-night/order-form/)
+
+#### What this fixture can cover
+
+- **Checkout and capacity.** Try three, four, six and seven Group tickets for the order-limit boundaries. Compare standard and Priority admission. A separate controlled run can fill the shared pool to 28 and compare its two members with General Admission.
+- **Staff and fulfillment.** In a separate Box Office run, check the House Pass access and two-ticket limit. Use separately issued tickets if a later run needs to prove electronic delivery, transfers or check-in. Custom doors alone does not establish a scan restriction.
+- **Promotions and selling options.** The same-Event upsell destination picker did not offer this Draft. With an eligible Event, compare a quantity-matched add-on, a ticket-replacing upgrade and a BOGO code on their own baskets. Each proves a different outcome. [Upsells](https://beta.showpass.com/manage/events/the-second-act-improv-night/upgrade-paths/?tab=upsell)
+- **Other Event models.** Assigned seating needs a verified seat map and section allocations. Multi-date sales need separately dated occurrences. A package or membership needs its own included items or benefit rules. Use separate fixtures so the simple General Admission comparison stays useful.
+
+The Event stays **Draft**. The three tickets, pool, and Event text were saved and reopened. Checkout, payment, actual delivery, and scanning were **Not run**.
+
 ## October planning and legacy discount check
 
 The rollout and wizard detail below records the October source snapshot. Use the December case above for the current wizard.
