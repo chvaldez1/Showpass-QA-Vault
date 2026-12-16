@@ -165,6 +165,7 @@ The QA Lead and Qase Police marked all 12 written drafts **Ready to use**. Case-
   - [[03 Test Cases/Memberships/SPD-2461-manage-membership-renewal-entry-points-qase-case|SPD-2461 Manage Membership Renewal Entry Points Qase Case]]
 - **Monetization**
   - [[03 Test Cases/Monetization/manage-dashboard-test-case|Monetization Dashboard case]]
+  - [[03 Test Cases/Monetization/SPW-21554-pay-by-bank-invitation-test-cases|Pay by Bank invitation suite draft (SPW-21554)]]
 - **Operations**
   - [[03 Test Cases/Operations/Operations QA Library|Setup, cases and related features]]
 - **Orders**

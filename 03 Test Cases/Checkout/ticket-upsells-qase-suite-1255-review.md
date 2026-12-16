@@ -7,9 +7,9 @@ tags: [qa/checkout, qa/test-case, qase]
 
 [SPT-5924](https://app.qase.io/case/SPT-5924) uses any four ticket types with the right relationships. The four original purchase paths share one set of checks for a fresh checkout and for the two remaining add-ons on the original receipt. The pasted link selected [SPT-5931](https://app.qase.io/case/SPT-5931), which covers split cart rows.
 
-**Status** · Qase dry-run verified. The 49 case updates and four title markers are awaiting approval. Execution **Not run**.
+**Status** · Published and verified in Qase. The batch updated 49 case definitions and added four `[delete]` title prefixes. Execution **Not run**.
 
-[Case decisions and fixture setup](#keep-merge-or-rewrite-the-rest-of-suite-1255) · [Full case drafts](#full-case-drafts)
+[Case decisions and fixture setup](#keep-merge-or-rewrite-the-rest-of-suite-1255) · [Full case drafts](#full-case-drafts) · [Qase publication](#qase-publication)
 
 ## Worked example · SPT-5924
 
@@ -1715,16 +1715,16 @@ The December 15 read returned all 53 saved case definitions and 129 saved steps 
 
 Some original checks require Engineering evidence or an authorized fixture. The paired feature-state comparison in SPT-5946 does not prove the same-fixture refresh unless that transition is captured. The Day 1 refund and void branches, partial-issuance replay, and the exact provider replay after path removal remain **Blocked** wherever the named evidence is absent. SPT-5920 uses separate stock and purchase-limit fixtures to isolate the two original caps. The confirmed behavior correction in SPT-5939 retains an Extra when the regenerated package child still qualifies and rejects the change when the last qualifying child is lost. No test was run as part of this audit.
 
-## Qase update preview
+## Qase publication
 
-**Approval pending.** The maintained Qase batch dry-run read all 53 existing definitions from the five child suites. Proposed content updates go first. The four title markers come last, after their receiving cases pass readback. Execution is **Not run**.
+**Applied and verified with user approval.** Qase saved 49 case definition updates, then saved the four title prefixes after their replacement cases passed readback. A separate suite read verified all 53 case IDs, 176 steps, and all 13 Single parameter names, values and types. Execution is **Not run**. [Ticket Upsells in Qase](https://app.qase.io/project/SPT?suite=1255)
 
-The independent QA Lead passed publication preflight for this exact scope. The dry-run matched every selected field to the refreshed baseline. The four marker operations select only Title. The 49 case updates preserve the saved tags shown below.
+The independent QA Lead passed publication preflight for this scope. The final readback matched the approved fields and confirmed the original child suite placement, tags, status, priority and automation metadata for all 53 records.
 
-- **49 content updates.** Update titles, descriptions, prerequisites, postconditions and steps. Add the mapped Qase Single parameter on the 13 cases listed below. Preserve the saved tags, status, priority, automation metadata and suite placement.
-- **Four title-only updates.** Prefix the current title with `[delete]` for **SPT-5907**, **SPT-5908**, **SPT-5928** and **SPT-5930**. This batch contains zero case deletions, moves, archives or creates.
+- **49 content updates.** Saved the approved titles, descriptions, prerequisites, postconditions and steps, including 167 steps across the revised definitions.
+- **Four title-only updates.** Added `[delete]` to **SPT-5907**, **SPT-5908**, **SPT-5928** and **SPT-5930**. Readback verified their existing steps, descriptions, prerequisites, postconditions and parameters.
 
-| Case | Child suite | Change | Saved title | Proposed title | Saved tags retained | Proposed Single parameter | Steps before → after |
+| Case | Child suite | Change | Previous title | Verified title | Saved tags | Saved Single parameter | Steps before → after |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [SPT-5924](https://app.qase.io/case/SPT-5924) | 1250 | Case content | Ticket Upsells - Paid GA to Fast upgrade retains Pit allowance in My Orders and isolates fresh baskets | Core - Ticket Upsells - Keep paid-order add-ons and new checkout limits separate | ticket-upsell, SPW-21066 | PurchasePath = AddOnsFirst, UpgradeFirst, DirectStandard, DirectPremium | 4 → 7 |
 | [SPT-5925](https://app.qase.io/case/SPT-5925) | 1250 | Case content | Ticket Upsells - Upgraded admission can discover and add its configured upsell | Public Checkout - Ticket Upsells - Unlock ticket add-ons after upgrading admission | ticket-upsell, SPW-21066 | Setup = PremiumOnly, TwoExtras | 2 → 4 |
