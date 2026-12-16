@@ -3,7 +3,7 @@ title: "BOGO \u2014 Coverage and Readiness"
 date: 2026-10-04
 tags:
   - qa/bogo
-status: TC-5 through TC-37 published and verified in Qase 2026-12-15. Not run.
+status: Qase publication and checkout suite placement verified 2026-12-15. Not run.
 ---
 
 # BOGO — Coverage and Readiness
@@ -134,22 +134,50 @@ The suite readback confirmed the title and parent. A full readback of all 33 sav
 
 Qase Police reviewed each case on its own. The source and role reviews checked the organizer, checkout, Box Office and transaction paths. The QA Lead marked the exact written draft revision `4838c31aa437625bae4d7006a02a9672a335d847d8a6ed6ec726cb9d9b485d3d` **Ready to use**. The final local dry run parsed 175 steps and six Single parameters across the 33 cases.
 
-| Draft | Published case | Qase title | Tags | Single parameter values | Steps |
+| Draft | Published case | Current suite | Qase title | Tags | Single parameter values | Steps |
+| --- | --- | --- | --- | --- | --- | ---: |
+| TC-5 | [SPT-6076](https://app.qase.io/case/SPT-6076) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Save and reopen an automatic Buy X, Get Y offer | dashboard, discounts | — | 10 |
+| TC-6 | [SPT-6077](https://app.qase.io/case/SPT-6077) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Change a qualifying ticket and keep the intended reward | dashboard, discounts | — | 7 |
+| TC-7 | [SPT-6078](https://app.qase.io/case/SPT-6078) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Keep the Buy and Get tickets when moving back and forward | dashboard, discounts | — | 10 |
+| TC-8 | [SPT-6079](https://app.qase.io/case/SPT-6079) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Reject invalid Buy X, Get Y settings and save after correction | dashboard, discounts | InvalidSetting = DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetEvent, ZeroPercent, AboveHundredPercent, EndBeforeStart | 9 |
+| TC-9 | [SPT-6080](https://app.qase.io/case/SPT-6080) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Cancel an unfinished Buy X, Get Y offer | dashboard, discounts | — | 11 |
+| TC-10 | [SPT-6081](https://app.qase.io/case/SPT-6081) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Duplicate an inactive Buy X, Get Y offer | dashboard, discounts | — | 7 |
+| TC-11 | [SPT-6082](https://app.qase.io/case/SPT-6082) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Save and reopen offer limits, checkout locations and dates | dashboard, discounts | — | 11 |
+| TC-12 | [SPT-6083](https://app.qase.io/case/SPT-6083) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Activate and deactivate a Buy X, Get Y offer | dashboard, discounts | — | 5 |
+| TC-13 | [SPT-6084](https://app.qase.io/case/SPT-6084) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Switch an unused Buy X, Get Y offer between code and automatic | dashboard, discounts | — | 5 |
+| TC-14 | [SPT-6085](https://app.qase.io/case/SPT-6085) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Lock the Buy X, Get Y access method while a cart uses it | dashboard, discounts, checkout | — | 4 |
+| TC-15 | [SPT-6086](https://app.qase.io/case/SPT-6086) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Protect Buy X, Get Y ticket settings after a sale | dashboard, discounts | Change = BuyQuantity, RewardTicket | 4 |
+| TC-16 | [SPT-6087](https://app.qase.io/case/SPT-6087) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Show Buy X, Get Y on the Organization Discounts create menu | dashboard, discounts | CreatePath = OrganizationRedesign, EventRedesign, OrganizationLegacy | 2 |
+| TC-17 | [SPT-6088](https://app.qase.io/case/SPT-6088) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Keep Buy X, Get Y setup unavailable to Box Office-only staff | dashboard, discounts, box-office | — | 3 |
+| TC-18 | [SPT-6089](https://app.qase.io/case/SPT-6089) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Remove an unused Buy X, Get Y offer from Discount Codes | dashboard, discounts | — | 4 |
+| TC-19 | [SPT-6090](https://app.qase.io/case/SPT-6090) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Count rewards at the Buy Two, Get One quantity boundaries | public, discounts | — | 4 |
+| TC-20 | [SPT-6091](https://app.qase.io/case/SPT-6091) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Discount a different ticket only when the buyer selects it | public, discounts | — | 5 |
+| TC-21 | [SPT-6092](https://app.qase.io/case/SPT-6092) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Reward the cheapest eligible ticket | public, discounts | — | 2 |
+| TC-22 | [SPT-6093](https://app.qase.io/case/SPT-6093) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Cap a reward at the ticket price | public, discounts | RewardValue = PercentTwentyFive, FixedSeven, FixedAbovePrice | 3 |
+| TC-23 | [SPT-6094](https://app.qase.io/case/SPT-6094) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Share one available reward across customers | public, discounts | — | 4 |
+| TC-24 | [SPT-6095](https://app.qase.io/case/SPT-6095) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Stop a second redemption by the same customer | public, discounts, payment | LimitType = PerCustomer, PerCustomerForEvent | 4 |
+| TC-25 | [SPT-6096](https://app.qase.io/case/SPT-6096) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Apply a discount code only during its active dates | public, discounts | — | 3 |
+| TC-26 | [SPT-6097](https://app.qase.io/case/SPT-6097) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Remove and reapply a buy-one-get-one code | public, discounts | — | 3 |
+| TC-27 | [SPT-6098](https://app.qase.io/case/SPT-6098) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Combine an automatic reward with a regular per-ticket code | public, discounts | — | 3 |
+| TC-28 | [SPT-6099](https://app.qase.io/case/SPT-6099) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Keep an automatic reward when a second offer is rejected | public, discounts | — | 4 |
+| TC-29 | [SPT-6100](https://app.qase.io/case/SPT-6100) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Apply two automatic offers to distinct tickets | public, discounts | — | 5 |
+| TC-30 | [SPT-6101](https://app.qase.io/case/SPT-6101) | [998](https://app.qase.io/project/SPT?suite=998) | Box Office - Discounts - Complete an automatic buy-two-get-one cash sale | box-office, discounts, transactions | — | 6 |
+| TC-31 | [SPT-6102](https://app.qase.io/case/SPT-6102) | [998](https://app.qase.io/project/SPT?suite=998) | Checkout - Discounts - Apply a buy-one-get-one code only in its accepted checkout | checkout, discounts, box-office | AcceptedLocation = OnlineOnly, BoxOfficeOnly | 4 |
+| TC-32 | [SPT-6103](https://app.qase.io/case/SPT-6103) | [998](https://app.qase.io/project/SPT?suite=998) | Box Office - Discounts - Limit a buy-one-get-one code to one reward per selected customer | box-office, discounts, orders | — | 4 |
+| TC-33 | [SPT-6104](https://app.qase.io/case/SPT-6104) | [1271](https://app.qase.io/project/SPT?suite=1271) | Reports - Discounts - Match the paid order and receipt to Buy/Get exports | reports, discounts, transactions | — | 5 |
+| TC-34 | [SPT-6105](https://app.qase.io/case/SPT-6105) | [1271](https://app.qase.io/project/SPT?suite=1271) | Transactions - Refunds - Refund the saved Buy/Get ticket value and release the reward | dashboard, refunds, discounts | — | 6 |
+| TC-35 | [SPT-6106](https://app.qase.io/case/SPT-6106) | [1271](https://app.qase.io/project/SPT?suite=1271) | Transactions - Discounts - Void both Buy/Get tickets and release the used reward | dashboard, transactions, discounts | — | 6 |
+| TC-36 | [SPT-6107](https://app.qase.io/case/SPT-6107) | [1271](https://app.qase.io/project/SPT?suite=1271) | Box Office - Exchanges - Exchange Buy/Get tickets using the saved paid value | box-office, exchanges, discounts | — | 7 |
+| TC-37 | [SPT-6108](https://app.qase.io/case/SPT-6108) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Keep completed order history when a Buy/Get offer is deactivated | dashboard, discounts, orders | — | 5 |
+
+## Qase checkout suite move
+
+On December 15, 2026, Qase moved **TC-19 through TC-32** from [Buy X Get X, suite 1271](https://app.qase.io/project/SPT?suite=1271) into [Core - Checkout - Discounts, suite 998](https://app.qase.io/project/SPT?suite=998). The batch covered eleven public checkout cases, two Box Office checkout cases and one case covering both channels.
+
+Qase readback confirmed all 14 existing IDs in suite 998 and the other 19 published IDs in suite 1271. The saved case details matched the pre-move versions, including all 54 steps and three Single parameters for the moved cases. Execution is **Not run**.
+
+| Draft | Qase case | Title | Tags | Single parameter values | Steps |
 | --- | --- | --- | --- | --- | ---: |
-| TC-5 | [SPT-6076](https://app.qase.io/case/SPT-6076) | Dashboard - Discounts - Save and reopen an automatic Buy X, Get Y offer | dashboard, discounts | — | 10 |
-| TC-6 | [SPT-6077](https://app.qase.io/case/SPT-6077) | Dashboard - Discounts - Change a qualifying ticket and keep the intended reward | dashboard, discounts | — | 7 |
-| TC-7 | [SPT-6078](https://app.qase.io/case/SPT-6078) | Dashboard - Discounts - Keep the Buy and Get tickets when moving back and forward | dashboard, discounts | — | 10 |
-| TC-8 | [SPT-6079](https://app.qase.io/case/SPT-6079) | Dashboard - Discounts - Reject invalid Buy X, Get Y settings and save after correction | dashboard, discounts | InvalidSetting = DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetEvent, ZeroPercent, AboveHundredPercent, EndBeforeStart | 9 |
-| TC-9 | [SPT-6080](https://app.qase.io/case/SPT-6080) | Dashboard - Discounts - Cancel an unfinished Buy X, Get Y offer | dashboard, discounts | — | 11 |
-| TC-10 | [SPT-6081](https://app.qase.io/case/SPT-6081) | Dashboard - Discounts - Duplicate an inactive Buy X, Get Y offer | dashboard, discounts | — | 7 |
-| TC-11 | [SPT-6082](https://app.qase.io/case/SPT-6082) | Dashboard - Discounts - Save and reopen offer limits, checkout locations and dates | dashboard, discounts | — | 11 |
-| TC-12 | [SPT-6083](https://app.qase.io/case/SPT-6083) | Dashboard - Discounts - Activate and deactivate a Buy X, Get Y offer | dashboard, discounts | — | 5 |
-| TC-13 | [SPT-6084](https://app.qase.io/case/SPT-6084) | Dashboard - Discounts - Switch an unused Buy X, Get Y offer between code and automatic | dashboard, discounts | — | 5 |
-| TC-14 | [SPT-6085](https://app.qase.io/case/SPT-6085) | Dashboard - Discounts - Lock the Buy X, Get Y access method while a cart uses it | dashboard, discounts, checkout | — | 4 |
-| TC-15 | [SPT-6086](https://app.qase.io/case/SPT-6086) | Dashboard - Discounts - Protect Buy X, Get Y ticket settings after a sale | dashboard, discounts | Change = BuyQuantity, RewardTicket | 4 |
-| TC-16 | [SPT-6087](https://app.qase.io/case/SPT-6087) | Dashboard - Discounts - Show Buy X, Get Y on the Organization Discounts create menu | dashboard, discounts | CreatePath = OrganizationRedesign, EventRedesign, OrganizationLegacy | 2 |
-| TC-17 | [SPT-6088](https://app.qase.io/case/SPT-6088) | Dashboard - Discounts - Keep Buy X, Get Y setup unavailable to Box Office-only staff | dashboard, discounts, box-office | — | 3 |
-| TC-18 | [SPT-6089](https://app.qase.io/case/SPT-6089) | Dashboard - Discounts - Remove an unused Buy X, Get Y offer from Discount Codes | dashboard, discounts | — | 4 |
 | TC-19 | [SPT-6090](https://app.qase.io/case/SPT-6090) | Public Checkout - Discounts - Count rewards at the Buy Two, Get One quantity boundaries | public, discounts | — | 4 |
 | TC-20 | [SPT-6091](https://app.qase.io/case/SPT-6091) | Public Checkout - Discounts - Discount a different ticket only when the buyer selects it | public, discounts | — | 5 |
 | TC-21 | [SPT-6092](https://app.qase.io/case/SPT-6092) | Public Checkout - Discounts - Reward the cheapest eligible ticket | public, discounts | — | 2 |
@@ -164,11 +192,6 @@ Qase Police reviewed each case on its own. The source and role reviews checked t
 | TC-30 | [SPT-6101](https://app.qase.io/case/SPT-6101) | Box Office - Discounts - Complete an automatic buy-two-get-one cash sale | box-office, discounts, transactions | — | 6 |
 | TC-31 | [SPT-6102](https://app.qase.io/case/SPT-6102) | Checkout - Discounts - Apply a buy-one-get-one code only in its accepted checkout | checkout, discounts, box-office | AcceptedLocation = OnlineOnly, BoxOfficeOnly | 4 |
 | TC-32 | [SPT-6103](https://app.qase.io/case/SPT-6103) | Box Office - Discounts - Limit a buy-one-get-one code to one reward per selected customer | box-office, discounts, orders | — | 4 |
-| TC-33 | [SPT-6104](https://app.qase.io/case/SPT-6104) | Reports - Discounts - Match the paid order and receipt to Buy/Get exports | reports, discounts, transactions | — | 5 |
-| TC-34 | [SPT-6105](https://app.qase.io/case/SPT-6105) | Transactions - Refunds - Refund the saved Buy/Get ticket value and release the reward | dashboard, refunds, discounts | — | 6 |
-| TC-35 | [SPT-6106](https://app.qase.io/case/SPT-6106) | Transactions - Discounts - Void both Buy/Get tickets and release the used reward | dashboard, transactions, discounts | — | 6 |
-| TC-36 | [SPT-6107](https://app.qase.io/case/SPT-6107) | Box Office - Exchanges - Exchange Buy/Get tickets using the saved paid value | box-office, exchanges, discounts | — | 7 |
-| TC-37 | [SPT-6108](https://app.qase.io/case/SPT-6108) | Dashboard - Discounts - Keep completed order history when a Buy/Get offer is deactivated | dashboard, discounts, orders | — | 5 |
 
 ## Qase test case drafts
 
