@@ -18,9 +18,6 @@ Thumbs.db
 *.canvas
 [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md
 
-# Personal notes
-07 Personal Notes/Personal Notes/
-
 assets/
 # The Branch Digest skill uses this source template to render its HTML reports.
 !/.agents/skills/showpass-branch-digest/assets/
