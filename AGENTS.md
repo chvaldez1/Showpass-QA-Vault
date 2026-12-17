@@ -15,6 +15,7 @@ Start with the [[02 Feature QA/Domain/Showpass Product Domain|domain index]], th
 | Request | What to deliver |
 | --- | --- |
 | “Give me the run lines,” “what should I use?” | Give commands or advice in chat. Project scaffolding, installs, project file edits, and server startup require an explicit request to do that work. |
+| “De slop this,” “how do I test this?” with QA steps | Use the [de-slop skill](.agents/skills/deslop-jira-pr/SKILL.md). Give a walkthrough in chat with the route from the relevant homepage on web or **Explore** on mobile, the exact record or how to find or set it up, and what to expect after each action. |
 | “Review our workflow,” “check this plan” | Inspect the relevant sources and report findings. Apply changes only when asked. |
 | “Fix AGENTS.md and give me setup commands” | Edit the named file and give the setup commands in chat. |
 | “Build it in this folder,” “run this browser check” | Carry out the requested work on the named target within the permissions below. Verify the requested outcome and stop there. |
@@ -24,6 +25,12 @@ For a mixed request, deliver the part that is clear. If “prototype” could me
 Use the package manager the user specifies. For an existing project, otherwise follow its declared `packageManager` or lockfile. Default to `pnpm` for new Showpass JavaScript and TypeScript projects, including the commands you give the user.
 
 ## Permissions
+
+### Visibility And Tool Choice
+
+- Before accessing a live site, app, API, or connector, tell the user in chat which tool and environment or service you will use, what you will look at, and why. Include read-only requests made through a terminal or delegated to another agent. One update can cover related actions within the same announced scope.
+- Use the route the user named. When they ask for **Browser**, do live checks through visible page controls in the Codex in-app browser. Treat direct API calls, connector queries, and other sessions as different routes. If the requested route is blocked, explain the blocker and the proposed alternative before using it. Get explicit authorization to replace the requested route or to expand the environment, target, or data access. In Beta-only work, check destinations before following links. If a page unexpectedly redirects to production, stop before inspecting records or interacting and tell the user.
+- Before changing external state, name the record, action, and effect in chat and identify the authorization that covers it. If the user declines, objects to, or stops an action, pause the affected work immediately and cancel pending calls where possible. Tell the user what has already happened and what remains pending. Resume only within the scope they confirm.
 
 ### Projects and changes
 
@@ -41,8 +48,8 @@ Use the package manager the user specifies. For an existing project, otherwise f
 ### Pasted Links And Browser Use
 
 - A pasted URL is context. For investigations and test design, trace the backend and frontend first. Use the URL to identify the route or record. A URL or code default does not establish live state or deployed behavior. For a requested content edit, use the supplied page and its controls. Read source only to resolve a specific uncertainty.
-- Use the Codex in-app browser for authorized live browser work. For test generation and gap analysis, the standing exception allows read-only, non-saving navigation in an already-open matching in-app session. Verify environment, role, Organization, and page. Outside that exception and the requested content edits above, open a linked page only when the user explicitly asks for navigation, browser inspection, or live testing.
-- Do not inspect or control native browser windows, desktop apps, terminals, or the desktop through computer-use tools unless the user explicitly names the app and permits that access. Use filesystem tools and connected integrations where appropriate. If the required Codex browser session, integration, or API is unavailable, name the blocker. Do not switch to an unrelated tab, start another session as a fallback, or replace missing source evidence with a browser check.
+- Use the visible Codex in-app browser when the user explicitly authorizes browser work in the current task. This applies to test generation and gap analysis too. Reuse a matching authorized session and verify the environment, role, Organization, and page before inspecting records.
+- Do not inspect or control native browser windows, desktop apps, terminals, or the desktop through computer-use tools unless the user explicitly names the app and permits that access. Use filesystem tools and connected integrations where appropriate. If the required Codex browser session, integration, or API is unavailable, name the blocker. Keep unrelated tabs outside the task, get explicit authorization before starting a replacement session, and report missing source evidence as unresolved.
 - Investigate Sentry through the connected integration or read-only API. Do not use a browser as a Sentry investigation or authentication fallback.
 
 ### Admin Access And Readiness Checks

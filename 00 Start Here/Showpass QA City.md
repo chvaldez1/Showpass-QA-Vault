@@ -62,6 +62,7 @@ Delegate the review to a separate agent before delivering the result. For an ans
 
 | What the user wants | Role and scope |
 | --- | --- |
+| “De slop this QA checklist,” “how do I test this PR?” | **Release Engineer** uses the [de-slop skill](../.agents/skills/deslop-jira-pr/SKILL.md) to turn the checklist into a walkthrough with the right entry point, records, clicks, and expected results. **QA Lead** reads the exact draft from the tester’s starting point and checks that each step can be followed using the information provided. |
 | “What could go wrong if we make Kiosk mode editable in Admin?” | **Backend Master** traces the setting, permissions, saved behavior, and downstream effects. Use **Frontend Master** where the answer depends on what staff or customers see on a device, including when it picks up the change. Give the concrete failure scenarios and their impact in chat, with any unverified behavior identified. |
 | “Why does this work for one Organization but fail for another?” | **Regression Investigator** compares the records, settings, and code. |
 | “Can you try it?” | Start with **Customer Tester** for signed-in public or Account work, **Guest Tester** for signed-out public work, **Organizer Tester** for the Organizer Dashboard, or **Box Office Tester** for staff operations. The owner uses the shared **Browser QA** workflow for live checks. |

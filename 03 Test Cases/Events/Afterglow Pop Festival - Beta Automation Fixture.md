@@ -10,6 +10,8 @@ tags:
 
 **Music Festival Day 1** is Showpass Beta Event **651320**, formerly Afterglow Pop Festival (QA). The event was already published and renamed, and Early Bird was absent at the start of this follow-up. The Organizer Builder added **Group Admission (4–8)** and **Daytime Entry (Before 6 PM)** and verified the two remaining VIP replacement upgrades and the one-per-GA Soundcheck upsell. The event is **Live** in **Organization For System Gateway Payment Intent**, Venue **1547** (CAD), for July 17, 2035, 3:00–10:30 p.m. Toronto time. The earlier setup and checkout results below record the Event under its original name. [Basic info](https://beta.showpass.com/manage/events/music-festival-day-1/basic-info/) · [Tickets](https://beta.showpass.com/manage/events/music-festival-day-1/ticket-types/) · [Upgrades](https://beta.showpass.com/manage/events/music-festival-day-1/upgrade-paths/?tab=upgrade) · [Upsells](https://beta.showpass.com/manage/events/music-festival-day-1/upgrade-paths/?tab=upsell)
 
+The December 16 follow-up added a second Day 1 add-on and a Day 2 quantity comparison. See the [saved Ticket Upsells setup and continuation handoff](#ticket-upsells-fixture-handoff-for-both-days).
+
 ## Test index
 
 - [TC-01 Reopen the festival listing](#tc-01-reopen-the-festival-listing)
@@ -19,6 +21,8 @@ tags:
 - [TC-05 Save the Soundcheck add-on upsell](#tc-05-save-the-soundcheck-add-on-upsell)
 - [TC-06 Add Soundcheck in checkout and clear the test basket](#tc-06-add-soundcheck-in-checkout-and-clear-the-test-basket)
 - [TC-07 Save and reopen Group Admission and Daytime Entry](#tc-07-save-and-reopen-group-admission-and-daytime-entry)
+- [TC-08 Save and reopen the Day 1 add-on and paths](#tc-08-save-and-reopen-the-day-1-add-on-and-paths)
+- [TC-09 Save and reopen the Day 2 quantity comparison](#tc-09-save-and-reopen-the-day-2-quantity-comparison)
 
 ## Setup and review
 
@@ -128,6 +132,47 @@ tags:
 - Cowboys Music Festival supports an arrival deadline on Fan Tickets and sells Pit Pass as an add-on requiring admission. This informed Daytime Entry's scan cutoff and the preset's separate replacement and additive paths. Commonground's four-person option informed the group scenario. Day 1 charges per attendee and enforces a range of four to eight. [Cowboys FAQ](https://www.cowboysmusicfestival.com/faqs/) · [Commonground ticket options](https://www.commongroundfest.ca/tickets)
 - The **Music · Festival** theme now defaults to English names, skips Early Bird, and includes same-event upgrade and gated upsell setup where supported. An explicit EDM music festival selects the festival theme. Specific Folk and Jazz themes keep priority. Five focused tests, scoped ESLint and the City typecheck passed. [Build presets](</Users/christianvaldez/Documents/Showpass/repos/Showpass QA Vault/showpass-qa-city/src/lib/workspace/build-presets.ts>)
 
+## December 16 Ticket Upsells setup
+
+The Organizer Builder used the two existing Beta Dashboard tabs for Venue `1547`, **Organization For System Gateway Payment Intent**. The Release Engineer reviewed Plan 1 and the independent QA Lead approved it before browser work. Both Event headers showed **Live** and the expected IDs. Day 2's saved visibility showed **Public** during this run. Its original fixture note records the earlier **Hidden** publication. The work ended after reopening the ticket and paths and confirming both Events still listed their existing GA and GA+ replacements to VIP. The Dashboard lists were captured in the browser trace. The reopened editors establish the saved item IDs and checkbox values. No cleanup was needed because all four new paths and the ticket were intentional fixture setup.
+
+### TC-08 Save and reopen the Day 1 add-on and paths
+
+1. On **Music Festival Day 1** (`651320`), open **Manage → Tickets → Add ticket type**. Set **Pit Access Add-on (QA)** to CAD 35, inventory 40 and **Sellers only**, then select **Save**. Open **Edit ticket type Pit Access Add-on (QA)**, set **Maximum purchase limit** to 6, leave the minimum and custom sale dates blank, then select **Continue → Save**. Reload **Tickets** and reopen the editor.
+
+   **Expected** · The ticket saves at the specified price, inventory and visibility. The minimum defaults to one. The event-level inventory override stays blank.
+
+   **Actual — Passed** · Ticket `1632355` reopened with the specified values. The computed event inventory increased from 6,000,000 to 6,000,040, with the override still blank. The existing ticket `1631764` now displays as **Soundcheck Add-on**, which is the exact name selected by the Playwright smoke test. Its online maximum is four. [Day 1 Tickets](https://beta.showpass.com/manage/events/music-festival-day-1/ticket-types/)
+
+2. Open **Promote → Upgrades → Upsells** and use **Create** for the three new rows below. Under **Upsell from**, select the listed source. Under **Upsell to → Search events**, select **Music Festival Day 1** on July 17, 2035, then select the listed add-on. Check **Match source quantity**, select **Create**, reload the list and use **Actions → Edit** on each row.
+
+   **Expected** · GA and VIP can each qualify both add-ons. All four rows have quantity matching on. **Upgrades** still shows GA → VIP and GA+ → VIP.
+
+   **Actual — Passed** · All four rows reopened with the exact source IDs, target IDs and checkbox values below. Both replacement rows also remained visible. [Day 1 Upsells](https://beta.showpass.com/manage/events/music-festival-day-1/upgrade-paths/?tab=upsell)
+
+| Upsell from | Upsell to | Match source quantity | Setup |
+| --- | --- | --- | --- |
+| General Admission `1631761` | Soundcheck Add-on `1631764` | On | Existing |
+| General Admission `1631761` | Pit Access Add-on (QA) `1632355` | On | Added |
+| VIP Soundcheck `1631763` | Soundcheck Add-on `1631764` | On | Added |
+| VIP Soundcheck `1631763` | Pit Access Add-on (QA) `1632355` | On | Added |
+
+### TC-09 Save and reopen the Day 2 quantity comparison
+
+1. On **Music Festival Day 2** (`651321`), open **Promote → Upgrades → Upsells → Create**. Set **Upsell from** to **GA+ Priority Entry** `1631768`. Under **Upsell to → Search events**, select **Music Festival Day 2** on July 18, 2035, then **Soundcheck Add-on (QA)** `1631770`. Leave **Match source quantity** off, select **Create**, reload and reopen both paths.
+
+   **Expected** · GA+ has quantity matching off. The original **General Admission** `1631767` path to the same add-on has quantity matching on.
+
+   **Actual — Passed** · The two editors reopened with the specified IDs and settings. **Soundcheck Add-on (QA)** is Sellers only, CAD 25, stock 40 and maximum four online. Both replacement upgrades remained visible. The planned cross-event path was held because mixed-event checkout eligibility could not be verified for the two Events through the available Organizer controls or existing evidence. [Day 2 Upsells](https://beta.showpass.com/manage/events/music-festival-day-2/upgrade-paths/?tab=upsell) · [Day 2 Tickets](https://beta.showpass.com/manage/events/music-festival-day-2/ticket-types/)
+
+### Ticket Upsells fixture handoff for both days
+
+> Use Showpass Beta, Venue `1547`, **Organization For System Gateway Payment Intent**. The Organizer Builder verified the saved setup on December 16, 2026. Both **Upsells** tabs were left open. No buyer checkout, payment, My Orders or Playwright run was performed for this update. The new paths can also affect offers on eligible older test orders. Use fresh carts for cart comparisons and fresh authorized orders for paid-order checks.
+>
+> For an authorized Customer check, open [Music Festival Day 1](https://beta.showpass.com/music-festival-day-1/) in an empty Beta test cart. Under **BUY TICKETS**, choose two **General Admission** and proceed to **Add-ons → Complete your experience**. Select one **Soundcheck Add-on** and one **Pit Access Add-on (QA)**. Try adding a third across either type. Expect the combined limit to be two. Select **Continue** and verify **Review** shows both admissions and both add-ons. To check retention, use **Upgrade** in **Review** to replace GA with VIP Soundcheck and verify both add-ons remain selected at quantity one. Start a separate cart for two VIP selected directly and for one Daytime Entry without using an upgrade. The VIP cart should offer both add-ons, and Daytime Entry alone should offer neither. Stop before payment, remove add-ons before admissions and verify an empty cart after reload.
+>
+> For the Day 2 comparison, open [Music Festival Day 2](https://beta.showpass.com/music-festival-day-2/) with an empty Beta test cart. One **General Admission** should allow one **Soundcheck Add-on (QA)**. Clear the cart and choose one **GA+ Priority Entry**. Expect to add two Soundcheck tickets subject to its ordinary stock and maximum of four. Use separate carts and stop before payment. Cross-event checkout still needs verified mixed-event eligibility. The Day 1 rows support the basic SPT-5906 quantity check and the SPT-5924 upgrade and add-on paths, while SPT-5924's full written fixture requires an add-on maximum of at least five for both add-ons and approved test-payment readiness. Day 1 Soundcheck currently has a maximum of four. [Suite setup and case mapping](<../Checkout/ticket-upsells-qase-suite-1255-review.md>)
+
 ## Copy-ready continuation handoff
 
 > Use Showpass Beta Venue `1547`, **Organization For System Gateway Payment Intent**, and Live Event `651320`, **Music Festival Day 1**, slug `music-festival-day-1`. Last verified December 2, 2026. This is one **Music** event on July 17, 2035, 3:00–10:30 p.m. America/Toronto. Ticket IDs are General Admission `1631761`, GA+ Priority Entry `1631762`, VIP Soundcheck `1631763`, Sellers-only Soundcheck Add-on `1631764`, Group Admission `1631765`, and Daytime Entry `1631766`. The saved replacements are General Admission → VIP and GA+ → VIP. The saved GA → Soundcheck upsell caps add-ons to the qualifying GA quantity. An earlier manual checkout on the same record proved one GA and one Soundcheck persisted to Review and the test cart was cleared.
@@ -145,4 +190,8 @@ tags:
 | [TC-05 Save the Soundcheck add-on upsell](#tc-05-save-the-soundcheck-add-on-upsell) | Passed | Add-on `1631764` and GA → Soundcheck reopened with the exact saved settings. |
 | [TC-06 Add Soundcheck in checkout and clear the test basket](#tc-06-add-soundcheck-in-checkout-and-clear-the-test-basket) | Passed | One GA and one add-on in Review. One-per-GA cap and empty-cart cleanup verified. |
 | [TC-07 Save and reopen Group Admission and Daytime Entry](#tc-07-save-and-reopen-group-admission-and-daytime-entry) | Passed | Two new Public tiers, exact limits and cutoffs, both VIP replacements and the one-per-GA upsell. |
+| [TC-08 Save and reopen the Day 1 add-on and paths](#tc-08-save-and-reopen-the-day-1-add-on-and-paths) | Passed | Sellers-only Pit `1632355`, four Match-on paths, and both replacement upgrades reopened. |
+| [TC-09 Save and reopen the Day 2 quantity comparison](#tc-09-save-and-reopen-the-day-2-quantity-comparison) | Passed | One Match-on GA path and one Match-off GA+ path reopened for Day 2 Soundcheck. |
+| Day 2 → Day 1 cross-event path | Blocked | Mixed-event checkout eligibility could not be verified for both Events. |
+| December 16 buyer checkout, My Orders, payment and Playwright | Not run | The update ended at saved Dashboard configuration. |
 | Automation, new-tier checkout, replacement acceptance, payment and admission | Not run | The latest changes were verified in the Dashboard. |

@@ -134,49 +134,51 @@ The suite readback confirmed the title and parent. A full readback of all 33 sav
 
 Qase Police reviewed each case on its own. The source and role reviews checked the organizer, checkout, Box Office and transaction paths. The QA Lead marked the exact written draft revision `4838c31aa437625bae4d7006a02a9672a335d847d8a6ed6ec726cb9d9b485d3d` **Ready to use**. The final local dry run parsed 175 steps and six Single parameters across the 33 cases.
 
+The table lists the verified titles and suites after the December 17 update.
+
 | Draft | Published case | Current suite | Qase title | Tags | Single parameter values | Steps |
 | --- | --- | --- | --- | --- | --- | ---: |
-| TC-5 | [SPT-6076](https://app.qase.io/case/SPT-6076) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Save and reopen an automatic Buy X, Get Y offer | dashboard, discounts | — | 10 |
-| TC-6 | [SPT-6077](https://app.qase.io/case/SPT-6077) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Change a qualifying ticket and keep the intended reward | dashboard, discounts | — | 7 |
-| TC-7 | [SPT-6078](https://app.qase.io/case/SPT-6078) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Keep the Buy and Get tickets when moving back and forward | dashboard, discounts | — | 10 |
-| TC-8 | [SPT-6079](https://app.qase.io/case/SPT-6079) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Reject invalid Buy X, Get Y settings and save after correction | dashboard, discounts | InvalidSetting = DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetEvent, ZeroPercent, AboveHundredPercent, EndBeforeStart | 9 |
-| TC-9 | [SPT-6080](https://app.qase.io/case/SPT-6080) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Cancel an unfinished Buy X, Get Y offer | dashboard, discounts | — | 11 |
-| TC-10 | [SPT-6081](https://app.qase.io/case/SPT-6081) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Duplicate an inactive Buy X, Get Y offer | dashboard, discounts | — | 7 |
-| TC-11 | [SPT-6082](https://app.qase.io/case/SPT-6082) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Save and reopen offer limits, checkout locations and dates | dashboard, discounts | — | 11 |
-| TC-12 | [SPT-6083](https://app.qase.io/case/SPT-6083) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Activate and deactivate a Buy X, Get Y offer | dashboard, discounts | — | 5 |
-| TC-13 | [SPT-6084](https://app.qase.io/case/SPT-6084) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Switch an unused Buy X, Get Y offer between code and automatic | dashboard, discounts | — | 5 |
-| TC-14 | [SPT-6085](https://app.qase.io/case/SPT-6085) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Lock the Buy X, Get Y access method while a cart uses it | dashboard, discounts, checkout | — | 4 |
-| TC-15 | [SPT-6086](https://app.qase.io/case/SPT-6086) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Protect Buy X, Get Y ticket settings after a sale | dashboard, discounts | Change = BuyQuantity, RewardTicket | 4 |
-| TC-16 | [SPT-6087](https://app.qase.io/case/SPT-6087) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Show Buy X, Get Y on the Organization Discounts create menu | dashboard, discounts | CreatePath = OrganizationRedesign, EventRedesign, OrganizationLegacy | 2 |
-| TC-17 | [SPT-6088](https://app.qase.io/case/SPT-6088) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Keep Buy X, Get Y setup unavailable to Box Office-only staff | dashboard, discounts, box-office | — | 3 |
-| TC-18 | [SPT-6089](https://app.qase.io/case/SPT-6089) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Remove an unused Buy X, Get Y offer from Discount Codes | dashboard, discounts | — | 4 |
-| TC-19 | [SPT-6090](https://app.qase.io/case/SPT-6090) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Count rewards at the Buy Two, Get One quantity boundaries | public, discounts | — | 4 |
-| TC-20 | [SPT-6091](https://app.qase.io/case/SPT-6091) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Discount a different ticket only when the buyer selects it | public, discounts | — | 5 |
-| TC-21 | [SPT-6092](https://app.qase.io/case/SPT-6092) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Reward the cheapest eligible ticket | public, discounts | — | 2 |
-| TC-22 | [SPT-6093](https://app.qase.io/case/SPT-6093) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Cap a reward at the ticket price | public, discounts | RewardValue = PercentTwentyFive, FixedSeven, FixedAbovePrice | 3 |
-| TC-23 | [SPT-6094](https://app.qase.io/case/SPT-6094) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Share one available reward across customers | public, discounts | — | 4 |
-| TC-24 | [SPT-6095](https://app.qase.io/case/SPT-6095) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Stop a second redemption by the same customer | public, discounts, payment | LimitType = PerCustomer, PerCustomerForEvent | 4 |
-| TC-25 | [SPT-6096](https://app.qase.io/case/SPT-6096) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Apply a discount code only during its active dates | public, discounts | — | 3 |
-| TC-26 | [SPT-6097](https://app.qase.io/case/SPT-6097) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Remove and reapply a buy-one-get-one code | public, discounts | — | 3 |
-| TC-27 | [SPT-6098](https://app.qase.io/case/SPT-6098) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Combine an automatic reward with a regular per-ticket code | public, discounts | — | 3 |
-| TC-28 | [SPT-6099](https://app.qase.io/case/SPT-6099) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Keep an automatic reward when a second offer is rejected | public, discounts | — | 4 |
-| TC-29 | [SPT-6100](https://app.qase.io/case/SPT-6100) | [998](https://app.qase.io/project/SPT?suite=998) | Public Checkout - Discounts - Apply two automatic offers to distinct tickets | public, discounts | — | 5 |
-| TC-30 | [SPT-6101](https://app.qase.io/case/SPT-6101) | [998](https://app.qase.io/project/SPT?suite=998) | Box Office - Discounts - Complete an automatic buy-two-get-one cash sale | box-office, discounts, transactions | — | 6 |
-| TC-31 | [SPT-6102](https://app.qase.io/case/SPT-6102) | [998](https://app.qase.io/project/SPT?suite=998) | Checkout - Discounts - Apply a buy-one-get-one code only in its accepted checkout | checkout, discounts, box-office | AcceptedLocation = OnlineOnly, BoxOfficeOnly | 4 |
-| TC-32 | [SPT-6103](https://app.qase.io/case/SPT-6103) | [998](https://app.qase.io/project/SPT?suite=998) | Box Office - Discounts - Limit a buy-one-get-one code to one reward per selected customer | box-office, discounts, orders | — | 4 |
-| TC-33 | [SPT-6104](https://app.qase.io/case/SPT-6104) | [1271](https://app.qase.io/project/SPT?suite=1271) | Reports - Discounts - Match the paid order and receipt to Buy/Get exports | reports, discounts, transactions | — | 5 |
-| TC-34 | [SPT-6105](https://app.qase.io/case/SPT-6105) | [1271](https://app.qase.io/project/SPT?suite=1271) | Transactions - Refunds - Refund the saved Buy/Get ticket value and release the reward | dashboard, refunds, discounts | — | 6 |
-| TC-35 | [SPT-6106](https://app.qase.io/case/SPT-6106) | [1271](https://app.qase.io/project/SPT?suite=1271) | Transactions - Discounts - Void both Buy/Get tickets and release the used reward | dashboard, transactions, discounts | — | 6 |
-| TC-36 | [SPT-6107](https://app.qase.io/case/SPT-6107) | [1271](https://app.qase.io/project/SPT?suite=1271) | Box Office - Exchanges - Exchange Buy/Get tickets using the saved paid value | box-office, exchanges, discounts | — | 7 |
-| TC-37 | [SPT-6108](https://app.qase.io/case/SPT-6108) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Discounts - Keep completed order history when a Buy/Get offer is deactivated | dashboard, discounts, orders | — | 5 |
+| TC-5 | [SPT-6076](https://app.qase.io/case/SPT-6076) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Save and reopen an automatic offer | dashboard, discounts | — | 10 |
+| TC-6 | [SPT-6077](https://app.qase.io/case/SPT-6077) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Change the qualifying ticket and reselect the original reward ticket | dashboard, discounts | — | 7 |
+| TC-7 | [SPT-6078](https://app.qase.io/case/SPT-6078) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Keep ticket selections when moving back and forward without edits | dashboard, discounts | — | 10 |
+| TC-8 | [SPT-6079](https://app.qase.io/case/SPT-6079) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Reject invalid settings and save after correction | dashboard, discounts | InvalidSetting = DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetEvent, ZeroPercent, AboveHundredPercent, EndBeforeStart | 9 |
+| TC-9 | [SPT-6080](https://app.qase.io/case/SPT-6080) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Cancel an unsaved offer | dashboard, discounts | — | 11 |
+| TC-10 | [SPT-6081](https://app.qase.io/case/SPT-6081) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Duplicate an inactive offer | dashboard, discounts | — | 7 |
+| TC-11 | [SPT-6082](https://app.qase.io/case/SPT-6082) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Save and reopen usage limits, checkout locations and dates | dashboard, discounts | — | 11 |
+| TC-12 | [SPT-6083](https://app.qase.io/case/SPT-6083) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Activate and deactivate an offer | dashboard, discounts | — | 5 |
+| TC-13 | [SPT-6084](https://app.qase.io/case/SPT-6084) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Switch an unused offer between code and automatic | dashboard, discounts | — | 5 |
+| TC-14 | [SPT-6085](https://app.qase.io/case/SPT-6085) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Block switching to automatic while a cart uses the code | dashboard, discounts, checkout | — | 4 |
+| TC-15 | [SPT-6086](https://app.qase.io/case/SPT-6086) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Lock qualifying and reward settings after a sale | dashboard, discounts | Change = BuyQuantity, RewardTicket | 4 |
+| TC-16 | [SPT-6087](https://app.qase.io/case/SPT-6087) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Show the offer option on redesigned Organization Discounts | dashboard, discounts | CreatePath = OrganizationRedesign, EventRedesign, OrganizationLegacy | 2 |
+| TC-17 | [SPT-6088](https://app.qase.io/case/SPT-6088) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Prevent Box Office-only staff from opening the offer editor | dashboard, discounts, box-office | — | 3 |
+| TC-18 | [SPT-6089](https://app.qase.io/case/SPT-6089) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Delete an unused offer | dashboard, discounts | — | 4 |
+| TC-19 | [SPT-6090](https://app.qase.io/case/SPT-6090) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Give one Buy 2, Get 1 reward per group of three tickets | public, discounts | — | 4 |
+| TC-20 | [SPT-6091](https://app.qase.io/case/SPT-6091) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Discount a different ticket only when the buyer selects it | public, discounts | — | 5 |
+| TC-21 | [SPT-6092](https://app.qase.io/case/SPT-6092) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Discount the cheapest eligible ticket | public, discounts | — | 2 |
+| TC-22 | [SPT-6093](https://app.qase.io/case/SPT-6093) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Cap the reward at the ticket price | public, discounts | RewardValue = PercentTwentyFive, FixedSeven, FixedAbovePrice | 3 |
+| TC-23 | [SPT-6094](https://app.qase.io/case/SPT-6094) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Reserve the last reward until the code is removed | public, discounts | — | 4 |
+| TC-24 | [SPT-6095](https://app.qase.io/case/SPT-6095) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Block a second use of the code by the same customer | public, discounts, payment | LimitType = PerCustomer, PerCustomerForEvent | 4 |
+| TC-25 | [SPT-6096](https://app.qase.io/case/SPT-6096) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Apply a code only during its active dates | public, discounts | — | 3 |
+| TC-26 | [SPT-6097](https://app.qase.io/case/SPT-6097) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Remove and reapply a discount code | public, discounts | — | 3 |
+| TC-27 | [SPT-6098](https://app.qase.io/case/SPT-6098) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Combine an automatic reward with a regular per-ticket code | public, discounts | — | 3 |
+| TC-28 | [SPT-6099](https://app.qase.io/case/SPT-6099) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Keep the automatic reward when a second offer is rejected | public, discounts | — | 4 |
+| TC-29 | [SPT-6100](https://app.qase.io/case/SPT-6100) | [1274](https://app.qase.io/project/SPT?suite=1274) | Public Checkout - Buy X, Get Y - Apply two automatic offers to separate ticket types | public, discounts | — | 5 |
+| TC-30 | [SPT-6101](https://app.qase.io/case/SPT-6101) | [1274](https://app.qase.io/project/SPT?suite=1274) | Box Office - Buy X, Get Y - Complete an automatic Buy 2, Get 1 cash sale | box-office, discounts, transactions | — | 6 |
+| TC-31 | [SPT-6102](https://app.qase.io/case/SPT-6102) | [1274](https://app.qase.io/project/SPT?suite=1274) | Core - Buy X, Get Y - Apply a code only in the allowed checkout | checkout, discounts, box-office | AcceptedLocation = OnlineOnly, BoxOfficeOnly | 4 |
+| TC-32 | [SPT-6103](https://app.qase.io/case/SPT-6103) | [1274](https://app.qase.io/project/SPT?suite=1274) | Box Office - Buy X, Get Y - Limit code use to one reward per selected customer | box-office, discounts, orders | — | 4 |
+| TC-33 | [SPT-6104](https://app.qase.io/case/SPT-6104) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Match the paid order and receipt to sales and discount reports | reports, discounts, transactions | — | 5 |
+| TC-34 | [SPT-6105](https://app.qase.io/case/SPT-6105) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Refund the amount paid for the tickets and release the reward | dashboard, refunds, discounts | — | 6 |
+| TC-35 | [SPT-6106](https://app.qase.io/case/SPT-6106) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Void both tickets without a refund and release the reward | dashboard, transactions, discounts | — | 6 |
+| TC-36 | [SPT-6107](https://app.qase.io/case/SPT-6107) | [1271](https://app.qase.io/project/SPT?suite=1271) | Box Office - Buy X, Get Y - Use the original paid ticket values for an exchange | box-office, exchanges, discounts | — | 7 |
+| TC-37 | [SPT-6108](https://app.qase.io/case/SPT-6108) | [1271](https://app.qase.io/project/SPT?suite=1271) | Dashboard - Buy X, Get Y - Keep order history after deactivating an offer | dashboard, discounts, orders | — | 5 |
 
 ## Qase checkout suite move
 
 On December 15, 2026, Qase moved **TC-19 through TC-32** from [Buy X Get X, suite 1271](https://app.qase.io/project/SPT?suite=1271) into [Core - Checkout - Discounts, suite 998](https://app.qase.io/project/SPT?suite=998). The batch covered eleven public checkout cases, two Box Office checkout cases and one case covering both channels.
 
-Qase readback confirmed all 14 existing IDs in suite 998 and the other 19 published IDs in suite 1271. The saved case details matched the pre-move versions, including all 54 steps and three Single parameters for the moved cases. Execution is **Not run**.
+The December 15 readback confirmed all 14 existing IDs in suite 998 and the other 19 published IDs in suite 1271. The saved case details matched the pre-move versions, including all 54 steps and three Single parameters for the moved cases. Execution is **Not run**.
 
-| Draft | Qase case | Title | Tags | Single parameter values | Steps |
+| Draft | Qase case | Title at the time of the move | Tags | Single parameter values | Steps |
 | --- | --- | --- | --- | --- | ---: |
 | TC-19 | [SPT-6090](https://app.qase.io/case/SPT-6090) | Public Checkout - Discounts - Count rewards at the Buy Two, Get One quantity boundaries | public, discounts | — | 4 |
 | TC-20 | [SPT-6091](https://app.qase.io/case/SPT-6091) | Public Checkout - Discounts - Discount a different ticket only when the buyer selects it | public, discounts | — | 5 |
@@ -193,13 +195,21 @@ Qase readback confirmed all 14 existing IDs in suite 998 and the other 19 publis
 | TC-31 | [SPT-6102](https://app.qase.io/case/SPT-6102) | Checkout - Discounts - Apply a buy-one-get-one code only in its accepted checkout | checkout, discounts, box-office | AcceptedLocation = OnlineOnly, BoxOfficeOnly | 4 |
 | TC-32 | [SPT-6103](https://app.qase.io/case/SPT-6103) | Box Office - Discounts - Limit a buy-one-get-one code to one reward per selected customer | box-office, discounts, orders | — | 4 |
 
+## Qase title update and checkout subsuite
+
+On December 17, 2026, Qase saved the approved title updates for **SPT-6076 through SPT-6108**. The titles follow `Surface - Buy X, Get Y - Action or result`.
+
+Qase created [**Buy X Get X**, suite **1274**](https://app.qase.io/project/SPT?suite=1274) under [**Core - Checkout - Discounts**, suite **998**](https://app.qase.io/project/SPT?suite=998) and moved **SPT-6090 through SPT-6103** (**TC-19 through TC-32**) into it. The other 19 cases are in [**Buy X Get X**, suite **1271**](https://app.qase.io/project/SPT?suite=1271) under Dashboard Discounts.
+
+Readback verified all 33 case IDs and titles, the new suite's parent, and its 14 checkout cases. It confirmed the saved descriptions, including Platform and View, tags, all 175 steps and all six Single parameters matched the pre-update definitions. The [[#Qase publication preview|publication table]] lists the current title and suite for each case. Execution is **Not run**.
+
 ## Qase test case drafts
 
 The 33 cases below cover TC-5 through TC-37. Each case includes the relevant setup, controls and expected results. Their verified Qase locations are in the [[#Qase publication preview|publication table]]. Execution is **Not run**.
 
 ### TC-5: Save and reopen an automatic Buy X, Get Y offer
 
-**Title:** Dashboard - Discounts - Save and reopen an automatic Buy X, Get Y offer
+**Title:** Dashboard - Buy X, Get Y - Save and reopen an automatic offer
 
 **Description:** An organizer saves an inactive Buy X, Get Y offer whose discount would apply to eligible tickets automatically after activation. Reopen the offer to verify the automatic setting, both ticket selections and the reward amount.
 
@@ -237,7 +247,7 @@ The 33 cases below cover TC-5 through TC-37. Each case includes the relevant set
 
 ### TC-6: Change a qualifying ticket and keep the intended reward
 
-**Title:** Dashboard - Discounts - Change a qualifying ticket and keep the intended reward
+**Title:** Dashboard - Buy X, Get Y - Change the qualifying ticket and reselect the original reward ticket
 
 **Description:** An organizer changes the ticket a customer needs to buy and deliberately reselects the original discounted ticket. Reopening the offer shows that the new ticket qualifies and the original ticket still receives the reward.
 
@@ -272,7 +282,7 @@ The 33 cases below cover TC-5 through TC-37. Each case includes the relevant set
 
 ### TC-7: Keep the Buy and Get tickets when moving back and forward
 
-**Title:** Dashboard - Discounts - Keep the Buy and Get tickets when moving back and forward
+**Title:** Dashboard - Buy X, Get Y - Keep ticket selections when moving back and forward without edits
 
 **Description:** An organizer chooses one ticket a customer must buy and a different ticket that gets the discount. Navigating without edits keeps both choices. Changing the ticket a customer must buy clears the reward ticket so the organizer can choose it again.
 
@@ -310,7 +320,7 @@ The 33 cases below cover TC-5 through TC-37. Each case includes the relevant set
 
 ### TC-8: Reject invalid Buy X, Get Y settings and save after correction
 
-**Title:** Dashboard - Discounts - Reject invalid Buy X, Get Y settings and save after correction
+**Title:** Dashboard - Buy X, Get Y - Reject invalid settings and save after correction
 
 **Description:** An organizer prepares a Buy X, Get Y offer. Run once for each value of **InvalidSetting**, using a fresh offer each time. Try the one invalid setting in the table, verify how the wizard blocks it, then use the listed correction and save.
 
@@ -362,7 +372,7 @@ InvalidSetting: DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetE
 
 ### TC-9: Cancel an unfinished Buy X, Get Y offer
 
-**Title:** Dashboard - Discounts - Cancel an unfinished Buy X, Get Y offer
+**Title:** Dashboard - Buy X, Get Y - Cancel an unsaved offer
 
 **Description:** An organizer starts setting up a Buy X, Get Y offer and cancels it before saving. The unfinished offer is absent from **Discount Codes**, and the same code can be saved in a fresh offer.
 
@@ -401,7 +411,7 @@ InvalidSetting: DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetE
 
 ### TC-10: Duplicate an inactive Buy X, Get Y offer
 
-**Title:** Dashboard - Discounts - Duplicate an inactive Buy X, Get Y offer
+**Title:** Dashboard - Buy X, Get Y - Duplicate an inactive offer
 
 **Description:** An organizer copies an inactive offer to a new code. Reopen both offers to verify that they are separate and each retains the intended tickets, quantities and reward.
 
@@ -437,7 +447,7 @@ InvalidSetting: DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetE
 
 ### TC-11: Save and reopen offer limits, checkout locations and dates
 
-**Title:** Dashboard - Discounts - Save and reopen offer limits, checkout locations and dates
+**Title:** Dashboard - Buy X, Get Y - Save and reopen usage limits, checkout locations and dates
 
 **Description:** An organizer sets how many discounted tickets the offer can give, where customers can use it, and when it starts and ends. Reopen the offer to check each saved value in its own field.
 
@@ -476,7 +486,7 @@ InvalidSetting: DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetE
 
 ### TC-12: Activate and deactivate a Buy X, Get Y offer
 
-**Title:** Dashboard - Discounts - Activate and deactivate a Buy X, Get Y offer
+**Title:** Dashboard - Buy X, Get Y - Activate and deactivate an offer
 
 **Description:** An organizer changes the status of an offer that gives a discount when a customer buys the required tickets. The status survives a refresh after both changes.
 
@@ -507,7 +517,7 @@ InvalidSetting: DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetE
 
 ### TC-13: Change how a new offer applies
 
-**Title:** Dashboard - Discounts - Switch an unused Buy X, Get Y offer between code and automatic
+**Title:** Dashboard - Buy X, Get Y - Switch an unused offer between code and automatic
 
 **Description:** An organizer switches a ticket offer from **Discount code**, which a customer enters at checkout, to **Auto discount**, which applies on its own, then switches it back. The original code is still saved.
 
@@ -539,7 +549,7 @@ InvalidSetting: DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetE
 
 ### TC-14: Lock the access method while an offer is in checkout
 
-**Title:** Dashboard - Discounts - Lock the Buy X, Get Y access method while a cart uses it
+**Title:** Dashboard - Buy X, Get Y - Block switching to automatic while a cart uses the code
 
 **Description:** Once a customer applies a ticket offer to an open cart, the organizer cannot switch it from code entry to automatic application.
 
@@ -571,7 +581,7 @@ InvalidSetting: DuplicateCode, MissingBuyTicket, MissingGetTicket, DifferentGetE
 
 ### TC-15: Protect ticket settings after a sale
 
-**Title:** Dashboard - Discounts - Protect Buy X, Get Y ticket settings after a sale
+**Title:** Dashboard - Buy X, Get Y - Lock qualifying and reward settings after a sale
 
 **Description:** After a customer has used a ticket offer on a completed order, the organizer can update its description. The purchase requirement and reward ticket remain protected.
 
@@ -612,7 +622,7 @@ Change: BuyQuantity, RewardTicket
 
 ### TC-16: Find Buy X, Get Y on the Organization Discounts page
 
-**Title:** Dashboard - Discounts - Show Buy X, Get Y on the Organization Discounts create menu
+**Title:** Dashboard - Buy X, Get Y - Show the offer option on redesigned Organization Discounts
 
 **Description:** The organizer uses the Organization-wide Discounts page to create a Buy X, Get Y ticket offer. The available options change with the selected screen and the Organization's Discounts redesign setting.
 
@@ -651,7 +661,7 @@ CreatePath: OrganizationRedesign, EventRedesign, OrganizationLegacy
 
 ### TC-17: Keep offer setup limited to organizers with Manage Events
 
-**Title:** Dashboard - Discounts - Keep Buy X, Get Y setup unavailable to Box Office-only staff
+**Title:** Dashboard - Buy X, Get Y - Prevent Box Office-only staff from opening the offer editor
 
 **Description:** Staff who can sell tickets in Box Office cannot open the organizer's Buy X, Get Y offer editor.
 
@@ -681,7 +691,7 @@ CreatePath: OrganizationRedesign, EventRedesign, OrganizationLegacy
 
 ### TC-18: Delete an unused Buy X, Get Y offer
 
-**Title:** Dashboard - Discounts - Remove an unused Buy X, Get Y offer from Discount Codes
+**Title:** Dashboard - Buy X, Get Y - Delete an unused offer
 
 **Description:** An organizer deletes an approved test offer that has never been used. A fresh search no longer finds it.
 
@@ -711,7 +721,7 @@ CreatePath: OrganizationRedesign, EventRedesign, OrganizationLegacy
 
 ### TC-19: Count rewards at the Buy Two, Get One quantity boundaries
 
-**Title:** Public Checkout - Discounts - Count rewards at the Buy Two, Get One quantity boundaries
+**Title:** Public Checkout - Buy X, Get Y - Give one Buy 2, Get 1 reward per group of three tickets
 
 **Description:** Checks how many of the selected tickets get the discount. Every group of three $20 tickets gives one $20 reward. Ticket amounts below exclude fees and tax.
 
@@ -744,7 +754,7 @@ CreatePath: OrganizationRedesign, EventRedesign, OrganizationLegacy
 
 ### TC-20: Discount a different ticket only when the buyer selects it
 
-**Title:** Public Checkout - Discounts - Discount a different ticket only when the buyer selects it
+**Title:** Public Checkout - Buy X, Get Y - Discount a different ticket only when the buyer selects it
 
 **Description:** Two General Admission tickets qualify the buyer for a discount on up to three Reward Admission tickets. The buyer can use part of the reward by selecting just two. The regular Extra Admission ticket stays full price.
 
@@ -780,7 +790,7 @@ CreatePath: OrganizationRedesign, EventRedesign, OrganizationLegacy
 
 ### TC-21: Reward the cheapest eligible ticket
 
-**Title:** Public Checkout - Discounts - Reward the cheapest eligible ticket
+**Title:** Public Checkout - Buy X, Get Y - Discount the cheapest eligible ticket
 
 **Description:** The customer selects one qualifying ticket and three other tickets. Only the two reward types can receive the discount. The $18 reward gets the reduction even though an ineligible $10 ticket costs less.
 
@@ -812,7 +822,7 @@ CreatePath: OrganizationRedesign, EventRedesign, OrganizationLegacy
 
 ### TC-22: Cap a reward at the ticket price
 
-**Title:** Public Checkout - Discounts - Cap a reward at the ticket price
+**Title:** Public Checkout - Buy X, Get Y - Cap the reward at the ticket price
 
 **Description:** Checks the price reduction on one $20 CAD Reward Admission ticket. A separate $30 General Admission ticket qualifies for the offer and is charged at full price. Run each **RewardValue** choice using its own code and an empty cart. Amounts exclude fees and tax.
 
@@ -855,7 +865,7 @@ RewardValue: PercentTwentyFive, FixedSeven, FixedAbovePrice
 
 ### TC-23: Share one available reward across customers
 
-**Title:** Public Checkout - Discounts - Share one available reward across customers
+**Title:** Public Checkout - Buy X, Get Y - Reserve the last reward until the code is removed
 
 **Description:** One code has one reward available across all buyers. The first cart reserves it without paying. The second customer can use the reward after the first customer removes the code.
 
@@ -887,7 +897,7 @@ RewardValue: PercentTwentyFive, FixedSeven, FixedAbovePrice
 
 ### TC-24: Stop a second redemption by the same customer
 
-**Title:** Public Checkout - Discounts - Stop a second redemption by the same customer
+**Title:** Public Checkout - Buy X, Get Y - Block a second use of the code by the same customer
 
 **Description:** Customer A pays for two tickets with one free reward. The same customer's next qualifying cart cannot use the code again, and customer B can. Run both **LimitType** choices with separate offers and no prior usage.
 
@@ -929,7 +939,7 @@ LimitType: PerCustomer, PerCustomerForEvent
 
 ### TC-25: Apply a discount code only during its active dates
 
-**Title:** Public Checkout - Discounts - Apply a discount code only during its active dates
+**Title:** Public Checkout - Buy X, Get Y - Apply a code only during its active dates
 
 **Description:** Checks the same code in a fresh cart before, during and after its scheduled window. The venue's timezone is part of the saved schedule.
 
@@ -960,7 +970,7 @@ LimitType: PerCustomer, PerCustomerForEvent
 
 ### TC-26: Remove and reapply a discount code
 
-**Title:** Public Checkout - Discounts - Remove and reapply a buy-one-get-one code
+**Title:** Public Checkout - Buy X, Get Y - Remove and reapply a discount code
 
 **Description:** Removing the code clears its discount while the tickets stay selected. Applying the same code again restores the discount.
 
@@ -990,7 +1000,7 @@ LimitType: PerCustomer, PerCustomerForEvent
 
 ### TC-27: Combine an automatic reward with a regular per-ticket code
 
-**Title:** Public Checkout - Discounts - Combine an automatic reward with a regular per-ticket code
+**Title:** Public Checkout - Buy X, Get Y - Combine an automatic reward with a regular per-ticket code
 
 **Description:** Two $20 CAD tickets cost $40 before reductions. The automatic offer takes $10 off one ticket and the regular code takes $5 off each ticket. The two discounts leave $20 in ticket charges before fees and tax.
 
@@ -1023,7 +1033,7 @@ LimitType: PerCustomer, PerCustomerForEvent
 
 ### TC-28: Keep an automatic reward when a second offer is rejected
 
-**Title:** Public Checkout - Discounts - Keep an automatic reward when a second offer is rejected
+**Title:** Public Checkout - Buy X, Get Y - Keep the automatic reward when a second offer is rejected
 
 **Description:** The cart already has an automatic reward. With discount stacking disabled, the new code is rejected and the existing reward stays. A fresh cart with only the eligible code tickets proves the code itself works.
 
@@ -1055,7 +1065,7 @@ LimitType: PerCustomer, PerCustomerForEvent
 
 ### TC-29: Apply two automatic offers to distinct tickets
 
-**Title:** Public Checkout - Discounts - Apply two automatic offers to distinct tickets
+**Title:** Public Checkout - Buy X, Get Y - Apply two automatic offers to separate ticket types
 
 **Description:** One automatic offer takes $20 off a pair of Standard Admission tickets. The other takes $15 off a pair of Special Admission tickets. The test checks each pair by itself, both pairs together, and the remaining saving after one pair is broken up.
 
@@ -1090,7 +1100,7 @@ LimitType: PerCustomer, PerCustomerForEvent
 
 ### TC-30: Complete an automatic buy-two-get-one cash sale
 
-**Title:** Box Office - Discounts - Complete an automatic buy-two-get-one cash sale
+**Title:** Box Office - Buy X, Get Y - Complete an automatic Buy 2, Get 1 cash sale
 
 **Description:** A Box Office employee sells three $20 tickets. The automatic offer takes $20 off, the customer receives three tickets, and available inventory falls by three.
 
@@ -1128,7 +1138,7 @@ LimitType: PerCustomer, PerCustomerForEvent
 
 ### TC-31: Apply a buy-one-get-one code only in its accepted checkout
 
-**Title:** Checkout - Discounts - Apply a buy-one-get-one code only in its accepted checkout
+**Title:** Core - Buy X, Get Y - Apply a code only in the allowed checkout
 
 **Description:** A Buy 1, Get 1 code gives $20 off when two $20 tickets are selected in the checkout named on its offer. Do both checkout checks for each value of AcceptedLocation using fresh carts. Two runs cover four carts.
 
@@ -1170,7 +1180,7 @@ AcceptedLocation: OnlineOnly, BoxOfficeOnly
 
 ### TC-32: Limit a buy-one-get-one code to one reward per selected customer
 
-**Title:** Box Office - Discounts - Limit a buy-one-get-one code to one reward per selected customer
+**Title:** Box Office - Buy X, Get Y - Limit code use to one reward per selected customer
 
 **Description:** A $20 reward that one customer has already used is unavailable to that customer when the Box Office employee enters the same code again. Another customer can still use the offer.
 
@@ -1204,7 +1214,7 @@ AcceptedLocation: OnlineOnly, BoxOfficeOnly
 
 ### TC-33: Match the paid order and receipt to Buy/Get exports
 
-**Title:** Reports - Discounts - Match the paid order and receipt to Buy/Get exports
+**Title:** Dashboard - Buy X, Get Y - Match the paid order and receipt to sales and discount reports
 
 **Description:** A completed two-ticket order used one buy-one-get-one reward and a compatible second discount. The receipt, saved order, transactions export, item rows and offer usage agree with the recorded sale.
 
@@ -1239,7 +1249,7 @@ AcceptedLocation: OnlineOnly, BoxOfficeOnly
 
 ### TC-34: Refund both Buy/Get tickets and release the used reward
 
-**Title:** Transactions - Refunds - Refund the saved Buy/Get ticket value and release the reward
+**Title:** Dashboard - Buy X, Get Y - Refund the amount paid for the tickets and release the reward
 
 **Description:** A full Base refund returns the amount paid for two tickets bought with a buy-one-get-one code. The refund invalidates both tickets and makes the last reward available again.
 
@@ -1275,7 +1285,7 @@ AcceptedLocation: OnlineOnly, BoxOfficeOnly
 
 ### TC-35: Void both Buy/Get tickets and release the reward without a refund
 
-**Title:** Transactions - Discounts - Void both Buy/Get tickets and release the used reward
+**Title:** Dashboard - Buy X, Get Y - Void both tickets without a refund and release the reward
 
 **Description:** A full Void removes access to both tickets and makes the last reward available again. The transaction history still shows the original payment and no refund.
 
@@ -1311,7 +1321,7 @@ AcceptedLocation: OnlineOnly, BoxOfficeOnly
 
 ### TC-36: Exchange Buy/Get tickets using the saved paid value
 
-**Title:** Box Office - Exchanges - Exchange Buy/Get tickets using the saved paid value
+**Title:** Box Office - Buy X, Get Y - Use the original paid ticket values for an exchange
 
 **Description:** An individually selectable $0 reward returns $0 in a quote. Exchanging both original tickets gives $30 credit toward a $40 replacement. Completing the replacement voids the originals and releases the reward.
 
@@ -1349,7 +1359,7 @@ AcceptedLocation: OnlineOnly, BoxOfficeOnly
 
 ### TC-37: Keep order history when a Buy/Get offer is deactivated
 
-**Title:** Dashboard - Discounts - Keep completed order history when a Buy/Get offer is deactivated
+**Title:** Dashboard - Buy X, Get Y - Keep order history after deactivating an offer
 
 **Description:** An employee deactivates an offer used by a completed order. The customer's saved payment, two issued tickets and the reported discount stay the same. The same code gives no discount in a new qualifying cart.
 
@@ -1472,3 +1482,28 @@ Use backend model/cache/evaluator/serializer/purchase/financial tests for valida
 **Local drafting complete; execution not started.** No confirmed runtime defect is reported. Missing local organizer/buyer contracts are revision/phase gaps. Every planned check is unexecuted, deferred, manual-only, blocked or not applicable above; none is claimed passed. Release decision: **Decision blocked by named missing execution evidence** — exact candidate/deployment, completed high-risk purchase/lifecycle proofs and engineering/release gate receipts.
 
 No user action is required to finish the handbook. Future run owners supply the intended V1 phase/build, controlled sales data, independent component worksheet, supported report/adjustment/device setup and provider evidence. The actor guides say exactly which proof depends on each missing input.
+
+## Competitor BOGO examples
+
+Checked December 17, 2026. The comparison follows a buyer trying to get two admissions for the price of one. The event examples come from organizers or their public ticket pages. Offer inventory and checkout redemption were unverified.
+
+| Event | Published offer and buyer action |
+| --- | --- |
+| **Ohio State Murders**, Harbourfront Centre, Toronto | Use `HOHOBOGO` for two-for-one on eligible January 2027 performances through January 31, excluding January 29. January 22 and 23 have **Buy Tickets** links. Harbourfront says the offer ends at midnight December 18, 2026. [Harbourfront Centre event](https://harbourfrontcentre.com/event/ohio-state-murders/) |
+| **The Legend of Korra in Concert**, Morrison Center, Boise, January 19, 2027 | Use `TMN241` online at Ticketmaster by December 31, 2026. The offer covers price levels 2–5 and the venue lists fees per ticket. [Morrison Center offer and ticket link](https://www.morrisoncenter.com/events/holideals) |
+| **Twixmas**, Drayton Manor, Staffordshire, December 27–31, 2026 | Book two eligible age-4+ admissions together online in advance. The second is free at equal or lower value. Booking fees may apply. The terms give eligible visit dates. [Drayton Manor offer](https://www.draytonmanor.co.uk/events/twixmas) |
+| **Celebration 2027**, Vintage Market Days, Fletcher, North Carolina, March 19–21, 2027 | Humanitix lists a selectable **BOGO** general-admission package. Quantity **1** includes **2** admissions. Its listed price is **$15 plus sales tax and a $2.40 fee**. [Humanitix ticket selector](https://events.humanitix.com/celebration-2027/tickets?dateId=6b01c3fcf09d24c755320ad7) · [Event location](https://events.humanitix.com/celebration-2027) |
+| **Junkin’ Market Days**, Sioux Falls, South Dakota, April 16–17, 2027 | The Eventbrite listing shows **Get tickets** and tells buyers to use `BOGO` for two admissions at the price of one. The exact redemption deadline is unverified. [Eventbrite event](https://www.eventbrite.com/e/junkin-market-days-spring-market-april-16-17-2027-sioux-falls-tickets-1999189316061) |
+
+| Platform | How it handles the offer |
+| --- | --- |
+| **Eventbrite** | **Tickets → Add more tickets → 2 for 1 deal** creates a dedicated ticket type from an existing paid type. The buyer must select two at the displayed half price. The organizer sets the number of pairs available and a maximum per order. The Sioux Falls listing advertises a code, with its organizer setup unverified. [Eventbrite help](https://support.eventbrite.com/hc/en-us/articles/34825485467666-Create-2-for-1-ticket-types) |
+| **Humanitix** | The organizer can price a **Packaged Ticket** to include two individual tickets at the price of one. Humanitix also documents automatic ticket discounts with a basket value or ticket quantity trigger and a per-order discount limit. [Packaged tickets](https://help.humanitix.com/en/articles/8893185-offer-group-bundle-and-tables-with-packaged-tickets) · [Automatic discounts](https://help.humanitix.com/en/articles/16919165-how-to-create-automatic-discounts) |
+| **TicketLeap** | The organizer can require a set number of tickets in a bundle and apply a code to specified ticket types, such as general admission. The demo documents caps per order and sale start and end times. [TicketLeap organizer demo recap](https://www.ticketleap.com/blog/event-discount-strategy-webinar-recap/) |
+| **TicketSpice** | The organizer configures a per-ticket coupon with **Ticket Discount Occurrence** set to every second ticket and a 100% discount. The buyer enters the code at checkout. Organizer controls include redemption dates and usage limits. [TicketSpice global coupons](https://help.ticketspice.com/en/articles/16776313-create-and-manage-global-coupons) |
+| **Spektrix** | **X for Y** groups eligible tickets for the same performance and discounts the cheapest tickets in each group. Organizers can limit ticket types or price bands and configure a minimum price for the discounted ticket. [Spektrix offer rules](https://support.spektrix.com/hc/en-us/articles/5224191202589-X-for-Y-Offers) |
+| **Ticketmaster** | An offer passcode can unlock eligible seats or a special price before ticket selection. The Nashville Predators campaign describes its two-for-one price as 50% off a pair before fees. [Ticketmaster code entry](https://help.ticketmaster.com/hc/en-us/articles/9702471922449-How-do-I-apply-passcodes-discount-codes-and-promo-codes) · [Predators offer](https://www.ticketmaster.com/explore/nashville-predators-holiday-offer-26) |
+| **TixFox** | Its indexed help describes separate Buy and Get ticket selections, automatic or code activation, and a setting that adds the chosen reward ticket when the order qualifies. The direct article fetch was unavailable during this check. [TixFox BOGO help](https://tixfox.co/help/article/how-to-set-up-a-bogo-buy-one-get-one-offer) |
+| **AudienceView Unlimited** | Arden Theatre used a 72-hour offer that paired one paid ticket with a free ticket to another show. The vendor describes a historical subscription campaign. [AudienceView Arden case study](https://audienceview.com/case-studies/arden-theatre-company-uses-bogo-promo-to-drive-record-breaking-subscription-on-sale/) |
+
+In the documented Showpass flow, the buyer selects the paid and reward tickets. This makes the closest checkout comparisons whether a reward is added for the buyer, which already-selected ticket receives the discount, and when a code works relative to the event date. The matching Showpass proof is in [SPT-6091](https://app.qase.io/case/SPT-6091), [SPT-6092](https://app.qase.io/case/SPT-6092) and [SPT-6096](https://app.qase.io/case/SPT-6096). Execution is **Not run**.

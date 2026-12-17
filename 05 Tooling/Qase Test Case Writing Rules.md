@@ -119,7 +119,7 @@ Use this format by default when setup has several parts. A list of long paragrap
 - Distinguish **one Event with several ticket types**, **several Events in one order**, and **several separate orders**. State how many orders must exist and which tickets each contains. Do not make the reader reconstruct this from totals.
 - Explain whether an Event issues credits, supplies tickets redeemed with an already-issued credit, or sells/includes package tickets. Apply the package relationship rules below when relevant; do not invent an issuing Event or parent/child relationship for ordinary voucher redemption.
 - Use a small **Setting | Required value** table for related voucher, membership or other configuration values when it is easier to scan than prose. Distinguish values required before purchase from the saved state at test start; never reset used balances or historical amounts just to match a setup table.
-- Event A/B/C and Order A/B/C may be local labels. Tell the person executing the case to record actual names/references, then use those labels consistently in Description, parameter mappings, Steps, Data, Expected Results and Postconditions. Labels are not invented records that must already exist.
+- Describe people and records by the role, relationship or saved state that identifies them. Use phrases such as **the employee with All Access**, **the Venue where Pay by Bank stays off**, and **the Event already on sale**. Use these descriptions consistently across all case fields. Record the actual names and IDs in run evidence.
 - Keep the exact supported preparation location and essential starting state inside each standalone case. Moving setup into tables does not permit `Setup A`, dependence on another case, omitted permissions or unsupported Admin instructions.
 - Preserve every assertion, meaningful parameter and cleanup requirement when improving readability. Technical investigation and general workflow commentary stay in supporting notes.
 
@@ -135,15 +135,15 @@ Format illustration for a case with several Events; this is not a complete execu
 
 **Events and tickets — 3 separate Events**
 
-* All three Events belong to the same Organization.
+* All three Events belong to the same Organization and have distinct start times.
 * Each sells one regular admission ticket type eligible for the same already-issued voucher.
-* Record the actual Event names against the labels below.
+* Record the actual name of each Event you use.
 
-| Event | Tickets in the order | Action during the test |
+| Ticket in the order | How to identify it | Action during the test |
 | --- | --- | --- |
-| Event A | 1 ticket | Refund first. |
-| Event B | 1 ticket | Refund in a second action. |
-| Event C | 1 ticket | Keep unrefunded. |
+| Ticket for the earliest Event | The Event with the earliest start time. | Refund first. |
+| Ticket for the next Event | The Event that starts after the earliest Event and before the latest Event. | Refund in a second action. |
+| Ticket for the latest Event | The Event with the latest start time. | Keep unrefunded. |
 
 **Order at the start of the test**
 
@@ -233,6 +233,8 @@ Before delivering, apply [[#Case Strength Review]], then read each case without 
 Apply [[#Qase Police]] to the complete case before delivery or publication.
 
 Apply [[#Scannable Preconditions And Explicit Event Setup]] before accepting the case: can the reader identify the Events, tickets, quantities, order grouping, settings and starting state by scanning Preconditions? For cases without Events, apply the same check to the actual records involved. Break up dense bullets and resolve ambiguous relationships across the whole case without removing coverage.
+
+Check the record descriptions in every field. Return letters, numbers and generic labels such as **Event B**, **Customer A**, or **the target Venue** for revision when the tester has to decode them. Reuse the role or state from setup directly in the step, such as **open the Event created after enablement**.
 
 When the user corrects the workflow or simplifies setup, review the entire case: Description, parameter mapping, Preconditions, Steps, Data, Expected Results, and Postconditions, plus surrounding test-data and execution notes. Remove stale assumptions everywhere, update numbered stopping points, and preserve the requested behavioral coverage. Updating only the entry step or mentioning the correction in a final reply is not enough.
 

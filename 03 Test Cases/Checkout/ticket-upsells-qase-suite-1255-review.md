@@ -7,39 +7,64 @@ tags: [qa/checkout, qa/test-case, qase]
 
 [SPT-5924](https://app.qase.io/case/SPT-5924) uses any four ticket types with the right relationships. The four original purchase paths share one set of checks for a fresh checkout and for the two remaining add-ons on the original receipt. The pasted link selected [SPT-5931](https://app.qase.io/case/SPT-5931), which covers split cart rows.
 
-**Status** · Published and verified in Qase. The batch updated 49 case definitions and added four `[delete]` title prefixes. Execution **Not run**.
+**Status** · Published and verified in Qase. The batch updated 49 case definitions and added four `[delete]` title prefixes. The December 17 readability revision for SPT-5924 is also published and verified. Execution **Not run**.
 
 [Case decisions and fixture setup](#keep-merge-or-rewrite-the-rest-of-suite-1255) · [Full case drafts](#full-case-drafts) · [Qase publication](#qase-publication)
 
 ## Worked example · SPT-5924
 
-### SPT-5924: Core - Ticket Upsells - Keep paid-order add-ons and new checkout limits separate
+**December 17 readability revision · Published.** Qase readback matched the approved rewrite. Run each of the four purchase paths on both views. Execution is **Not run**.
 
-**Description:** Verify that a customer who buys admission directly or upgrades it during checkout can use the paid order’s remaining ticket add-ons. A new checkout has its own allowance, and each completed add-on purchase reduces what the original order can buy. Run each PurchasePath on each listed view, for eight runs. Each run includes two unpaid new-cart comparisons and two paid follow-ups.
+### SPT-5924: Core - Ticket Upsells - Keep add-on limits separate for each cart and order
+
+**Description:** Buy four admissions with two ticket add-ons. A new cart with two admissions can buy two add-ons. The original order also has two add-ons left, and that number goes from **2 → 1 → 0** as the customer buys them in two separate orders.
+
+Run each **PurchasePath** in desktop Chrome and mobile Safari on the public website (eight runs).
 
 | Platform | View |
 | --- | --- |
 | WebPublic | Desktop |
 | WebPublic | Mobile |
 
-| PurchasePath | What to start with | What to do before paying | Expected paid admission |
+| PurchasePath | Choose at the Event | Before paying | Admissions expected on the order |
 | --- | --- | --- | --- |
-| AddOnsFirst | Four Standard | Select two Extra A in **Add-ons**, then upgrade in **Review**. | Four Premium |
-| UpgradeFirst | Four Standard | Continue to **Review** without Extras, upgrade, return to **Add-ons** and select two Extra A. | Four Premium |
-| DirectStandard | Four Standard | Select two Extra A and leave Standard selected in **Review**. | Four Standard |
-| DirectPremium | Four Premium | Select two Extra A and continue to **Review**. | Four Premium |
+| AddOnsFirst | 4 Standard | Add 2 Soundcheck in **Add-ons**, select **Continue**, then select **Upgrade** in **Review**. | 4 Premium |
+| UpgradeFirst | 4 Standard | Continue to **Review** with no add-ons and select **Upgrade**. Return to **Add-ons**, add 2 Soundcheck, then select **Continue**. | 4 Premium |
+| DirectStandard | 4 Standard | Add 2 Soundcheck in **Add-ons**, then select **Continue** to **Review**. | 4 Standard |
+| DirectPremium | 4 Premium | Add 2 Soundcheck in **Add-ons**, then select **Continue** to **Review**. | 4 Premium |
+
+**Return to Add-ons.** Select **Add-ons** in the desktop checkout progress bar or the left arrow at the top of mobile checkout.
+
+**Open the cart.** Go to the public Event in the same browser window and select the cart icon. To get back to **Review**, select **Checkout** and then **Continue** from **Add-ons**.
 
 **Preconditions:**
 
-* Use a published Beta test Event and the approved test payment method. Give each run a fresh regular test buyer with no earlier orders for these tickets and no seller, hold or voucher access to either Extra. Start with an empty cart and no reserved add-ons. Use desktop Chrome for Desktop and mobile Safari for Mobile.
-* The Organizer provides the public Event URL and ID, the four actual ticket type names and base prices, sale status, remaining stock and purchase limits. Use two public, unassigned admission types on that Event. Call them **Standard** and **Premium** in these steps. Premium costs more than Standard. Each admission is on sale, has at least six available, and can be selected at quantity four in one order. Use two paid, published, unassigned **Sellers only** ticket types. Call them **Extra A** and **Extra B**. Keep all four ticket types in the same Organization. Each Extra is on sale, has at least five available, and has an ordinary purchase minimum of one and maximum of at least five.
-* In the Organizer Dashboard, open **Events**, select the Event, then open **Promote → Upgrades**. Under **Upgrades**, verify Standard has a replacement path to Premium. Under **Upsells**, verify four saved paths, from each admission type to each Extra, with **Match source quantity** selected on each. The Organizer provides the saved paths with each named source and destination, and the four saved **Match source quantity** values. If the **Upsells** tab or any required saved setting is unavailable, report the setup as **Blocked**.
+**Customer and payment**
+
+* Sign in to Showpass Beta as a regular test customer with an empty cart, no held add-ons, and no prior orders containing these tickets. Use a fresh customer for each run.
+* Use an approved Beta test payment method. The customer has no seller, hold or voucher access to the add-ons.
+
+**Event and tickets**
+
+* Use one published Beta Event. In the Organizer Dashboard, open **Manage → Tickets** for that Event. Use four on-sale ticket types on that Event. Match each saved ticket name to one row below. Soundcheck and Pit are example names for the two add-ons.
+
+| Name used in this case | Ticket type | Stock before each run | Online purchase limits |
+| --- | --- | ---: | --- |
+| Standard | **Public** admission with no assigned seat | At least 6 | Can select 4 |
+| Premium | **Public** admission with no assigned seat, priced above Standard | At least 6 | Can select 4 |
+| Soundcheck | Paid **Sellers only** add-on with no assigned seat | At least 5 | Minimum 1, maximum at least 5 |
+| Pit | Paid **Sellers only** add-on with no assigned seat | At least 5 | Minimum 1, maximum at least 5 |
+
+* If the Event has an overall inventory limit, verify at least 11 spots are available before each run. This leaves room for the six tickets in the original order, two new admissions and an attempted third add-on.
+* In **Promote → Upgrades**, open **Upgrades** and verify **Standard → Premium**. Open **Upsells** and verify that Standard and Premium each point to both add-ons. Reopen all four paths and check that **Match source quantity** is on.
+* Have the Organizer provide the public Event link and ID, the four ticket names and base prices, their sale status, stock and limits, and the saved upgrade and upsell paths with their checkbox settings. Mark setup **Blocked** if a required setting or the **Upsells** tab is unavailable.
 
 **Postconditions:**
 
-* Record the original **Order ID**, both follow-up **Order IDs**, and the add-on quantity available when reopening the original order after each payment. Remove any unpaid test selections using the cart controls. Retain the three completed test orders as run evidence.
+* Keep the three completed orders. Record the original **Order ID** and link, the two add-on order IDs, and the original order’s remaining add-ons before and after each add-on purchase.
+* Remove any unpaid add-ons before removing their admissions. Reload checkout and confirm the cart is empty.
 
-**Tags:** my-orders, checkout, tickets
+**Tags:** ticket-upsell, SPW-21066
 
 **Parameters:**
 PurchasePath: AddOnsFirst, UpgradeFirst, DirectStandard, DirectPremium
@@ -48,13 +73,24 @@ PurchasePath: AddOnsFirst, UpgradeFirst, DirectStandard, DirectPremium
 
 | Step Action | Data | Expected Result |
 | --- | --- | --- |
-| Open the public Event’s **Buy Tickets** or **Find Tickets**, select the four tickets for the chosen PurchasePath, and choose **Checkout**. Follow that path’s **Add-ons** and **Review** sequence. Use **Upgrade** from Review where needed. To return to Add-ons, select it in the desktop progress bar or use **Back** on mobile. | Selected PurchasePath and two Extra A | The selected admission and add-on quantities save in the order specified for the run. |
-| Reload **Review**. Compare the saved rows and item subtotal against the expected admission and Extra prices. Record the checkout total and pay once. Select **View order** and save its **Order ID** and details link. | Four current admissions and two Extra A | Review and the issued order each contain the four expected admissions and two Extra A. On either upgrade path no Standard remains. **Paid** matches the recorded checkout total. |
-| Before selecting any add-ons from the paid order, use the same account to start a fresh public checkout with two new Standard tickets. In **Add-ons**, save each split and attempt one more. Confirm the saved limit in Cart and **Review**. Remove Extras before admissions and reload to confirm the cart is empty. Repeat with two new Premium tickets selected directly. | In each unpaid cart, save 2 A + 0 B, 1 A + 1 B, and 0 A + 2 B. | Both Extras can be selected from zero. Each split saves exactly two, and a third cannot be added. Only the new admissions count. Each cart is empty after cleanup. |
-| Return to the saved original **Order ID** in **My Orders**. Select **View add-ons** under **Complete your experience** and reload. Select one Extra A and one Extra B, then try increasing both types. Reduce Extra A to zero before continuing. | 1 Extra A + 1 Extra B, then 0 Extra A + 1 Extra B | Both offers are available after reload. A third Extra cannot be added across either offer. After reducing Extra A to zero, one Extra B remains selected. |
-| Select **Continue to checkout**. Confirm Review contains only one Extra B, record the checkout total and pay. Select **View order** and record the new **Order ID**. Once it shows the issued ticket, return to the saved original order link and match its **Order ID**. Choose **View add-ons**, select one Extra A, then try adding an Extra B. | 1 Extra B in the first follow-up purchase | The first follow-up order shows **Paid** for the recorded total and contains exactly one issued Extra B. The original order now allows one Extra in total. |
-| Select **Continue to checkout**. Confirm Review contains only one Extra A, record the checkout total and pay. Select **View order** and record the new **Order ID**. Once it shows the issued ticket, return to the saved original order link. Match its **Order ID** after it loads. If **View add-ons** appears, open it and wait for the page to finish loading before trying either Extra’s plus button. | 1 Extra A in the second follow-up purchase | The second follow-up order shows **Paid** for the recorded total and contains exactly one issued Extra A. The original order loads with its original six tickets. **View add-ons** is absent, or the loaded add-ons page has neither Extra available. Any Extra card still shown stays at zero with its plus button disabled. Report a blank, loading or failed order or add-ons page as inconclusive. |
-| In a clean cart context signed in as the same buyer, reopen the original **Order ID** and let the order and any available add-ons page finish loading. | Same original order, separate clean cart context | Starting fresh from the original order still offers zero additional units. No action can select another Extra. |
+| Open the public Event. Select **Buy Tickets** or **Find Tickets**, choose the admissions in the **PurchasePath** table, and select **Checkout**. Follow the row to **Review**. | Selected PurchasePath | **Review** shows four admissions of the type in the last column and two Soundcheck. On the upgrade paths, all four admissions are Premium. |
+| Reload **Review**. Check the ticket rows and compare the item subtotal to the saved base prices. Record the total including fees and taxes. | 4 × expected admission price + 2 × Soundcheck price, before fees and taxes | The same six tickets appear after reload and the item subtotal matches. |
+| Pay once. Select **View order** and save its **Order ID** and details link. Use this ID whenever the steps say “original order.” | Approved Beta test payment | The original order shows **Paid** for the recorded total and contains the same four issued admissions and two issued Soundcheck. |
+| Before opening the original order’s add-ons, start a new checkout with two Standard as the same customer. In **Add-ons**, set each pair in **Data** from zero. For each pair, check the saved quantities in **Cart** and **Review**. Try adding a third add-on on each screen that lets you change the quantity. | Soundcheck + Pit pairs are **2 + 0**, **1 + 1**, **0 + 2**. | Both add-ons can be added from zero. **Add-ons** shows the chosen quantities on the two offer cards. **Cart** and **Review** list the two new admissions and the selected add-on quantities. A third add-on is blocked. If Cart or Review has no quantity control, record the increase check there as **Inconclusive**. |
+| In the Event’s cart, remove the add-ons first, then the admissions. Reload checkout. Repeat the three pairs and the same screen checks with two Premium selected directly. Clear the second cart in the same order and reload. | 2 Premium and the same three add-on pairs | The Premium cart also allows exactly two add-ons. Each cart is empty after cleanup. |
+| Open the original **Order ID** in **My Orders**. Under **Complete your experience**, select **View add-ons** and reload the page. Add one Soundcheck and one Pit, then try the plus button on each. | 1 Soundcheck + 1 Pit | Both add-ons can be selected after reload. The original order allows two in total and blocks a third of either type. |
+| Reduce Soundcheck to zero. Select **Continue to checkout** and confirm **Review** shows only one Pit. Record the total, pay, select **View order**, and record the new **Order ID**. | 1 Pit | When Soundcheck is removed, one Pit stays selected. The new **Order ID** differs from the original. The order shows **Paid** for the recorded total and contains only one issued Pit. |
+| After the Pit ticket is issued, reopen the original **Order ID**. Select **View add-ons**, add one Soundcheck, then try adding one Pit. | 1 Soundcheck, then try 1 Pit | The original order now allows one add-on. Soundcheck can be selected and the extra Pit is blocked. |
+| Select **Continue to checkout**. Confirm **Review** shows only one Soundcheck. Record the total, pay, select **View order**, and record the new **Order ID**. | 1 Soundcheck | The order has a third **Order ID**, shows **Paid** for the recorded total, and contains only one issued Soundcheck. |
+| Reopen the original **Order ID** and wait for the order to load. If **View add-ons** is visible, open it, wait for it to load and check the plus buttons. | Original order after both add-on purchases | The original order still contains four admissions and the two originally purchased Soundcheck tickets. Neither Soundcheck nor Pit can be added. **View add-ons** can be absent. If either offer is visible, its plus button is disabled at zero. A blank, loading or failed page is inconclusive. |
+| Use a fresh browser profile, or close all private windows before opening a new private session. Sign in as the same customer and verify the Event’s cart is empty before opening **My Orders**. Reopen the original **Order ID** and repeat the zero-add-on check. | Same original order, empty cart | Neither Soundcheck nor Pit can be added after the page loads. Mark this check **Inconclusive** if a fresh empty cart cannot be established or either page fails to load. |
+
+**Music Festival Day 1 setup.** General Admission is Standard, VIP Soundcheck is Premium, Soundcheck Add-on is Soundcheck, and Pit Access Add-on (QA) is Pit. The Dashboard readback showed a Soundcheck maximum of four. The full case requires at least five, so confirm the required setting and test payment readiness before running this case. [Saved fixture and checkout handoff](<../Events/Afterglow Pop Festival - Beta Automation Fixture.md#Ticket Upsells fixture handoff for both days>)
+
+
+**Qase publication readback.** With user approval, updated the title, description, preconditions, postconditions and steps on [SPT-5924](https://app.qase.io/case/SPT-5924). The saved case has **11 steps** in suite `1250`, tags `ticket-upsell` and `SPW-21066`, and one Single parameter, `PurchasePath`, with `AddOnsFirst`, `UpgradeFirst`, `DirectStandard`, and `DirectPremium`. Readback matched both WebPublic views in the description and all five approved fields.
+
+**Review.** The independent QA Lead marked revision 3 **Ready to use** after Backend and Frontend reviewed the cap and visible controls, and Qase Police checked the standalone instructions. Steps 1–3 prove the original purchase. Steps 4–5 preserve both independent cart comparisons and every two-add-on split. Steps 6–11 preserve the same order’s two paid follow-ups and fresh-session zero check. Execution is **Not run**.
 
 ## Where the other checks belong
 

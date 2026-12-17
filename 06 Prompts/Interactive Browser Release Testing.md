@@ -40,6 +40,8 @@ Start with the [[00 Start Here/Showpass QA City#Route short QA prompts|tester fo
 
 Before the first browser test action, name the owning tester and share their short plan in chat. Record the same plan in the single run note and reuse existing case IDs when available. As the work advances, show the review decision, meaningful checks and findings, any change in scope or blocker, and the final evidence. One update can cover related interactions.
 
+Follow the [vault’s visibility and tool choice rules](../AGENTS.md#visibility-and-tool-choice). Before opening or inspecting the visible tab, tell the user which site and environment you will use and what you will do there. Keep Beta checks in Beta, including when a page links to production. Get explicit authorization before replacing the requested Browser route with a direct API call, connector query, or another session.
+
 State the environment, requested page/version, signed-in or signed-out state, selected Organizer when applicable, and the important exclusions. Identify any session or saved-data changes. For each selected check, use:
 
 | Check | Starting page / record / state | What I will do | Expected result and proof |
@@ -112,6 +114,8 @@ Execute the selected checks in risk order using the relevant source rules and ha
 For example, a checkout test asks you to fill only guest entries 2, 3, and 5 and reduce five tickets to two. If required fields disable **Continue**, return to **Review** and reopen **Questions** once. Confirm that 2, 3, and 5 still have their answers and 1 and 4 are blank. If navigation clears the answers, record that starting-state gap before drawing any conclusion about reduction. If they remain, go back to **Review**, reduce the same cart to two, and reopen **Questions**. Check that the original entries 2 and 3 and their answers appear in order. Verify saved answers with a fresh read and compare group IDs through available request evidence. Filling the other entries changes the scenario and gives a separate result.
 
 Initial sign-off covers routine recovery inside the approved scope under the same plan revision. Return to the [[06 Prompts/Showpass Release Engineering Handoff#Plan the proof and stopping point|shared review workflow]] when the next action changes the agreed target, actor, proof, data effects, cleanup, or stopping point. Apply the user's authorization to the changed work before proceeding.
+
+If the user objects to an action, pause that part of the run immediately. Cancel pending calls where possible, and report which actions finished and any outstanding state. Continue the affected work only after the user confirms the route and scope.
 
 ### 3. Bring Back Evidence
 

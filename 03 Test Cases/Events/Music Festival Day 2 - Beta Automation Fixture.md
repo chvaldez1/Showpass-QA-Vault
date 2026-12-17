@@ -10,6 +10,8 @@ tags:
 
 The Organizer Builder used Showpass **Clone event** to create Beta Event **651321** from the existing Day 1 Event **651320** in Venue **1547**, **Organization For System Gateway Payment Intent**. Day 2 is published with **Hidden** visibility and shows the **Unlisted** badge. **Headliner(s)** contains Bruno Mars and the description labels the listing fictional QA data. Day 2 runs July 18, 2035, 3:00–10:30 p.m. Toronto time, with standard doors at 2:00 p.m. Two upgrades and one upsell were recreated using only the new Day 2 ticket IDs. [Basic info](https://beta.showpass.com/manage/events/music-festival-day-2/basic-info/) · [Direct Event link](https://beta.showpass.com/music-festival-day-2/)
 
+On December 16, the Dashboard showed Day 2 as **Live** and **Public**. The Organizer Builder added a GA+ → Soundcheck path with **Match source quantity** off. The updated two-event configuration and checkout handoff are recorded in the [[03 Test Cases/Events/Afterglow Pop Festival - Beta Automation Fixture#Ticket Upsells fixture handoff for both days|shared Ticket Upsells handoff]].
+
 ## Test index
 
 - [TC-01 Clone Day 1 and set Day 2 details](#tc-01-clone-day-1-and-set-day-2-details)
