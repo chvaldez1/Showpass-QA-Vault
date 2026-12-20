@@ -47,6 +47,10 @@ If a promise or policy is unknown, name it precisely and resolve it before claim
 
 Apply this standard to every Organizer Builder assignment. Start from the user's current screen and saved records. Use the [[03 Test Cases/Test Cases by Feature|test library]] to find the owning feature and a related case that supplies setup or a comparison. Name how the case changes the plan. If the closest case leaves a gap, state which behavior still needs source or live verification.
 
+Use representative live offerings of the same type and scale to understand the selling model. Look at how buyers choose between options, what each option includes, and how pricing, access and fulfillment fit together. Use that pattern to choose realistic values the authorized venue can support. Record the example and which decisions it informed. When the request asks for a companion to a named offering, reopen the source records and map the relevant sellable options to their corresponding options and benefits. Explain any exclusions or differences.
+
+Record configured inventory, per-order limits, what the venue can fulfill, and the quantity needed to test as distinct values. Use the approved selling capacity and applicable stock, seat availability, or fulfillment limits to set inventory. A quantity requested for a demo, basket or seat-selection check applies to that check unless the task explicitly uses it as a selling cap. Reopen prices, quantities and relationships from the Organizer's actual controls before marking the setup complete.
+
 | Before review | What the Builder puts in the plan |
 | --- | --- |
 | Configuration | Each owning Dashboard screen, the exact fields and values, existing and new records, and the values or relationships to reopen. Account for applicable listing, sales, access, timing, forms, fulfillment and downstream fields. Name the reason for deliberate blanks, inheritance and blockers. |

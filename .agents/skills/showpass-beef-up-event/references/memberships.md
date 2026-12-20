@@ -11,11 +11,11 @@ Use the shared workflow in SKILL.md and the Handbook's `Playbooks/05 Memberships
 
 Use the existing Group for new Levels. When the requested benefit depends on a ticket, plan how to obtain that exact Event and Ticket Type with the Group and Level setup. Reuse a verified owned ticket when it fits. If the bounded lookup has no compatible match, include one supporting Event and one Ticket Type in the approved plan. Use additional Events only when the scenario needs a distinct relationship or state.
 
-## Scenario preset: Monthly Membership with a ticket benefit
+## Plan the sellable Levels and benefits
 
-Use a monthly Group with a standard and premium Level. For open-ended QA data, start at 19.00 and 29.00 in the verified venue currency, with 20 and 10 spots and a purchase limit of one each. Choose names and descriptions that fit the request. Add one optional question per Member where it gives the checkout tester a meaningful field to verify.
+Use comparable live Memberships of the same type and scale to choose the term, Levels, price, included benefits, inventory and purchase limits. Ground inventory in what can be fulfilled across the covered dates and benefits. Record any seats allocated for a sample or checkout check separately from the selling cap. For a companion to a named offering, map the relevant source options to their corresponding Levels and entitlements. Add a Member question when it supports the offering or gives the tester a meaningful field to verify.
 
-For a premium ticket discount, start at 10% and two uses per Member on one eligible Ticket Type, with the standard Level as the comparison. Use the [Event build guidance](events.md#build-a-complete-event-from-a-short-prompt) if a supporting fixture is needed. The migrated Single Event discount picker normally searches viewable Events. Verify when it requires a published Event and include publication in the same review only with user authorization. Keep a requested Membership Draft. Confirm the exact selected Event and Ticket Type before saving because selecting an Event may select every type it returns. Reopen the benefit and record both IDs, the owning Level, the percentage, and the limit.
+For a ticket discount, choose the rate, use limit and eligible options from the benefit the Member should receive. Include an ineligible option as a comparison when useful. Use the [Event build guidance](events.md#build-a-complete-event-from-a-short-prompt) if a supporting fixture is needed. The migrated Single Event discount picker normally searches viewable Events. Verify when it requires a published Event and include publication in the same review only with user authorization. Keep a requested Membership Draft. Confirm the exact selected Event and Ticket Type before saving because selecting an Event may select every type it returns. Reopen the benefit and record both IDs, the owning Level, the percentage, and the limit.
 
 ## Readiness and existing Members
 

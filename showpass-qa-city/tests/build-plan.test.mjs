@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildPlanSchema } from "../src/lib/workspace/build-plan.ts";
+import { buildPlanGuidance, buildPlanReviewGuidance, buildPlanSchema } from "../src/lib/workspace/build-plan.ts";
 import { inferBuildTheme } from "../src/lib/workspace/build-presets.ts";
 import { readScenarioKnowledge } from "../src/lib/workspace/scenario-knowledge.ts";
 
@@ -142,6 +142,8 @@ test("saved Builder revisions carry the approved outline into the handoff and ol
     assert.match(handoff, /A is Approved and B remains Pending Review/);
     assert.match(handoff, /B remains Draft and offers no immediate or scheduled publication action/);
     assert.ok(handoff.includes(workflowNote));
+    assert.ok(handoff.includes(`Field decisions: ${outline.fieldDecisions}`));
+    assert.match(handoff, /selling inventory, per-order limits, fulfillable capacity and test quantities separate/);
     assert.ok(revisionSchema.safeParse({ ...revision, plan: proposal }).success);
     assert.equal(needsEventPreview(revision), workflow === "event-builder");
     assert.equal(needsEventPreview(revision, true), false);
@@ -150,4 +152,16 @@ test("saved Builder revisions carry the approved outline into the handoff and ol
     assert.equal(handoff.includes("Draft Preview URL"), workflow === "event-builder");
     assert.doesNotMatch(handoffText({ id: "run", agentId: "organizer-builder", title: "Scoped edit", mode: "guide" }, scoped), /Draft Preview URL/);
   }
+});
+
+test("Builder planning and review distinguish representative offerings from test quantities", async () => {
+  assert.match(buildPlanGuidance, /representative live offerings of the same type and scale/);
+  assert.match(buildPlanGuidance, /record the comparable example and what it informed in fieldDecisions/);
+  assert.match(buildPlanGuidance, /companion to a named offering/);
+  assert.match(buildPlanReviewGuidance, /verify the recorded comparable example and which settings it informed/);
+  assert.match(buildPlanReviewGuidance, /Return any test quantity used as the selling cap without an explicit request/);
+
+  const { context } = await readScenarioKnowledge(vault, "Create a product with variants", "product");
+  assert.match(context, /representative live offerings of the same type and scale/);
+  assert.match(context, /configured inventory, per-order limits, what the venue can fulfill, and the quantity needed to test as distinct values/);
 });

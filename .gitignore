@@ -48,3 +48,6 @@ assets/
 /03 Test Cases/**/evidence/**/publication-source.md
 /03 Test Cases/**/evidence/**/approved-publication-preview.md
 /99 Archive/Cleanup/*.json
+
+# Local manual QA run history and fixture hints
+/.qa-sessions/

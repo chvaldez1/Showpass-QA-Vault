@@ -15,6 +15,20 @@ Use this menu to choose connected, realistic scenarios. It is not a mandate to e
 
 For fictitious test data, create internally consistent names, copy, price ladders and capacity. For real event data, rely on confirmed business details and isolate proposed extras needing a business decision. Do not invent sensitive personal data, eligibility claims or legal policies.
 
+## Arena hockey and league fixtures
+
+For a rich or complex hockey build, confirm how the venue sells seats and what the buyer needs to choose. GA and Early Bird can fit a community rink or a venue that sells unassigned admission. An arena build with reserved seating needs choices tied to actual seat locations and at least one distinct offer where the scope and venue support it.
+
+| Buyer choice | Build and verify |
+| --- | --- |
+| Which game | Use the requested schedule and give each dated event its matchup in **Event Name**. Use **Subtitle** for a meaningful game-specific detail, such as a home opener, rematch, or confirmed promotion. Keep common venue and arrival information in the series description. Verify the selected date and matchup in the dated Draft Preview. |
+| Where to sit | Use an approved map from the selected Organization. For an open-ended reserved-seat build, use at least two genuinely different zones where available, such as an end zone and centre ice. Add club or premium seating when the map supports it. Assign the intended seats to each ticket type. Set distinct prices, limits and, where supported, map colors tied to the zones. Reopen each game's **Seating → Ticket types** for seat assignments and **Tickets** for capacity, price and purchase limits. Record any supported single-seat gap rule. |
+| Which offer | Choose a different buying path when it serves the brief, such as a group offer in a named zone with a meaningful quantity minimum, a supported member presale, or premium access with a defined benefit. Verify the eligible areas, quantity rules, price and inclusions. A group offer that shares seats with standard admission uses the same seat inventory. Create flex or season products only when the brief calls for that scope. |
+
+Confirm that the map actually contains the sections or rows named in the tickets. A layout alone does not grant ticket types access to its seats. Compare the seat assignments with the ticket type caps and record inherited settings and per-game overrides. Verify the Draft and the available Preview controls for each dated game. Live availability, conflicting reservations, and seat ownership need their own authorized checkout proof. If the Organization has no suitable approved map or the Builder lacks permission to assign seats, finish the independent setup and report the seating work as incomplete. Keep shared map geometry outside a fixture-specific assignment.
+
+The Vancouver Giants' recurring season record lists dated games by opponent. The Kamloops game has an assigned map and exposes six named seating price zones, each with a bundle variant that requires at least four tickets. This is a model for game selection, seat choice, and a group offer. Verify bundle inclusions separately. Use original names and only include benefits supported by the fixture. [Public season record](https://www.showpass.com/api/public/events/1530323/) · [Public game record](https://www.showpass.com/api/public/events/vancouver-giants-2026-27-singl-26-10-05-19-9501/)
+
 ## Reach across Showpass through this event
 
 Use one compact table in the run note: **Area | Planned setup/record | Why it fits | Saved proof | Execution/result or exact gap**. These are preparation areas; a configured row is not an executed regression test.

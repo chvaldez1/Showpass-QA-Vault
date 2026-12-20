@@ -5,7 +5,7 @@ import { jobLabels, jobSession, jobStops } from "./job";
 import { cityOutputGuidance } from "./output-guidance";
 import type { Run } from "./schema";
 import { manualCaseContext } from "./manual-case";
-import { buildPlanDetails } from "./build-plan";
+import { buildPlanDetails, buildQuantityGuidance } from "./build-plan";
 
 export function pilotScope(run: Pick<Run, "job" | "pilot" | "pilotInput">) {
   if (!run.pilot) return;
@@ -54,6 +54,8 @@ export function handoffText(
     change && `Revision request: ${change}`,
     `Approach: ${plan.approach}`,
     `Start: ${plan.startingPoint}`,
+    !builder && "Follow the Interactive Browser Release Testing mode and preflight rules. Use Quick QA for one bounded low-risk check, Standard for multi-step cases and Deep for high-risk work. Keep every approved step, proof, stop and cleanup. Recheck session and fixture hints. Reuse matching approvals only within scope. Follow 05 Tooling/Manual QA sessions.md for timed checks and related results. Never treat local history as authorization.",
+    builder && buildQuantityGuidance,
     plan.buildPlan && buildDetails && [
       "Approved Build configuration. Record the actual saved value and readback on each listed screen. Report a missing or failed configuration as incomplete.",
       ...buildDetails.configuration,

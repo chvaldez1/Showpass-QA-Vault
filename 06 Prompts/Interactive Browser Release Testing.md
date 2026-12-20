@@ -12,7 +12,34 @@ aliases:
 
 # Interactive Browser Release Testing
 
-Use this workflow to test in the in-app browser. Choose a focused smoke check to find important problems quickly, or a deep review of the declared release scope. Reuse the current session, source knowledge and existing test notes.
+Start with the authorized in-app browser. Reuse the current session, verified source findings and existing run note.
+
+## Choose the testing mode
+
+Choose once without asking the user to pick a mode. Follow explicit scope first. Preserve every requested check, assigned case variant, success path, downstream effect, required approval and cleanup. Apply [[06 Prompts/Showpass Release Engineering Handoff#Apply the review layer|risk-based review]] independently.
+
+| Mode | Default use | Plan and proof |
+| --- | --- | --- |
+| Quick QA | One bounded, low-risk checklist item or a focused retest | One short plan in chat. Record a compact result per assertion. Capture the decisive state and any mismatch. |
+| Standard | A multi-step or cross-role workflow, named case, reversible setup, or investigation needing variants | Group related checks. Capture key transitions, relevant boundaries, any changed record after reopening, and cleanup. |
+| Deep | Release readiness, broad regression, high-risk effects on money, inventory, access or admission, or an explicit walkthrough | Trace the declared scope, affected clients and failure paths. Use the full report with step evidence and the applicable review stages. |
+
+If a new risk emerges, keep existing proof, raise the mode as needed and review any changed scope. A confirmed bug always needs reproducible steps and a draft. Preserve stricter user, Qase and City evidence requirements.
+
+### Before opening a browser
+
+1. Reuse the current thread and [[05 Tooling/Manual QA sessions|local run index]] for the environment, candidate, actor, route, venue, fixture, earlier approval limits and still-open assertions. Inspect the relevant saved note and changed rules once. Pass reviewers the same short plan and evidence references. Recheck volatile facts on the live page after authorization. Never infer authorization from a URL, mode or stored hint.
+2. State who will test, where, the action, visible proof and stop. One sentence is sufficient for Quick QA. Reuse exact-plan review for recovery. Bundle genuine decisions once. Announce state changes before acting. Avoid asking the user to repeat a known setting or reconfirm an unchanged scope. Stop on cancellation.
+3. Use the requested visible route. For an ordinary signed-out journey, check the current session before proposing a new profile. When sign-in is needed, finish the signed-out assertions, hand over the exact page, then resume on the returned screen. Never sign the user out to isolate a test without permission.
+4. For isolated buyers, storage denial, or repeated viewport matrices that the requested route cannot provide, explain the limitation and get the required route authorization. Use the [[05 Tooling/Manual QA sessions#Playwright handoff|Playwright handoff]]. A physical gesture needs a real device. A database assertion needs separately authorized access. Never use Admin.
+5. Verify the fixture through the authorized controls before requesting setup. Check the applicable ticket configuration, package contents, eligibility, inventory or dates. Prefer an existing match. Carry only the missing prerequisite to the user after independent work, unless it blocks all useful progress.
+
+### During the run
+
+- Use small observations focused on the next assertion. Reacquire controls after navigation. If evidence capture loses a replaced element, inspect the settled UI and reuse it. Verify saved state before repeating an action. Record the interruption and the retry result.
+- For responsive checks, use the actual layout breakpoints and affected orientations. Start with representative phone portrait, phone landscape, tablet and desktop widths, for example 390×844, 844×390, 768×1024 and 1440×900. Test both sides of a relevant breakpoint, add the failing dimensions and verify the affected interaction. Honor explicitly requested sizes. Identify emulation and restore the viewport. Report untested physical touch separately.
+- For timed checks, record the authoritative deadline with offset, baseline counts, and known processing window. Use the next due time from the run index. Do independent work or sleep until then. Verify the user-visible state at expiry and recheck after the known processing window if different. Avoid tight polling. Record late results, manual release and automatic expiry separately. Never mark a pass from elapsed time.
+- Reconcile exact assertions across PRs using the [[05 Tooling/Manual QA sessions#Reconcile results|run index]]. Preserve the original outcome and link new evidence both ways. Give the user the verdict, decisive observations, important limits and changes. Link the note. Avoid narrating every click.
 
 The reusable QA tester entrypoint is `$showpass-qa-tester`, installed in the user's Codex skills. Use `$showpass-bug-drafter` for a verified bug. This note maintains the browser execution rules; [[06 Prompts/Example - Browser Testing]] provides copyable skill requests.
 
@@ -42,7 +69,7 @@ Before the first browser test action, name the owning tester and share their sho
 
 Follow the [vault’s visibility and tool choice rules](../AGENTS.md#visibility-and-tool-choice). Before opening or inspecting the visible tab, tell the user which site and environment you will use and what you will do there. Keep Beta checks in Beta, including when a page links to production. Get explicit authorization before replacing the requested Browser route with a direct API call, connector query, or another session.
 
-State the environment, requested page/version, signed-in or signed-out state, selected Organizer when applicable, and the important exclusions. Identify any session or saved-data changes. For each selected check, use:
+State the environment, requested page/version, signed-in or signed-out state, selected Organizer when applicable, and the important exclusions. Identify any session or saved-data changes. For Standard and Deep use the following table. Quick QA can state the same facts in a sentence.
 
 | Check | Starting page / record / state | What I will do | Expected result and proof |
 | --- | --- | --- | --- |
@@ -119,6 +146,8 @@ If the user objects to an action, pause that part of the run immediately. Cancel
 
 ### 3. Bring Back Evidence
 
+Apply the selected mode in [[03 Test Cases/Browser Test Report Template#Compact results]]. For Quick QA use that compact format in place of the full walkthrough below. For Standard group actions by proof point. The per-step screenshot rule below applies to Deep and explicitly requested walkthroughs. Keep the reproduction, evidence safety, disposition and cleanup rules in all modes.
+
 Start the report with a short overview of what worked, what failed, what remains unverified and the scope. Follow it with a small confirmed-bug summary: one row per distinct bug, the affected screen/control, the observed problem and a link to its detailed draft. Several failed checks can share one bug; do not inflate the count. Provide links to the test index and final results so the reader can choose a summary or detailed walkthrough. Keep uncertain observations and known issues separate from confirmed new bugs.
 
 Use [[03 Test Cases/Browser Test Report Template]] for one readable walkthrough: setup, numbered actions, **Expected**, **Actual**, and the real screenshot beneath each executed step. Give each screenshot a short environment/state/time caption. If a step or capture could not run, state the exact reason there and identify dependent steps left unrun. Source/API/helper hints belong beside the relevant step only when useful and grounded; temporary browser element numbers are not reusable selectors.
@@ -135,7 +164,7 @@ Maintain one canonical run note under `03 Test Cases/<feature>/`; reuse a matchi
 
 Show failures where they occurred, keeping Expected separate from Actual. A screenshot does not replace API, saved-state, count, downstream or cleanup proof. Record user-reported results separately from agent-executed checks. Support the stronger claim only when the available evidence establishes it.
 
-After the walkthrough, include cleanup/restored or preserved data and only useful references/open questions. **The report ends with one results table:** `Check and step | Status | Bug | What happened`. Link the check name directly to its exact step and evidence, and link each confirmed bug ID to its Jira draft. Keep the row concise; the walkthrough carries the full actions, amounts and screenshots. Use a dash for no confirmed bug, and keep known issues or uncertain observations explicitly labelled. Use Passed, Failed, Blocked and Not run; explain uncertainty in the affected row. Match the plan's check names so every selected check is accounted for. Assign stable report-local IDs (`TC-01`, `TC-02`, and so on) in the plan, clickable index, test headings and results rows. Link each result to the exact test heading and name its relevant step. Split independently assessed checks so a failed Build-menu check does not point vaguely to several Navigation steps. State the canonical release recommendation for the agreed scope before this final table. Do not create a separate evidence gallery, status dashboard or duplicate report.
+After the walkthrough, include cleanup/restored or preserved data and only useful references/open questions. **Standard and Deep reports end with one results table:** `Check and step | Status | Bug | What happened`. Link the check name directly to its exact step and evidence, and link each confirmed bug ID to its Jira draft. Keep the row concise; the walkthrough carries the full actions, amounts and screenshots. Use a dash for no confirmed bug, and keep known issues or uncertain observations explicitly labelled. Use Passed, Failed, Blocked and Not run; explain uncertainty in the affected row. Match the plan's check names so every selected check is accounted for. Assign stable report-local IDs (`TC-01`, `TC-02`, and so on) in the plan, clickable index, test headings and results rows. Link each result to the exact test heading and name its relevant step. Split independently assessed checks so a failed Build-menu check does not point vaguely to several Navigation steps. State the canonical release recommendation for the agreed scope before this final table. Do not create a separate evidence gallery, status dashboard or duplicate report.
 
 Before delivery, read each test without relying on the chat: could the user identify where to start, what to do, what to inspect and why it passed or failed? Rewrite any step that requires guessing. The Playwright [forced-sold-out walkthrough](</Users/christianvaldez/Documents/Showpass/repos/showpass-playwright/docs/specs/discovery/SPEC_single-day-event-forced-sold-out.md>) demonstrates concrete actions, per-step expected results, conditional unrun steps and nearby screenshots. Use that writing pattern without importing its feature setup or replacing this vault's final results table.
 
@@ -204,16 +233,16 @@ Apply the canonical [[00 Start Here/World-Class Software Quality Standard#Financ
 - Reuse the current session and verified setup; do not launch another browser, build, development server or broad automation suite just for this check.
 - Read only the source and handbook sections needed to establish the selected behavior. Do not rescan the full repository or Qase project on every browser check. Query Qase when comparison with existing cases is requested or needed for a proposed new case, following [[05 Tooling/qasectl]].
 - Use the cheapest observation that answers the next question. Do not collect a full accessibility tree, a full DOM snapshot and a screenshot for every click. After an asynchronous action, check the expected ready state before capturing its result; a loading frame is not a final result.
-- Observe and collect evidence in the same pass. Give a coherent user action and its visible result one numbered step and one useful capture; several exact clicks may belong to that action. Keep independently assessed outcomes separate. Do not split routine waits or unchanged views into extra cases/screenshots, replay mutations for nicer images, or capture proof again just to format the report. Reuse an existing capture with an exact step reference. Keep the real screenshots rendered beside the executed steps.
+- Observe and collect evidence in the same pass. Group clicks by observable outcome. Follow the selected mode for capture frequency. Keep independently assessed outcomes separate. Do not split routine waits or unchanged views into extra cases/screenshots, replay mutations for nicer images, or capture proof again just to format the report. Reuse an existing capture with an exact step reference. Keep the real screenshots rendered beside the executed steps.
 - If automation focuses a control without activating it, inspect the state and try a supported normal input such as Enter where appropriate. A coordinate/focus/tool failure is not an application bug. Do not force disabled controls or bypass validation to make a test or cleanup pass.
-- Reuse one canonical feature/run note. A smoke check does not require separate planning, findings and summary files. Put the current requested checks first in the index; keep earlier or out-of-scope observations clearly separate. Keep only useful source detail after the walkthrough, and do not hide screenshot proof in collapsed callouts.
+- Reuse one canonical feature/run note. A smoke check does not require separate planning, findings and summary files. For reports with an index, put the current requested checks first in the index; keep earlier or out-of-scope observations clearly separate. Keep only useful source detail after the walkthrough, and do not hide screenshot proof in collapsed callouts.
 - Save routine browser text dumps under `/private/tmp` while investigating. After recording the useful findings and required proof, delete redundant dumps with `rm` and remove their links. Keep a raw capture only when it supplies necessary evidence unavailable elsewhere, with its purpose stated. Preserve screenshots, real CSV/PDF outputs and user-provided files.
 - Reuse existing mutation and cleanup authorization. When it is missing, continue useful non-saving checks and name exactly which save, purchase, import or other action was not run. A smoke request alone does not authorize live data changes or Qase publication.
 - Finish once the selected proof targets and required cleanup are accounted for. Report distinct important gaps without turning them into extra work automatically. Apply the canonical financial/access gates to the declared scope; a narrow smoke pass must not become a whole-release approval.
 
 ### Smoke Results
 
-Use the same step-by-step report format for smoke and deep runs; the selected depth changes the checks, not their readability. Start with the short overview and distinct-bug summary, then the test index, setup and walkthrough with visible screenshots. Put the Passed / Failed / Blocked / Not run table at the end, after cleanup and supporting references. Keep the main text in everyday language.
+Use [[03 Test Cases/Browser Test Report Template#Compact results|compact results]] for Quick QA. Standard and Deep use the full structure with the selected capture depth. Keep the main text in everyday language.
 
 For a bug, apply the finding rules below without repeating the same reproduction in another section. Say `No critical bugs found in the checks run` only when supported, and name important untested behavior. Do not turn a sample into whole-feature readiness. If the user must act, give the exact starting place, action, expected outcomes, data-change label and what to report. Do not ask them to repeat proven checks.
 

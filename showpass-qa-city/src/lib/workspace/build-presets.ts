@@ -128,13 +128,13 @@ export const buildPresets = {
     label: "Product with variants",
     workflow: "offering-builder",
     summary: "Distinct variants and SKUs, stock, purchase limits, eligibility and fulfillment.",
-    defaults: "For an open-ended Product, propose realistic copy and at least two meaningful variants, each with a distinct SKU. Start with prices of 15.00 and 24.00 in the verified currency, stock of 12 and 4, and purchase limits of 2 and 1 where supported. Choose a real selling path (standalone, Event add-on, or Membership) and verify its saved eligibility and supported fulfillment, such as pickup instructions for physical goods. Use one compatible supporting record only if that sales path needs it. Reopen the Product and each variant. Give the next tester the exact variant or SKU, expected price, stock, limit, and eligible entry point.",
+    defaults: "For an open-ended Product, propose meaningful variants with distinct SKUs. Use comparable products of the same type and scale to set realistic prices, stock and purchase limits for the verified venue. Choose a real selling path (standalone, Event add-on, or Membership) and verify its saved eligibility and supported fulfillment, such as pickup instructions for physical goods. Use one compatible supporting record only if that sales path needs it. Reopen the Product and each variant. Give the next tester the exact variant or SKU, expected price, stock, limit, and eligible entry point.",
   },
   membership: {
     label: "Membership with a benefit",
     workflow: "offering-builder",
-    summary: "Standard and premium Levels, a Member question, and a scoped benefit with its eligible item.",
-    defaults: "For a monthly club Membership with open parameters, use standard and premium Levels at 19.00 and 29.00 in the verified currency, 20 and 10 spots, a purchase limit of one, and a useful optional Member question. For a premium ticket benefit, start at 10% with two uses per member on one eligible Ticket Type. If no compatible ticket is verified, plan one supporting single-day General Admission Event and ticket. Check whether its required status and publication are in scope before creating a fixture that cannot be used. Keep the requested Group status.",
+    summary: "Levels that match the offering, with scoped benefits and verified entitlements.",
+    defaults: "Use comparable Memberships to choose meaningful Levels and benefits. For a companion to a named offering, verify and map its relevant sellable options and covered dates. Base pricing on what the membership covers and inventory on the number of memberships that can be fulfilled for the included benefits. Verify any seat or stock dependencies separately. When the requested benefit needs a supporting record, reuse a compatible record or plan the smallest realistic one. Check its required status and publication scope before creating it. Keep the requested Group status.",
   },
   discount: {
     label: "Discount with eligibility",

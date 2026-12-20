@@ -47,7 +47,7 @@ A new tab may share login state. For signed-out testing, verify the session actu
 
 ### Plan
 
-A short quest is enough to start; a prepared case note is optional. Choose focused smoke or deep review from the request. State the selected scope and important exclusions. Before test interactions, show the actual checks in a short table:
+A short quest is enough to start; a prepared case note is optional. Default to Quick QA for one bounded low-risk check. Apply [mode and preflight](<../../../06 Prompts/Interactive Browser Release Testing.md#choose-the-testing-mode>) and [session reuse](<../../../05 Tooling/Manual QA sessions.md>). Keep required reviews and permissions. State the selected scope and important exclusions. For Quick QA give the same information in one sentence. For Standard or Deep show a short table before testing.
 
 | Check | Starting page / record / state | Action | Expected result and proof |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Treat existing records as user-owned. Execute saves, purchases, check-ins, refun
 
 ### Evidence
 
-Use the vault's [Browser Test Report Template](<../../../03 Test Cases/Browser Test Report Template.md>) for the canonical run note, numbered Expected/Actual steps, captures and disposition of each planned check. Follow its evidence paths and result table. Keep the first-pass local proof and reuse a capture when it proves multiple assertions.
+Use the vault's [Browser Test Report Template](<../../../03 Test Cases/Browser Test Report Template.md>) for the canonical run note. Use compact results for Quick QA, key transitions for Standard, and the full numbered walkthrough for Deep. Follow its evidence paths and result table. Keep the first-pass local proof and reuse a capture when it proves multiple assertions.
 
 Before returning a reproduction or requesting a human check, apply the QA Vault standard's **Executable Reproduction Handoff** section. Explain how to reach the starting state with named visible controls; do not assume filters are empty, a results panel is enabled, or the reader must impersonate the original employee. Include conditional controls, missing-access stopping points, any case-specific observation window and exact outcome choices. Identify browser/session preference changes separately from business-record changes. Give one complete first check in chat when the user must act; a note link alone is not enough. Keep newly drafted actions Not run and preserve existing execution evidence.
 

@@ -54,6 +54,8 @@ Each assignment owns one job, one starting session, and one stopping point. A ro
 
 ### Route short QA prompts
 
+For interactive live checks, apply [[06 Prompts/Interactive Browser Release Testing#Choose the testing mode]]. Use the approved City plan and evidence contract in full. Quick QA may shorten the summary. Keep assigned case variants, revision, stop, cleanup, execution mode and sign-off intact. Use [[05 Tooling/Manual QA sessions]] for local continuity. City remains authoritative for City run state.
+
 Every Showpass QA prompt, including a follow-up or a document edit, has an owning role and an independent reviewer. Choose the owner based on the requested outcome and use its skill from the [[#Codex skill directory]]. Honor skills the user names.
 
 Use [[00 Start Here/QA Operating Workflow#From request to evidence|the operating workflow]] and [[#Find cases and plan a handoff]] to give the owner the relevant domain note, handbook technique, case and checks.

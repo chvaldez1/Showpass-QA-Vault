@@ -7,6 +7,22 @@ tags:
 
 # Browser Test Report: [Behavior being tested]
 
+## Compact results
+
+Choose the [[06 Prompts/Interactive Browser Release Testing#Choose the testing mode|testing mode]] before copying. For Quick QA use only the compact block below. Append related checks to the existing note. Standard uses the full structure with captures at key transitions. Deep uses the complete walkthrough. Keep required evidence for saved changes, failures and cleanup in every mode.
+
+> **[Feature · PR · date · mode]** — [environment, candidate or unknown, role, surface, venue or public page, fixture]
+>
+> **Plan [revision]** — [start → action → expected proof → stop]. [Review decision, authorized scope and limits]
+>
+> <a id="tc-01"></a>
+>
+> **TC-01 · [assertion] · [result]** — Expected [observable outcome]. Actual [value and location, timestamp and evidence link]. [Retry or related evidence if applicable]
+>
+> **Finish** — [what changed, restored or retained, open checks and why]
+
+Repeat the TC line with its own stable anchor for each distinct assertion. Use the exact anchor in the session index, such as `#tc-01`. A named, timestamped observation can prove a routine text value. Embed the decisive capture for visual assertions and failures. Preserve a fresh readback for mutations. Skip screenshots of incidental navigation. Include the required bug draft and numbered steps for confirmed bugs. The remaining sections are the full template.
+
 ## Overview
 
 - **What worked:** [Main observed success and the point reached, such as checkout before payment.]

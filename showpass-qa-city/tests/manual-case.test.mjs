@@ -69,7 +69,12 @@ test("pinned fields and variant survive a saved revision round trip into the han
       changes: "None", cleanup: "Close the claim", stop: "Before acceptance", sources: [],
     },
   })));
-  assert.match(handoffText({ id: "local-run", agentId: "customer-tester", title: "Named run", mode: "guide" }, revision),
+  const handoff = handoffText({ id: "local-run", agentId: "customer-tester", title: "Named run", mode: "guide" }, revision);
+  assert.match(handoff, /Quick QA.*Standard.*Deep/);
+  assert.match(handoff, /Never treat local history as authorization/);
+  assert.match(handoff, /guide me through the approved checks/);
+  assert.match(handoff, /Stop: Before acceptance/);
+  assert.match(handoff,
     /Pinned manual case: SPT-6025[\s\S]*Run variant: QuestionScope=PerTicket[\s\S]*Expected: The guest question is blank/);
 });
 

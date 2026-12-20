@@ -11,6 +11,8 @@ Choose the review depth for the requested Showpass work. The same rules apply to
 
 ## Apply the review layer
 
+For [[06 Prompts/Interactive Browser Release Testing#Choose the testing mode|Quick QA]], use one concise plan for the tester, Release Engineer and independent QA Lead. Record the exact revision and decision once. Carry it through routine recovery. Review depth still follows the risk table below. Scope changes need review before execution. Earlier user authorization applies only within its original boundaries.
+
 | Work | Review |
 | --- | --- |
 | Release readiness, an engineering release handoff, or high-risk live work | **Full review.** Use this for behavior changes with shared or uncertain impact and work that may affect payments, fees, payouts, protected access, inventory, or ticket admission and scan rules. |
