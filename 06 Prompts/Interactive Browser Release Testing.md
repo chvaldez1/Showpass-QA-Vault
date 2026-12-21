@@ -12,7 +12,7 @@ aliases:
 
 # Interactive Browser Release Testing
 
-Start with the authorized in-app browser. Reuse the current session, verified source findings and existing run note.
+Start with [[05 Tooling/Manual QA sessions#Start every manual check]]. Match the current request to the role, proof and limits even when no prior run exists. On a continuation, use the same note and recheck the live record through the authorized route. Follow [[05 Tooling/Manual QA sessions#Pause and return]] at human handoffs and [[05 Tooling/Manual QA sessions#Finish the run]] before reporting.
 
 ## Choose the testing mode
 
@@ -166,7 +166,7 @@ Show failures where they occurred, keeping Expected separate from Actual. A scre
 
 After the walkthrough, include cleanup/restored or preserved data and only useful references/open questions. **Standard and Deep reports end with one results table:** `Check and step | Status | Bug | What happened`. Link the check name directly to its exact step and evidence, and link each confirmed bug ID to its Jira draft. Keep the row concise; the walkthrough carries the full actions, amounts and screenshots. Use a dash for no confirmed bug, and keep known issues or uncertain observations explicitly labelled. Use Passed, Failed, Blocked and Not run; explain uncertainty in the affected row. Match the plan's check names so every selected check is accounted for. Assign stable report-local IDs (`TC-01`, `TC-02`, and so on) in the plan, clickable index, test headings and results rows. Link each result to the exact test heading and name its relevant step. Split independently assessed checks so a failed Build-menu check does not point vaguely to several Navigation steps. State the canonical release recommendation for the agreed scope before this final table. Do not create a separate evidence gallery, status dashboard or duplicate report.
 
-Before delivery, read each test without relying on the chat: could the user identify where to start, what to do, what to inspect and why it passed or failed? Rewrite any step that requires guessing. The Playwright [forced-sold-out walkthrough](</Users/christianvaldez/Documents/Showpass/repos/showpass-playwright/docs/specs/discovery/SPEC_single-day-event-forced-sold-out.md>) demonstrates concrete actions, per-step expected results, conditional unrun steps and nearby screenshots. Use that writing pattern without importing its feature setup or replacing this vault's final results table.
+Before delivery, read each test without relying on the chat: could the user identify where to start, what to do, what to inspect and why it passed or failed? Rewrite any step that requires guessing. The Playwright [forced-sold-out walkthrough](<../../showpass-playwright/docs/specs/discovery/SPEC_single-day-event-forced-sold-out.md>) demonstrates concrete actions, per-step expected results, conditional unrun steps and nearby screenshots. Use that writing pattern without importing its feature setup or replacing this vault's final results table.
 
 ### Jira drafts for confirmed bugs
 
@@ -580,9 +580,9 @@ Final response:
 
 The reusable report shape was traced on 2026-10-23 at local Playwright revision `d32ac168`:
 
-- [Write browser test](</Users/christianvaldez/Documents/Showpass/repos/showpass-playwright/docs/agent-workflows/workflows/write-browser-test.md>) routes to [SPEC_TEMPLATE.md](</Users/christianvaldez/Documents/Showpass/repos/showpass-playwright/docs/specs/SPEC_TEMPLATE.md>) for setup, numbered actions, expected results, screenshots and cleanup.
-- [Browser spec lifecycle](</Users/christianvaldez/Documents/Showpass/repos/showpass-playwright/docs/playwright-handbook/running/browser-plans.md>) supplies real local screenshots beneath steps, concise captions and preserving a handed-off guide.
-- [Run browser test](</Users/christianvaldez/Documents/Showpass/repos/showpass-playwright/docs/agent-workflows/workflows/run-browser-test.md>) supplies execution, stopping dependent actions when blocked and separating tool limits from product failures. Locator/evidence and verification/reporting standards supply grounded targets and bounded retries.
+- [Write browser test](<../../showpass-playwright/docs/agent-workflows/workflows/write-browser-test.md>) routes to [SPEC_TEMPLATE.md](<../../showpass-playwright/docs/specs/SPEC_TEMPLATE.md>) for setup, numbered actions, expected results, screenshots and cleanup.
+- [Browser spec lifecycle](<../../showpass-playwright/docs/playwright-handbook/running/browser-plans.md>) supplies real local screenshots beneath steps, concise captions and preserving a handed-off guide.
+- [Run browser test](<../../showpass-playwright/docs/agent-workflows/workflows/run-browser-test.md>) supplies execution, stopping dependent actions when blocked and separating tool limits from product failures. Locator/evidence and verification/reporting standards supply grounded targets and bounded retries.
 
 Adopt these reusable mechanics without copying the repository workflow wholesale. The vault retains backend-first business investigation, its canonical quality standard, the user's browser-sidebar preference, one canonical run note, ignored archive images, temporary-file cleanup, and the user's requested **final results table**. Upstream preferences against tables or vault evidence accounting do not override these local requirements.
 

@@ -1,5 +1,7 @@
 # Start Here
 
+**New laptop or first manual test?** Open [[05 Tooling/Manual QA sessions#New laptop|New laptop setup]]. The vault includes the testing workflow, skills, reusable examples and playbooks. A blank session history is normal.
+
 This vault is the local source of truth for Showpass QA standards, test design, browser execution, Qase workflows, and automation planning. Product requirements establish expected behavior. Application source establishes implementation, and the Playwright repository owns its test assertions and automation workflow.
 
 ## Put the goals into practice

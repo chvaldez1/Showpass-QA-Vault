@@ -2,6 +2,46 @@
 
 The tester maintains this index during a release. The person requesting a check does not need to run commands. For a standalone Quick QA item, use the compact run note alone unless another check needs the fixture, approval boundary, timer or result.
 
+## New laptop
+
+1. Commit and sync the vault changes, including the new directory, script and tests. On the new laptop, clone the vault and open its root folder in Codex. Leave old browser profiles, credentials, local sessions and temporary evidence behind.
+2. With Node 22 available, run the commands below from the vault root. No package install or environment file is needed. Expect offline readiness and zero local runs on a clean clone. Clone a missing sibling beside the vault only when its source or workflow is needed.
+3. Start a new chat with a request like “Use the visible Browser on Beta. Check assigned seats on Hockey Seazon in 1859-qa-cad. Stop before payment.” Sign in directly when prompted. No previous chat, run ID or session export is needed.
+
+```sh
+node "05 Tooling/scripts/manual-qa.mjs" check
+node --test "05 Tooling/scripts/qa-session.test.mjs" "05 Tooling/scripts/manual-qa.test.mjs"
+```
+
+## Start every manual check
+
+The tester runs the offline check once per workspace session. For a single item use Quick QA. Identify the requested outcome, actor, environment, allowed changes and cleanup. Use the matching [public](../.agents/skills/showpass-public-tester/SKILL.md), [customer](../.agents/skills/showpass-customer-tester/SKILL.md), [organizer](../.agents/skills/showpass-organizer-tester/SKILL.md) or [Box Office](../.agents/skills/showpass-box-office-tester/SKILL.md) instructions and the [QA Lead](../.agents/skills/showpass-qa-lead/SKILL.md) review rules.
+
+```sh
+node "05 Tooling/scripts/manual-qa.mjs" find "reserved seats" 1859-qa-cad
+node "05 Tooling/scripts/manual-qa.mjs" history beta 1859-qa-cad
+node "05 Tooling/scripts/manual-qa.mjs" resume dec19-a hold-13062
+```
+
+Replace the examples with the actual topic and venue. Use history only for a continuation with local runs. Read a matching record only after matching the environment, venue and candidate. With no match, start from the task and the relevant [[00 Start Here/Showpass QA Handbook/00 Index|handbook]] section. Without Node use the directory and report directly. If asked to continue on a new machine, find the latest tracked report by feature or PR and read its remaining checks.
+
+Announce the authorized route and verify the live site, role, organization, record and prerequisites. Reuse explicit answers within the current task. Ask once for any missing decision that affects the next action. Keep independent checks moving. Never transfer a previous approval or pass to a new task.
+
+## Pause and return
+
+At a sign-in, signature or other human step, tell the user the exact page and action. Record the last verified state, pending action, side effects and remaining cleanup under the test ID in the run note. For a local release run, save a short next step against its existing anchor. Example for a buyer who needs to sign in again before checking expiry:
+
+```sh
+node "05 Tooling/scripts/qa-session.mjs" dec19-a pause hold-13062 buyer-expiry verify-login "03 Test Cases/Holds/Hold jobs 13062 - Beta 2026-12-19.md#tc-04"
+node "05 Tooling/scripts/manual-qa.mjs" resume dec19-a hold-13062
+```
+
+The second command only reads the handoff. After the user returns, verify the actual session and saved state. Check whether the last action already completed before repeating it. Acknowledge the old checkpoint in its original recorded context with `qa-session.mjs dec19-a resume hold-13062 buyer-expiry`. This only clears the reminder. Record changed context with `use` before further work. If the original session is gone, mark its outcome in the note and start fresh with a new session alias.
+
+## Finish the run
+
+Reconcile later evidence with earlier gaps. Confirm cleanup or name retained records. Resolve outstanding timers and pauses before closing the local run. Give the user the exact check, verdict, proof and any remaining action. Keep reusable lessons and verified record references in the directory with dated, shareable evidence. Keep session details local.
+
 ## Resume a release
 
 Start with [[06 Prompts/Interactive Browser Release Testing#Choose the testing mode]]. Use the current conversation and the matching local run. Retrieve one record with `brief` instead of replaying the whole session. Reuse the existing exact-plan review. Recheck live state before acting. Record meaningful changes in the same tool call as other local work where practical.
@@ -19,17 +59,11 @@ node "05 Tooling/scripts/qa-session.mjs" dec19-a brief template-651825
 - One writer owns a run. Use `use` after a handoff or role, surface, login or session change. Use neutral aliases like `buyer1` for session labels. Login states are `in`, `out` and `unknown`. Routes are `iab`, `playwright`, `physical` and `guided`. Never reuse an alias for a different session.
 - Keep short labels, record IDs and safe vault evidence references only. No customer data, passwords, cookies, tokens, claim links or private URLs. Label validation cannot recognize every secret. Files live in the Git-ignored `.qa-sessions/` directory and persist locally after close. Times reflect when evidence was indexed. The run note owns the observation time.
 - For decisions worth remembering, record `RUN scope REVISION RECORD ACTION LIMIT granted|declined|revoked|pending`. Only record an explicit decision. Check the original user instruction, latest revocation, exact scope, side effects and review before acting. Never transfer approval to another task, thread, actor or route. Apply a stop immediately. A saved decision alone never authorizes execution.
-- `RUN status` gives the full run. `RUN close` makes the history read-only after all timers have a disposition. `--help` lists arguments. Do not generate new records merely to populate the index.
+- `RUN status` gives the full run. `RUN close` makes the history read-only after all timers and pauses have a disposition. `--help` lists arguments. Do not generate new records merely to populate the index.
 
 ## Fixture lookup
 
-Start with the same venue and inspect the specific setting before building anything. These Beta examples from December 19, 2026 are historical hints for 1859-qa-cad. Check dates and availability again. Reuse fixtures only within the authorized scope.
-
-| Need | Existing lead | Check before reuse |
-| --- | --- | --- |
-| Comedy package | [[03 Test Cases/Events/Comedy HAHA bulk templates 13069 - Beta 2026-12-19\|Comedy HAHA template 651825]] | Open Ticket Types and inspect GA 2x contents. Check passwords separately without storing their values. |
-| Reserved seats | [[03 Test Cases/Assigned Seating/C3 Hockey Seazon - Beta 2026-12-19\|Hockey Seazon 651814]] | Verify the occurrence, sections, price bands and available seats. Retest the widget in short landscape. |
-| Expired hold | [[03 Test Cases/Holds/Hold jobs 13062 - Beta 2026-12-19\|QA Hold 13062]] | Historical expiry evidence only. An active hold needs a separate record. |
+Use [[05 Tooling/Manual QA directory]] for dated Beta records, linked reports and what to check before reuse. Search by feature, record or PR number. A missing match means the directory has no lead. Inspect the authorized venue before building anything.
 
 ## Timed checks
 

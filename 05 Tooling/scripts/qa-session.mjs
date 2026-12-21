@@ -22,6 +22,8 @@ const forms = {
   result: "pr record assertion outcome note",
   watch: "record assertion deadline",
   finish: "record assertion",
+  pause: "record assertion next note",
+  resume: "record assertion",
   handoff: "record assertion stop",
   status: "",
   brief: "record",
@@ -91,6 +93,7 @@ const scopeKey = (context, record, assertion) =>
 function summarize(events, now) {
   const [start] = events;
   const results = new Map(),
+    pauses = new Map(),
     watches = new Map(),
     fixtures = new Map(),
     decisions = new Map();
@@ -99,6 +102,8 @@ function summarize(events, now) {
     if (e.op === "use") context = e;
     if (!context) continue;
     const key = scopeKey(context, e.record, e.assertion);
+    if (e.op === "pause") pauses.set(key, { ...e, context });
+    if (e.op === "resume") pauses.delete(key);
     if (e.op === "fixture")
       fixtures.set(scopeKey(context, e.record, e.capability), {
         hint: [e.record, e.capability].join("/"),
@@ -138,6 +143,7 @@ function summarize(events, now) {
     context,
     closed: events.at(-1)?.op === "close",
     fixtures: [...fixtures.values()],
+    pauses: [...pauses.values()],
     decisions: [...decisions.values()],
     watches: [...watches.values()]
       .sort((a, b) => Date.parse(a.deadline) - Date.parse(b.deadline))
@@ -165,8 +171,18 @@ export function run(args, root = vault, now = Date.now()) {
       .filter((name) => /^[a-z0-9][a-z0-9_.-]{0,63}\.jsonl$/i.test(name))
       .map((name) => {
         const runId = name.slice(0, -6);
-        const { start, closed, watches } = run([runId, "status"], root, now);
-        return { runId, ...start, closed, pending: watches.length };
+        const { start, closed, watches, pauses } = run(
+          [runId, "status"],
+          root,
+          now
+        );
+        return {
+          runId,
+          ...start,
+          closed,
+          pending: watches.length,
+          paused: pauses.length,
+        };
       });
   }
   if (!id || id === "--help")
@@ -207,6 +223,7 @@ export function run(args, root = vault, now = Date.now()) {
       fixtures: state.fixtures.filter((f) => f.hint.startsWith(record + "/")),
       results: state.results.filter(match),
       decisions: state.decisions.filter(match),
+      pauses: state.pauses.filter(match),
       watches: state.watches.filter(match),
     };
   }
@@ -239,6 +256,16 @@ export function run(args, root = vault, now = Date.now()) {
       "This handoff supports Beta only."
     );
   const key = (w) => scopeKey(w.context, w.record, w.assertion);
+  if (op === "pause" || op === "resume") {
+    const current = scopeKey(state.context, e.record, e.assertion);
+    const paused = state.pauses.some((p) => key(p) === current);
+    check(
+      op === "pause" ? !paused : paused,
+      paused
+        ? "Already paused in this context."
+        : "No matching pause in this context."
+    );
+  }
   if (op === "finish") {
     const current = scopeKey(state.context, e.record, e.assertion);
     const pending = state.watches.find((w) => key(w) === current);
@@ -250,7 +277,7 @@ export function run(args, root = vault, now = Date.now()) {
   }
   if (op === "close")
     check(
-      !state.watches.length,
+      !state.watches.length && !state.pauses.length,
       "Resolve or record outstanding checks before closing."
     );
   if (op === "handoff") {

@@ -2,6 +2,12 @@
 
 Use this vault for Showpass QA work and follow the requested deliverable for every task.
 
+## Manual testing from any laptop
+
+For a live manual check, follow [[05 Tooling/Manual QA sessions#Start every manual check]] even in a new chat. Run the offline startup check once per workspace session, then look up only the relevant feature and venue. The tester handles lookup and recording. With no Node, local history or sibling repositories, start from [[05 Tooling/Manual QA directory]], the handbook and the task. Missing tools block only their dependent steps. Never require old chats, local sessions, imports or a setup questionnaire.
+
+Use relative paths from this vault. Treat personal absolute paths in historical notes as examples. Keep browser work visible and require explicit browser authorization for this task. Carry forward verified methods and record references only. Recheck current scope, live state and user decisions. Never use stored permission, cookies or credentials from a prior run.
+
 ## Stay True To The Request
 
 Use [[00 Start Here/QA Operating Workflow#From request to evidence|the QA workflow]] to choose the deliverable. [[00 Start Here/Showpass QA City#Route short QA prompts|Route every Showpass QA request]] to an owner and a separate reviewer. Honor named skills. Apply the existing review stages and report unavailable reviews as pending. For research or proposals, give reviewers the original request and the evidence so they can test assumptions and find conflicting evidence, missing dependencies or plausible failures. State what the findings change.
@@ -92,8 +98,8 @@ For QA work, read [[00 Start Here/World-Class Software Quality Standard]]. It ow
 
 ### Source Of Truth
 
-- Backend behavior, schemas, permissions, and validation: `/Users/christianvaldez/Documents/Showpass/repos/web-app`
-- Visible entry points, controls, and client behavior: `/Users/christianvaldez/Documents/Showpass/repos/showpass-frontend`
+- Backend behavior, schemas, permissions, and validation: `../web-app`
+- Visible entry points, controls, and client behavior: `../showpass-frontend`
 - Playwright planning, implementation and review start in the sibling checkout. Read [its agent instructions](../showpass-playwright/AGENTS.md) and [team workflow](../showpass-playwright/docs/agent-workflows/playwright-team.md) first, including when the request starts in this vault. Carry the current work item to the repo and follow the requested scope.
 
 Trace the backend first for behavior. Use frontend evidence for how people reach it. Separate source findings, live observations, saved results, and test outcomes.

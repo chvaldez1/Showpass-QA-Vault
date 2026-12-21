@@ -21,6 +21,8 @@ Choose the [[06 Prompts/Interactive Browser Release Testing#Choose the testing m
 >
 > **Finish** — [what changed, restored or retained, open checks and why]
 
+For interrupted or reusable work, keep one short **Resume** line in this note. Include the environment, role, safe record reference, last verified state, next visible check and remaining cleanup. Update it after a handoff and remove the pending instruction once resolved. Follow [[05 Tooling/Manual QA sessions#Finish the run]] for reusable lessons. Omit private answers, signatures, claim links, credentials and machine paths.
+
 Repeat the TC line with its own stable anchor for each distinct assertion. Use the exact anchor in the session index, such as `#tc-01`. A named, timestamped observation can prove a routine text value. Embed the decisive capture for visual assertions and failures. Preserve a fresh readback for mutations. Skip screenshots of incidental navigation. Include the required bug draft and numbered steps for confirmed bugs. The remaining sections are the full template.
 
 ## Overview
