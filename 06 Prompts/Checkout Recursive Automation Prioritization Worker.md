@@ -84,7 +84,7 @@ Output notes:
 Source repos:
 - Backend source of truth: [[01 Repositories/Backend - web-app]] - /Users/christianvaldez/Documents/Showpass/repos/web-app
 - Frontend user paths: [[01 Repositories/Frontend - showpass-frontend]] - /Users/christianvaldez/Documents/Showpass/repos/showpass-frontend
-- Playwright automation: [[01 Repositories/QA Automation - showpass-playwright]] - /Users/christianvaldez/Documents/Showpass/repos/showpass-playwright
+- Playwright automation: [[01 Repositories/QA Automation - showpass-test-automation]] - ../showpass-test-automation/playwright
 
 Loop efficiently until the ranking is defensible or the user stops. This worker is planning-only: it decides what should be automated next among P0/highest-risk checkout paths and prepares reviewer-ready automation planning packets, but it does not implement tests, edit source repos, or ask for source-write authorization.
 

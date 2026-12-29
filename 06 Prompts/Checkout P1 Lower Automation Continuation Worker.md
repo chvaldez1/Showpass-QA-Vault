@@ -41,7 +41,7 @@ Read first on every loop:
 Source repos:
 - Backend: [[01 Repositories/Backend - web-app]] - /Users/christianvaldez/Documents/Showpass/repos/web-app
 - Frontend: [[01 Repositories/Frontend - showpass-frontend]] - /Users/christianvaldez/Documents/Showpass/repos/showpass-frontend
-- Playwright: [[01 Repositories/QA Automation - showpass-playwright]] - /Users/christianvaldez/Documents/Showpass/repos/showpass-playwright
+- Playwright: [[01 Repositories/QA Automation - showpass-test-automation]] - ../showpass-test-automation/playwright
 - Vault: /Users/christianvaldez/Documents/Showpass/repos/Showpass QA Vault
 
 Operating mode:

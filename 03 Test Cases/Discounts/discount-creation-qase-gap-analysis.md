@@ -298,7 +298,7 @@ EmployeePermissionSet: ManageEventsOnly, ManageEventsAndTransactions
 
 ## Sources Reviewed and Remaining Execution Gates
 
-Applied [[06 Prompts/Showpass QA Test Case Generator]], [[00 Start Here/World-Class Software Quality Standard]], [[00 Start Here/Showpass QA Handbook/00 Index]], [[00 Start Here/Showpass QA Handbook/Playbooks/06 Discounts and Ticket Credits]], [[05 Tooling/Qase Test Case Writing Rules]], [[05 Tooling/qasectl]], and the three [[01 Repositories/Backend - web-app|backend]], [[01 Repositories/Frontend - showpass-frontend|frontend]], [[01 Repositories/QA Automation - showpass-playwright|automation]] notes.
+Applied [[06 Prompts/Showpass QA Test Case Generator]], [[00 Start Here/World-Class Software Quality Standard]], [[00 Start Here/Showpass QA Handbook/00 Index]], [[00 Start Here/Showpass QA Handbook/Playbooks/06 Discounts and Ticket Credits]], [[05 Tooling/Qase Test Case Writing Rules]], [[05 Tooling/qasectl]], and the three [[01 Repositories/Backend - web-app|backend]], [[01 Repositories/Frontend - showpass-frontend|frontend]], [[01 Repositories/QA Automation - showpass-test-automation|automation]] notes.
 
 | Source | Relevant contract |
 | --- | --- |

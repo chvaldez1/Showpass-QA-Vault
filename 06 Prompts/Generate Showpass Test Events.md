@@ -23,7 +23,7 @@ Leave Event artwork for the user. Save and verify the rest of the requested Draf
 
 Default to **beta**, or demo when requested. **Never access production without explicit authorization for the specific action**, including opening pages, authentication, API reads or database queries. Use the production exports already supplied locally; they do not authorize new production access.
 
-Apply [[00 Start Here/World-Class Software Quality Standard]], [[06 Prompts/Interactive Browser Release Testing]] and [[06 Prompts/Example - Browser Testing]]. Use [[01 Repositories/Backend - web-app]] for missing behavior facts and [[01 Repositories/QA Automation - showpass-playwright]] only when relevant. Reuse source facts already established; do not repeat a broad source review for every Event.
+Apply [[00 Start Here/World-Class Software Quality Standard]], [[06 Prompts/Interactive Browser Release Testing]] and [[06 Prompts/Example - Browser Testing]]. Use [[01 Repositories/Backend - web-app]] for missing behavior facts and [[01 Repositories/QA Automation - showpass-test-automation]] only when relevant. Reuse source facts already established; do not repeat a broad source review for every Event.
 
 ## Separate local scripting work
 

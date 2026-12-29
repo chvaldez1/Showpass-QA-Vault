@@ -1,6 +1,8 @@
-# QA Automation - showpass-playwright
+# QA Automation - showpass-test-automation
 
-Start in the sibling `showpass-playwright` checkout. Read [AGENTS.md](../../showpass-playwright/AGENTS.md) and the [Playwright agent team workflow](../../showpass-playwright/docs/agent-workflows/playwright-team.md). They own automation routing, implementation, exact-patch review, and focused verification. From City, use [[00 Start Here/Showpass QA City#Playwright handoffs|Playwright handoffs]] to open that checkout with the same work item.
+Start at the [showpass-test-automation repository root](../../showpass-test-automation/). Read [AGENTS.md](../../showpass-test-automation/AGENTS.md) and the [team workflow](../../showpass-test-automation/docs/agent-workflows/team.md) for task ownership and review. Shared [test data](../../showpass-test-automation/test-data/) lives at the repository root.
+
+For Playwright work, open [playwright/](../../showpass-test-automation/playwright/) and follow the [Playwright author and reviewer checks](../../showpass-test-automation/playwright/docs/agent-workflows/playwright-team.md). Find specs in [playwright/tests/](../../showpass-test-automation/playwright/tests/), page objects in [playwright/pages/](../../showpass-test-automation/playwright/pages/), and checkout helpers in [playwright/lib/checkout/](../../showpass-test-automation/playwright/lib/checkout/). See [[00 Start Here/Showpass QA City#Playwright handoffs|Playwright handoffs]] for the City workflow.
 
 Use [[00 Start Here/World-Class Software Quality Standard]] as the canonical quality policy. Repository workflow documents are implementation references and upstream evidence; they are not separate local standards.
 
@@ -34,7 +36,7 @@ The Organizer Tester created and verified these five records in **Beta** on Dece
 
 ### Playwright reference values
 
-The five events follow the existing `ta-event-for-system-gateway-payment-intent-2` fixture for Event **651367**. In `checkoutEventReferences`, each exact slug is the key. All five entries use `parentEventId: null` and `termsRequired: true`. [Checkout references](../../showpass-playwright/test-data/events/references/checkout-references.ts)
+The five events follow the existing `ta-event-for-system-gateway-payment-intent-2` fixture for Event **651367**. In `checkoutEventReferences`, each exact slug is the key. All five entries use `parentEventId: null` and `termsRequired: true`. [Checkout references](../../showpass-test-automation/test-data/events/references/checkout-references.ts)
 
 | Event ID | `venue` constant | Venue ID | Public GA seller inventory ID | `payment.gateway` for the matching purchase |
 | ---: | --- | ---: | ---: | --- |
@@ -44,16 +46,18 @@ The five events follow the existing `ta-event-for-system-gateway-payment-intent-
 | 651373 | `TEST_VENUES.SYSTEM_GATEWAY_CHARGE_API` | 1432 | 1632068 | `paymentGateways.stripeSystemChargeApi` |
 | 651374 | `TEST_VENUES.STRIPE_CONNECT` | 2187 | 1632071 | `paymentGateways.stripeConnect` |
 
-The source purchase selects public General Admission Ticket Type **1631842** with `quantity: 1`. The new card cases use the owning Event ID and its **Public General Admission ID**. The seller inventory IDs for those same tickets were verified through the Beta Event API and supply `baseInventoryId` for Web Box Office and Electron. [Checkout references](../../showpass-playwright/test-data/events/references/checkout-references.ts) · [Ticket Type reference](../../showpass-playwright/shared/types/events.ts) · [Box Office checkout](../../showpass-playwright/flows/checkout-journey-v2/box-office-checkout.ts)
+The source purchase selects public General Admission Ticket Type **1631842** with `quantity: 1`. The new card cases use the owning Event ID and its **Public General Admission ID**. The seller inventory IDs for those same tickets were verified through the Beta Event API and supply `baseInventoryId` for Web Box Office and Electron. [Checkout references](../../showpass-test-automation/test-data/events/references/checkout-references.ts) · [Ticket Type reference](../../showpass-test-automation/shared/types/events.ts) · [Box Office checkout](../../showpass-test-automation/playwright/lib/checkout/journeys/box-office-checkout.ts)
 
-The Beta Event API returned these per-channel card projections for one **CAD $60.00** public General Admission ticket. The existing System Gateway Payment Intent fixture served as the control for Web and Web Box Office totals. The checkout paid-order checks are **Not run**. [Payment purchases](../../showpass-playwright/test-data/checkout/payment-purchases.ts) · [Venue constants](../../showpass-playwright/shared/constants/test-venues.ts) · [Gateway constants](../../showpass-playwright/test-data/payments/gateways.ts)
+The Beta Event API returned these per-channel card projections for one **CAD $60.00** public General Admission ticket. The existing System Gateway Payment Intent fixture served as the control for Web and Web Box Office totals. The checkout paid-order checks are **Not run**. [Payment purchases](../../showpass-test-automation/test-data/checkout/payment-purchases.ts) · [Venue constants](../../showpass-test-automation/test-data/organizations/test-venues.ts) · [Gateway constants](../../showpass-test-automation/test-data/payments/gateways.ts)
 
 | Event IDs | Web and Widget Service Fees / total | Web Box Office fees and taxes / total | Electron fees and taxes / total |
 | --- | --- | --- | --- |
 | 651370, 651371, 651372, 651374 | $3.19 / $63.19 | $3.19 / $63.19 | $3.19 / $63.19 |
 | 651373 | $3.38 / $66.38, including a separate $3.00 Facility Fee | $3.26 / $63.26 | $5.32 / $65.32 |
 
-The five standard card cases under `tests/core/checkout/payments/processors` and the five matching Electron single-day card cases use these shared purchase inputs. TypeScript, scoped ESLint and Prettier checks, and fixture mapping checks passed. Playwright discovery retained **385 processor registrations** and **26 Electron registrations** against the local baseline. [Processor purchase inputs](../../showpass-playwright/test-data/checkout/processor-event-purchases.ts) · [Electron checkout config](../../showpass-playwright/tests/desktop/checkout/events/electron-single-day-events-config.ts)
+The [core processor tests](../../showpass-test-automation/playwright/tests/core/checkout/payments/processors/) and [Electron processor tests](../../showpass-test-automation/playwright/tests/desktop/checkout/payments/processors/) use [shared payment purchases](../../showpass-test-automation/test-data/checkout/payment-purchases.ts) for these five card cases.
+
+At the original fixture check, TypeScript, scoped ESLint and Prettier checks, and fixture mapping checks passed. Playwright discovery retained **385 processor registrations** and **26 Electron registrations** against the local baseline.
 
 ### Verified setup values
 
@@ -72,9 +76,9 @@ The five standard card cases under `tests/core/checkout/payments/processors` and
 
 ## Upstream Workflow References
 
-- [Agent workflow index](../../showpass-playwright/docs/agent-workflows/README.md#choose-the-procedure) for the current test writing, update, and review procedures.
-- [Manual QA principles](../../showpass-playwright/docs/playwright-handbook/planning/manual-qa.md) and the [QA test case generator](../../showpass-playwright/docs/agent-workflows/workflows/showpass-qa-test-case-generator.md) for manual case guidance.
-- [Dashboard tests follow the menu](../../showpass-playwright/docs/playwright-handbook/foundations/project-structure.md#dashboard-tests-follow-the-menu) for visible navigation and owning-screen placement.
+- [Agent workflow index](../../showpass-test-automation/docs/agent-workflows/README.md#choose-the-procedure) for the current test writing, update, and review procedures.
+- [Manual QA principles](../../showpass-test-automation/docs/qa/planning/manual-qa.md) and the [QA test case generator](../../showpass-test-automation/docs/agent-workflows/workflows/showpass-qa-test-case-generator.md) for manual case guidance.
+- [Dashboard tests follow the menu](../../showpass-test-automation/playwright/docs/handbook/foundations/project-structure.md#dashboard-tests-follow-the-menu) for visible navigation and owning-screen placement.
 
 The generator's [[06 Prompts/Showpass QA Test Case Generator#Source Context|tuning reference]] records the PR #458 revision reviewed. Prefer its relevant efficiency and browser-evidence practices without importing browser-guide exceptions that conflict with the vault's canonical standard or standalone Qase fields.
 

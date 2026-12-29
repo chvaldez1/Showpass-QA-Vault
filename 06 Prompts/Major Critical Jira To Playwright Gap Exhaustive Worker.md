@@ -5,7 +5,7 @@ Keep the worker’s gap findings at planning scope. Use the [[06 Prompts/Showpas
 Use this prompt in a fresh session when you want to mine the exported Major/Critical Jira history and identify the highest-value Playwright automation gaps.
 
 Related notes:
-- [[01 Repositories/QA Automation - showpass-playwright]]
+- [[01 Repositories/QA Automation - showpass-test-automation]]
 - [[01 Repositories/Backend - web-app]]
 - [[01 Repositories/Frontend - showpass-frontend]]
 - [[02 Feature QA/Checkout/Checkout Automation Mission Control]]
@@ -23,7 +23,7 @@ Main inputs:
 - Jira CSV export: /Users/christianvaldez/Documents/Showpass/repos/Showpass QA Vault/assets/csv/major-critical.csv
 - Parsed full JSON: /Users/christianvaldez/Documents/Showpass/repos/Showpass QA Vault/assets/json/major-critical.breakdown.json
 - Parsed summary JSON: /Users/christianvaldez/Documents/Showpass/repos/Showpass QA Vault/assets/json/major-critical.summary.json
-- Playwright repo note: [[01 Repositories/QA Automation - showpass-playwright]]
+- Playwright repo note: [[01 Repositories/QA Automation - showpass-test-automation]]
 - Playwright repo path: /Users/christianvaldez/Documents/Showpass/repos/showpass-playwright
 
 Reference repos:

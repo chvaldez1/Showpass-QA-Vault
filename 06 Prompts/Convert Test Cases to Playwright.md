@@ -4,7 +4,7 @@ Start in the sibling [Playwright checkout](../../showpass-playwright/AGENTS.md) 
 
 ## Workflow Selection Guide
 
-Pass the selected behavior and its evidence to the Automation Lead. Use the existing candidate note or repo handoff for the work item. Link its result back to the candidate when requested. Preserve its ID, manual fallback, and unresolved backend or device checks. [[01 Repositories/QA Automation - showpass-playwright]] · [[04 Automation/00 Index]]
+Pass the selected behavior and its evidence to the Automation Lead. Use the existing candidate note or repo handoff for the work item. Link its result back to the candidate when requested. Preserve its ID, manual fallback, and unresolved backend or device checks. [[01 Repositories/QA Automation - showpass-test-automation]] · [[04 Automation/00 Index]]
 
 ```text
 Start with AGENTS.md and docs/agent-workflows/playwright-team.md in showpass-playwright.

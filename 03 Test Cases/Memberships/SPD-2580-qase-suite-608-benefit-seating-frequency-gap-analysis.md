@@ -1139,7 +1139,7 @@ No question blocks the approved Qase implementation. The final readback confirms
 - [[00 Start Here/World-Class Software Quality Standard]]
 - [[01 Repositories/Backend - web-app]]
 - [[01 Repositories/Frontend - showpass-frontend]]
-- [[01 Repositories/QA Automation - showpass-playwright]]
+- [[01 Repositories/QA Automation - showpass-test-automation]]
 - [[06 Prompts/Showpass QA Test Case Generator]]
 - [[05 Tooling/Qase Test Case Writing Rules]]
 - [[05 Tooling/qasectl]]

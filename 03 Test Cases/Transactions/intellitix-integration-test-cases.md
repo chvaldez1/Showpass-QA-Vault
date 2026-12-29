@@ -88,7 +88,7 @@ We are testing whether customers can purchase or transfer mapped tickets and aut
 - [[05 Tooling/Qase Test Case Writing Rules]]
 - [[01 Repositories/Backend - web-app]]
 - [[01 Repositories/Frontend - showpass-frontend]]
-- [[01 Repositories/QA Automation - showpass-playwright]]
+- [[01 Repositories/QA Automation - showpass-test-automation]]
 - [SPW-20234](https://showpass.atlassian.net/browse/SPW-20234)
 - [SPW-20293](https://showpass.atlassian.net/browse/SPW-20293)
 

@@ -30,7 +30,7 @@ Use [[00 Start Here/Showpass QA Handbook/00 Index|Showpass QA Master Handbook]] 
 
 - [[01 Repositories/Backend - web-app|Backend - web-app]]
 - [[01 Repositories/Frontend - showpass-frontend|Frontend - showpass-frontend]]
-- [[01 Repositories/QA Automation - showpass-playwright|QA Automation - showpass-playwright]]
+- [[01 Repositories/QA Automation - showpass-test-automation|QA Automation - showpass-test-automation]]
 - [[02 Feature QA/00 Index|Feature QA]]
 - [[03 Test Cases/Test Cases by Feature|Test Cases and connected feature journeys]]
 - [[04 Automation/00 Index|Automation]]

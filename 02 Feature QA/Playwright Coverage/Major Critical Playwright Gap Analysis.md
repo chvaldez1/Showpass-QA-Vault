@@ -4,7 +4,7 @@ Related notes:
 - [[06 Prompts/Major Critical Jira To Playwright Gap Exhaustive Worker]]
 - [[02 Feature QA/Playwright Coverage/Major Critical Playwright Gap Worker State.json]]
 - [[04 Automation/Major Critical Playwright Automation Candidates]]
-- [[01 Repositories/QA Automation - showpass-playwright]]
+- [[01 Repositories/QA Automation - showpass-test-automation]]
 - [[01 Repositories/Backend - web-app]]
 - [[01 Repositories/Frontend - showpass-frontend]]
 

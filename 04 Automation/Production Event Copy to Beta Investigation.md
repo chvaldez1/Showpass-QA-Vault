@@ -451,7 +451,7 @@ These are reusable patterns, not an existing production-to-beta copier. Keep the
 
 **Recommended next implementation scope:** a settings-only exporter for one selected single-day Event and a beta API creator that lists all copied/replaced/blocked settings. Add a developer-run beta importer only for named settings that permitted APIs cannot reproduce. An exact-copy claim remains blocked until those settings and actual environment differences are resolved.
 
-Related guidance: [[00 Start Here/World-Class Software Quality Standard]], [[00 Start Here/Showpass QA Handbook/12 Venue Client and Scenario Setup]], [[01 Repositories/Backend - web-app]], and [[01 Repositories/QA Automation - showpass-playwright]].
+Related guidance: [[00 Start Here/World-Class Software Quality Standard]], [[00 Start Here/Showpass QA Handbook/12 Venue Client and Scenario Setup]], [[01 Repositories/Backend - web-app]], and [[01 Repositories/QA Automation - showpass-test-automation]].
 
 ## Repeatable beta demo generation
 

@@ -17,7 +17,7 @@ Focus on the highest-risk checkout paths where money, order state, inventory, co
 Primary source paths:
 - Backend: [[01 Repositories/Backend - web-app]] - `/Users/christianvaldez/Documents/Showpass/repos/web-app`
 - Frontend: [[01 Repositories/Frontend - showpass-frontend]] - `/Users/christianvaldez/Documents/Showpass/repos/showpass-frontend`
-- Playwright: [[01 Repositories/QA Automation - showpass-playwright]] - `/Users/christianvaldez/Documents/Showpass/repos/showpass-playwright`
+- Playwright: [[01 Repositories/QA Automation - showpass-test-automation]] - `../showpass-test-automation/playwright`
 - Vault: `/Users/christianvaldez/Documents/Showpass/repos/Showpass QA Vault`
 
 ## Exploration Passes
@@ -1283,7 +1283,7 @@ Add explicit Dashboard/API report-level proof for `Pay What You Can Enabled` and
 
 ## Existing Playwright Cases
 
-Fill this during exploration after a read-only inspection of [[01 Repositories/QA Automation - showpass-playwright]].
+Fill this during exploration after a read-only inspection of [[01 Repositories/QA Automation - showpass-test-automation]].
 
 | Spec File | Test / Scenario | Coverage Area | Money Movement Assertion | Fixture / Factory Used | Gap or Follow-up |
 | --- | --- | --- | --- | --- | --- |

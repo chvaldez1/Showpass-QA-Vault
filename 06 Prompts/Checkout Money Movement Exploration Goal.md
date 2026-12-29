@@ -30,7 +30,7 @@ Backend is the source of truth. Start from [[01 Repositories/Backend - web-app]]
 Use frontend behavior as the user-path reference. Start from [[01 Repositories/Frontend - showpass-frontend]]:
 - /Users/christianvaldez/Documents/Showpass/repos/showpass-frontend
 
-Use Playwright as the automation reference. Start from [[01 Repositories/QA Automation - showpass-playwright]]:
+Use Playwright as the automation reference. Start from [[01 Repositories/QA Automation - showpass-test-automation]]:
 - /Users/christianvaldez/Documents/Showpass/repos/showpass-playwright
 
 Use this vault for findings only:
