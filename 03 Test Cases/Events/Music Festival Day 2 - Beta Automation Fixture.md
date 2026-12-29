@@ -19,6 +19,7 @@ On December 16, the Dashboard showed Day 2 as **Live** and **Public**. The Organ
 - [TC-03 Publish Day 2 with Hidden visibility](#tc-03-publish-day-2-with-hidden-visibility)
 - [TC-04 Recreate and verify the two Day 2 upgrades](#tc-04-recreate-and-verify-the-two-day-2-upgrades)
 - [TC-05 Recreate and verify the Day 2 Soundcheck upsell](#tc-05-recreate-and-verify-the-day-2-soundcheck-upsell)
+- [TC-06 Check Soundcheck in public checkout with one Day 2 GA](#tc-06-check-soundcheck-in-public-checkout-with-one-day-2-ga)
 
 ## Setup and review
 
@@ -87,9 +88,59 @@ On December 16, the Dashboard showed Day 2 as **Live** and **Public**. The Organ
 
    **Actual — Passed** · The editor reopened with the correct two ticket IDs and **Match source quantity** checked. [Day 2 Upsells](https://beta.showpass.com/manage/events/music-festival-day-2/upgrade-paths/?tab=upsell)
 
+## TC-06 Check Soundcheck in public checkout with one Day 2 GA
+
+**December 28, 2026 · Quick QA.** Signed-in Organizer Dashboard and public checkout in the visible Codex in-app browser on Beta. Event `651321`, **Music Festival Day 2**, in **Organization For System Gateway Payment Intent**. Beta build unknown. The independent QA Lead approved the plan to read the settings, add one General Admission to an empty test selection, and stop at Add-ons with the ticket still in the cart.
+
+1. Open the [Day 2 Upsells tab](https://beta.showpass.com/manage/events/music-festival-day-2/upgrade-paths/?tab=upsell) and inspect both saved rows and their **Edit** dialogs without saving. Open the [Day 2 Tickets page](https://beta.showpass.com/manage/events/music-festival-day-2/ticket-types/) and inspect **Edit ticket type Soundcheck Add-on (QA)**.
+
+   **Expected** · General Admission `1631767` and GA+ Priority Entry `1631768` both point to Soundcheck Add-on (QA) `1631770` on Day 2. The Soundcheck ticket is **Sellers only**.
+
+   **Actual — Passed.** Day 2 showed **Live**. Both source and target IDs matched. **Match source quantity** was on for GA and off for GA+. Tickets showed **Sellers only**, CAD 25.00, 40 remaining, and a purchase maximum of four. The ticket had no custom sale-start or sale-end override. The editor showed the event default sale end as July 18, 2035 at 10:30 p.m. EDT.
+
+2. Open the [public Day 2 event](https://beta.showpass.com/music-festival-day-2/) in a signed-in Beta test session with an empty cart. Select **BUY TICKETS**. Verify all quantities are zero and **Checkout** is disabled. Increase **General Admission** to one and select **Checkout 1**. Stop at **Add-ons**.
+
+   **Expected** · **Add-ons → Complete your experience** offers **Soundcheck Add-on (QA)** alongside any other available add-ons.
+
+   **Actual — Failed.** At approximately 17:45 UTC, **Add-ons** loaded with three merchandise items and event recommendations. The cart showed one item and a CAD 69.00 subtotal, matching the selected Day 2 GA. **Complete your experience** and **Soundcheck Add-on (QA)** were absent from the loaded page. The decisive screenshot is in the Codex browser activity for the run.
+
+**Diagnosis.** The GA source, destination and quantity setting matched the saved path. **Sellers only** is supported for a qualified ticket upsell. The client loads ticket offers separately from merchandise. The visible run establishes the missing card without exposing the offer response. Check `ticket_upsell_options` for target `1631770` in the basket's `upsell-options` response, or in the basket response if Beta serves inline offers. A request error points to the lookup. A successful response without the target calls for checking the server's payment Venue flag decision, path loading and eligibility. If the response contains `1631770`, check the client’s payment Venue flag decision and card display. If deferred offers are active and the request never starts, check the same flag decision and the step’s request trigger. Source anchors are `web-app` `1d8585af41`, `apps/tickets/api/user_based/ticket_upsells.py` and `apps/tickets/services/item_upgrades/ticket_upsell_eligibility.py`, and `showpass-frontend` `c7511258f8`, `packages/core/src/app-contexts/public/shared/checkout/hooks/useCheckoutTicketUpsells.ts`.
+
+**Finish.** The browser was left at **Add-ons** with one General Admission reservation and its timer running, as requested. The Dashboard settings were read only and no order or payment was submitted. GA+ checkout was outside this run.
+
+**Day 1 comparison.** The requester reports that Soundcheck appears on [Music Festival Day 1](https://beta.showpass.com/music-festival-day-1/) and is also **Sellers only**. The [earlier Day 1 checkout run](<Afterglow Pop Festival - Beta Automation Fixture.md#TC-06 Add Soundcheck in checkout and clear the test basket>) independently recorded one GA unlocking the Day 1 Soundcheck ticket `1631764`, with the same **Sellers only** visibility, **Match source quantity** on, and Venue `1547`. The current report strengthens the comparison against a general visibility or Venue-wide checkout problem. Day 1 and Day 2 use separate ticket and path records. A fresh paired offer-response comparison was not run.
+
+**December 28 response diagnostic, first attempt.** The requester approved isolated Playwright and signed in through Cloudflare Access. The Day 1 guest event check timed out before the ticket picker and created no cart. Day 2 saved one General Admission `1631767` for payment Venue `1547` (HTTP 201) and returned `ticket_upsell_quantity_limits: {"1631770": 0}`. It marked offers as deferred and stopped at the guest **Log in** step, so the empty inline offer list was expected and no separate `upsell-options` response was captured. The zero maximum was calculated by the server. The basket response caps the qualifying-ticket allowance by remaining inventory, so zero can come from the allowance or from stock. The test context closed before any add-on selection, Review or payment. The disposable one-GA reservation was left to its normal expiry.
+
+**December 28 paired response check · Passed for isolating the cause.** Around 18:01 UTC, isolated Playwright used the same Beta Access login in two fresh guest contexts. Each context selected one event-specific General Admission from an empty ticket picker, proceeded through **Continue as guest** with reserved test contact details, and stopped at **Add-ons**. Both carts saved in payment Venue `1547`. Only cart and offer fields were recorded.
+
+| Check | Day 1 | Day 2 |
+| --- | --- | --- |
+| GA ticket and quantity in POST and PUT | `1631761` × 1 | `1631767` × 1 |
+| Soundcheck qualifying allowance in GET `upsell-options` | `1631764`: 1 | `1631770`: 1 |
+| Soundcheck purchasable quantity in POST and PUT | `1631764`: 1 | `1631770`: 0 |
+| HTTP 200 `upsell-options` response | Soundcheck `1631764` and Pit Access `1632355`, both available | Empty ordinary and booking offer lists |
+| Visible Add-ons | **Complete your experience** with Soundcheck and Pit Access | Soundcheck and **Complete your experience** absent |
+
+**Why the card is missing.** The offer endpoint returned one qualifying unit for the Day 2 GA. The basket response caps that same allowance by effective inventory, so its zero maximum shows that the inventory calculation allowed zero units to be sold. The offer list excludes targets with no effective inventory. This explains the empty response and missing card even though the Tickets page showed 40 remaining. The exact stock input behind the discrepancy was outside the captured responses. The stock calculation uses ticket-level inventory and can also account for event capacity, reservations, or distributed inventory. See `web-app` `1d8585af41`, `ticket_upsells.py` lines 403–414 and `ticket_upsell_eligibility.py` lines 280–294 and 1206–1255.
+
+**Paired run finish.** Both test checkouts stopped at **Add-ons** without adding an add-on or submitting payment. The isolated browser contexts were closed and their GA reservations left to the normal expiry timer. Earlier diagnostic reservations may have overlapped with the comparison. The freshly saved, temporary Beta-only Cloudflare Access file was removed after the check.
+
+### BUG-01 — Day 2 Soundcheck upsell missing for General Admission
+
+**Draft only**
+
+**Title** · fix (checkout) | Show the configured Day 2 Soundcheck add-on for General Admission
+
+**GIVEN** Music Festival Day 2 in Beta has a saved Upsell from **General Admission** to **Soundcheck Add-on (QA)**. The add-on is **Sellers only** and shows 40 remaining in the Dashboard.
+
+**WHEN** I open the [public Day 2 event](https://beta.showpass.com/music-festival-day-2/), select **BUY TICKETS**, choose one **General Admission** from an empty cart, and select **Checkout 1**.
+
+**THEN** Checkout opens **Add-ons** and shows merchandise and suggested events, but **Soundcheck Add-on (QA)** is missing. Checkout should offer Soundcheck under **Complete your experience** so the buyer can add it to their GA ticket.
+
 ## Copy-ready continuation handoff
 
-> Use Showpass Beta Venue `1547` and Unlisted **Music Festival Day 2**, Event `651321`, slug `music-festival-day-2`. Verified December 2, 2026. The six Day 2 ticket IDs are General Admission `1631767`, GA+ Priority Entry `1631768`, VIP Soundcheck `1631769`, Soundcheck Add-on `1631770`, Group Admission `1631771`, and Daytime Entry `1631772`. Both GA and GA+ replace to VIP. GA unlocks the Sellers-only Soundcheck Add-on at one per qualifying ticket. Bruno Mars appears as a fictional sample headliner. Checkout, payment, scanning and automation were not run.
+> Use Showpass Beta Venue `1547` and **Music Festival Day 2**, Event `651321`, slug `music-festival-day-2`. The December 2, 2026 fixture build showed **Unlisted** at publication. The six Day 2 ticket IDs are General Admission `1631767`, GA+ Priority Entry `1631768`, VIP Soundcheck `1631769`, Soundcheck Add-on `1631770`, Group Admission `1631771`, and Daytime Entry `1631772`. Both GA and GA+ replace to VIP. GA is configured to unlock the Sellers-only Soundcheck Add-on at one per qualifying ticket. Bruno Mars appears as a fictional sample headliner in the original build. That build ended at Dashboard configuration. The December 28 buyer check reached Add-ons and found Soundcheck missing. [TC-06](#tc-06-check-soundcheck-in-public-checkout-with-one-day-2-ga)
 >
 > For the first separately authorized automation check, start in an empty disposable Beta basket and open the direct Day 2 link. Select one GA. In **Add-ons → Complete your experience**, add one Soundcheck Add-on and confirm Review shows one GA and one Soundcheck. Stop before payment, then remove the tested lines and verify the basket is empty. Use separate original-ticket baskets for each VIP replacement. [Direct Event link](https://beta.showpass.com/music-festival-day-2/) · [Tickets](https://beta.showpass.com/manage/events/music-festival-day-2/ticket-types/) · [Upgrades](https://beta.showpass.com/manage/events/music-festival-day-2/upgrade-paths/?tab=upgrade) · [Upsells](https://beta.showpass.com/manage/events/music-festival-day-2/upgrade-paths/?tab=upsell)
 
@@ -102,4 +153,5 @@ On December 16, the Dashboard showed Day 2 as **Live** and **Public**. The Organ
 | [TC-03 Publish Day 2 with Hidden visibility](#tc-03-publish-day-2-with-hidden-visibility) | Passed | Published using Publish now and verified Unlisted/Hidden in the Dashboard. |
 | [TC-04 Recreate and verify the two Day 2 upgrades](#tc-04-recreate-and-verify-the-two-day-2-upgrades) | Passed | Two same-Day 2 VIP replacements reopened with exact IDs and titles. |
 | [TC-05 Recreate and verify the Day 2 Soundcheck upsell](#tc-05-recreate-and-verify-the-day-2-soundcheck-upsell) | Passed | Same-Day 2 GA-to-Soundcheck relationship and quantity matching reopened. |
-| Checkout, payment, scanning and automation | Not run | The assignment ended at saved Dashboard configuration. |
+| [TC-06 Check Soundcheck in public checkout with one Day 2 GA](#tc-06-check-soundcheck-in-public-checkout-with-one-day-2-ga) | Failed | December 28 checkout opened Add-ons with one GA but omitted Soundcheck. [BUG-01 draft](#bug-01--day-2-soundcheck-upsell-missing-for-general-admission) |
+| Payment, scanning and automation | Not run | The fixture build ended at Dashboard configuration. The December 28 checkout check stopped at Add-ons. |

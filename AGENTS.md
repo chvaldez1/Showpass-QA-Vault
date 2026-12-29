@@ -21,6 +21,7 @@ Start with the [[02 Feature QA/Domain/Showpass Product Domain|domain index]], th
 | Request | What to deliver |
 | --- | --- |
 | “Give me the run lines,” “what should I use?” | Give commands or advice in chat. Project scaffolding, installs, project file edits, and server startup require an explicit request to do that work. |
+| “Give me a query” | Give the simplest correct [read-only SQL lookup](#sql-lookups) in chat. Use the known IDs, select only the fields that answer the question, and say what to look for. Drafting a query does not authorize running it. |
 | “De slop this,” “how do I test this?” with QA steps | Use the [de-slop skill](.agents/skills/deslop-jira-pr/SKILL.md). Give a walkthrough in chat with the route from the relevant homepage on web or **Explore** on mobile, the exact record or how to find or set it up, and what to expect after each action. |
 | “Review our workflow,” “check this plan” | Inspect the relevant sources and report findings. Apply changes only when asked. |
 | “Fix AGENTS.md and give me setup commands” | Edit the named file and give the setup commands in chat. |
@@ -103,6 +104,12 @@ For QA work, read [[00 Start Here/World-Class Software Quality Standard]]. It ow
 - Playwright planning, implementation and review start in the sibling checkout. Read [its agent instructions](../showpass-playwright/AGENTS.md) and [team workflow](../showpass-playwright/docs/agent-workflows/playwright-team.md) first, including when the request starts in this vault. Carry the current work item to the repo and follow the requested scope.
 
 Trace the backend first for behavior. Use frontend evidence for how people reach it. Separate source findings, live observations, saved results, and test outcomes.
+
+### SQL lookups
+
+Prefer one short `SELECT` against the record that stores the answer. Add joins, CTEs, or calculations only when needed for a correct answer. For example, read the fees saved on a basket line first. Investigate pricing rules separately if the results warrant it or the user asks.
+
+When the user supplies rows, answer from those rows first. Check that the failing ID is present. If it is missing, explain what the filters could have excluded and give the smallest useful follow-up within the authorized scope.
 
 ### Coverage Review And Implementation
 
