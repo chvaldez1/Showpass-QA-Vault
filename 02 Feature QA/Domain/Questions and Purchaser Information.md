@@ -10,6 +10,7 @@ aliases: [Custom Questions, Guest Information, Per-Ticket Questions, Post-Purcha
 ## QA checks
 
 Verify what the Event collects, which Ticket Types the question applies to, which collect information per ticket, and whether Box Office enforcement and post-purchase collection apply. Use distinguishable answers for two guests and a separate purchaser identity. In a mixed cart check that an order question is answered once in its applicable scope, that each required guest answers for the right Event/Ticket Type, and that excluded ticket types have no prompt. Leave exactly one required answer blank to check the configured validation point. On a seated journey verify labels and answer ownership survive Back and any supported seat or quantity change, then verify saved answers on the permitted order view. For a Package compare child-only and parent collection using the existing setup. Keep guest information, ticket delivery contact and transfer recipient identity distinct.
+- For post-payment questions, check the required pre-payment acknowledgement separately and match the later answer to its Will Call row.
 
 ## Where the rule lives
 
@@ -27,6 +28,10 @@ Verify what the Event collects, which Ticket Types the question applies to, whic
 - **Mixed cart with multiple forms — conditional.** Prove which groups require separate answers, which order-scoped answers apply across groups, and whether a repeated field name is event-local. Two visible forms alone cannot prove the stored participant or Event is correct. Source assertions cover visibility and matching. Published case status and current execution need separate reads.
 - **Historical Beta evidence.** A signed-in QA upgrade showed two distinct guest sections and retained an extra original GA ticket after updating two items to VIP. Refresh proved it was in the cart. The run stopped before any answers or payment were submitted. Use the recorded failure to check saved basket quantities independently of the displayed item count. [[03 Test Cases/Checkout/upgrade-per-ticket-info-2026-11-12]]
 - **Coverage candidates.** Start with [[03 Test Cases/Custom Questions/custom-questions-qase-gap-analysis]] and [[03 Test Cases/Group Sales and Transfers/spw-21449-required-ticket-transfer-question-test-cases]]. For safe setup and exact saved result see the [[00 Start Here/Showpass QA Handbook/Playbooks/19 Forms Communication Websites and Integrations|forms walkthrough]].
+
+## Collecting answers after payment
+
+**Documented.** With **Collect information after payment**, the buyer can receive a purchase success message before answering applicable questions. A required checkbox marked **Require acknowledgement before payment** stays in checkout. On a disposable order, distinguish the pre-payment acknowledgement, the paid order, the post-payment answers and the matching Will Call rows. [Help Centre guide](https://help.showpass.com/hc/en-us/articles/45986772273687-Organizer-guide-Collect-custom-questions-after-payment)
 
 ## Source evidence
 

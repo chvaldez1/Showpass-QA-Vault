@@ -19,7 +19,7 @@ type PageProps = { searchParams: Promise<Query> };
 
 export default function PlaywrightPage(props: PageProps) {
   return <>
-    <PageHeader title="Playwright" testId="playwright-page" description="Start or resume an automation item in the showpass-playwright checkout." />
+    <PageHeader title="Playwright" testId="playwright-page" description="Start or resume an automation item in showpass-test-automation/playwright." />
     <Suspense fallback={<p role="status">Loading repository handoffs…</p>}><RepositoryHandoffs {...props} /></Suspense>
   </>;
 }
@@ -30,11 +30,12 @@ async function RepositoryHandoffs({ searchParams }: PageProps) {
   }
   const { item, run, build } = await searchParams;
   let root: string;
+  let guide: string;
   let items: Awaited<ReturnType<typeof listHandoffs>>;
   let selected: string | undefined;
   let source = "";
   try {
-    root = await playwrightCheckout();
+    ({ root, guide } = await playwrightCheckout());
     items = await listHandoffs(root);
     if (item) selected = await readHandoff(root, item);
     else if (run) {
@@ -54,7 +55,7 @@ async function RepositoryHandoffs({ searchParams }: PageProps) {
           <h2 className="text-lg font-semibold wrap-anywhere">{item}</h2>
           <p className="text-xs text-muted-foreground wrap-anywhere">{handoffPath(item)}</p>
           <div className="flex flex-wrap gap-2">
-            <ButtonLink data-testid="playwright-open-codex" href={repoChatUrl(root, item)} prefetch={false}>Open in Codex</ButtonLink>
+            <ButtonLink data-testid="playwright-open-codex" href={repoChatUrl(root, guide, item)} prefetch={false}>Open in Codex</ButtonLink>
             <a data-testid="playwright-refresh" className="self-center text-sm underline" href={`?item=${encodeURIComponent(item)}`}>Reload handoff</a>
             <ButtonLink href="/playwright" variant="outline">New handoff</ButtonLink>
           </div>
@@ -62,7 +63,7 @@ async function RepositoryHandoffs({ searchParams }: PageProps) {
         </> : <>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold">New handoff</h2>
-            {!run && <ButtonLink data-testid="playwright-open-repo" href={repoChatUrl(root)} prefetch={false} variant="outline">Open repo in Codex</ButtonLink>}
+            {!run && <ButtonLink data-testid="playwright-open-repo" href={repoChatUrl(root, guide)} prefetch={false} variant="outline">Open repo in Codex</ButtonLink>}
           </div>
           <PlaywrightIntake key={run ? `${run}-${build ?? ""}` : "new"} source={source} />
         </>}

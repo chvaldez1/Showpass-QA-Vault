@@ -10,6 +10,7 @@ aliases: [Cart, Basket, Paid order, Payment Intent, Box Office checkout]
 ## QA checks
 
 The existing Event, purchasable items and applicable Venue configuration come first. Selection creates or updates a Ticket Basket. A completed purchase links it to a new invoice and financial lines and initiates issuance and delivery. Start with the exact guest, Customer or Box Office entry and confirm the enabled gateway and allowed payment fixture. Use an eligible control journey. Verify the final amount, one paid order, exact issued items and the order visible to the correct person. Test pending, decline, cancellation, retry and expiry only where the client or gateway supports them. During pending, preserve the first attempt and observe the approved status until it resolves. Confirm that retry never creates an extra charge, invoice or entitlement. Stop at Review when payment is out of scope.
+- When an expired basket loses an item, match the recovery order and reported recovered amount to the remaining line.
 
 ## Identity and channels
 
@@ -31,6 +32,10 @@ The existing Event, purchasable items and applicable Venue configuration come fi
 **Observed previously.** A Beta browser check exercised public dialog transitions and recorded accessible-name failures. Payment and embedded isolation were outside the evidence available for that run. Use the exact result rows to distinguish a confirmed UI outcome from purchase readiness. [[03 Test Cases/Event Discovery/Beta discovery and checkout dialogs - 2026-12-06#Results]]
 
 For checkout totals and participant checks, use [[02 Feature QA/Domain/Pricing and Promotions]] and [[02 Feature QA/Domain/Questions and Purchaser Information]]. Use [[00 Start Here/Showpass QA Handbook/14 Checkout and Post-Purchase Coverage]] for completion milestones and [[03 Test Cases/Checkout/Checkout Money Movement Test Drafts]] for candidate scenarios. Check the selected product's published cases and current execution before claiming coverage.
+
+## Recovering a basket with changed stock
+
+**Documented.** A recovery link rebuilds the available portion of an expired basket. If one of two Ticket Types sells out, check the remaining line and the amount collected on the replacement order. The original basket value and the recovered amount answer different questions on the Organizer’s Abandoned carts page. [Help Centre guide](https://help.showpass.com/hc/en-us/articles/44546823236887-Organizer-guide-Abandoned-carts)
 
 ## Source evidence
 

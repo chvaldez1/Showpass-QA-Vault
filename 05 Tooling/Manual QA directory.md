@@ -31,6 +31,17 @@ Use the matching handbook playbook and the short check below. These apply even w
 | hold expiry waitlist expired | 17 | Record a deadline with its offset. Verify the buyer message and released seller inventory separately. |
 | template bulk jobs generation | 18 | Record each output ID. Reopen each result and check that a failed item prevents a misleading overall success. |
 | form questions answers attendee | 19 | Compare an original basket line with a newly added line. Keep attendee identity and collection timing fixed. |
+| integrations mailchimp marketing website email consent | 19 | Check which Organization, customer and destination the setting applies to. Verify the saved setting first, then check delivery or subscription separately. |
+| discount promo coupon offer ticket credit redemption | 06 | Apply the offer to an eligible item and reopen the resulting order. Compare the discount and remaining uses with the starting balance. |
+| money credit gift card balance redemption | 07 | Record the original card balance. Buy one eligible item and compare the order payment and remaining balance. |
+| refund void exchange replacement | 08 | Start each action from a separate eligible order. Follow the selected ticket, money returned or credit issued, and inventory after completion. |
+| affirm installment payment plan saved card | 09 | Identify who collects the payment. After confirmation, reopen the order and check the issued ticket before retrying. |
+| product variant stock pickup merchandise | 10 | Buy a specific size or variant and check that its stock and pickup record match the order. |
+| terminal pos kiosk reader | 14 | From Web Box Office, follow the terminal attempt to the original basket and final order. Hardware behavior needs the supported device. |
+| delivery check-in admission scan transfer resale resell recipient | 15 | Follow the individual ticket from its original order to its current holder. Check admission on the exact ticket and keep the original order reference. |
+| reporting reports export earnings payout settlement reconciliation | 16 | Follow one sale or adjustment into the correct report and settlement period. Record the order reference and Payout ID. |
+
+For screens such as Talent, Branding, Websites and Customer Network, use the [[01 Repositories/Frontend - showpass-frontend#Product feature coverage inventory|web feature inventory]] to locate the owning note. For a whole-app pass, start with [[05 Tooling/Manual QA sessions#Plan a pass across the web app|the web app walkthrough]].
 
 ## Maintaining this directory
 

@@ -21,6 +21,18 @@ Native access additionally checks Manage Financials, a supported system gateway,
 
 Sources: [charity validation called by event serializer](</Users/christianvaldez/Documents/Showpass/repos/web-app/apps/tickets/api/venue_based/serializers/events.py>), [native eligibility](</Users/christianvaldez/Documents/Showpass/repos/showpass-frontend/packages/core/src/app-contexts/dashboard/features/events/donations/utils/event-donations-utils.ts>), [donation fields](</Users/christianvaldez/Documents/Showpass/repos/showpass-frontend/packages/core/src/app-contexts/dashboard/features/events/donations/utils/event-donations-form-fields.ts>).
 
+## Follow a donation from checkout to Finance
+
+An Organizer chooses a charity and suggests an amount. The buyer decides how much to give. Finance needs to distinguish money collected for the charity from the Organizer’s ticket proceeds. [Organizer setup](https://help.showpass.com/hc/en-us/articles/360040023673) · [Buyer donation choices](https://help.showpass.com/hc/en-us/articles/360043062454)
+
+**Example.** Use an eligible Canadian-dollar Event with one $30 ticket, a $5 suggested donation and no fees or taxes in this fixture. Reopen **Charitable Donations** and confirm the intended charity. In public checkout, replace the suggested amount with $8. Review should show $38. On a separate clean basket, remove the donation and confirm that the ticket remains available for $30.
+
+For the completed $38 purchase, match the buyer’s receipt to one issued admission and an $8 donation for the intended charity. A second admission or an $8 increase in ordinary Organizer ticket proceeds would both be wrong. For native donations, the payout process groups eligible donation lines by charity. Its separate donation payout record carries the donation total and zero paid to the Organizer on those lines. Match the original donation line to that record when due. A generated record alone does not establish that the charity’s bank received the funds.
+
+**If the ticket is refunded.** Open the refund preview for the same $38 order. With this setup, a full refund of the eligible ticket should show $30. The $8 donation stays on the original order. Once only the donation remains, staff should have no further refund option for it. The backend examples in `apps/financials/tests/services/refunds/test_refund_options.py` cover the mixed order and the donation-only remainder.
+
+**Source notes.** Backend `ee602aa231cb`, `apps/financials/services/payout_service/donation/donations_selector.py:11` selects due native donations. `donation_payout_service.py:26` checks the payout amounts. Frontend `19ae62e87b5b`, `useDonationsAddon.ts:117` resolves the charity from an eligible basket Event and `DonationsInput.web.tsx:53` presents the amount choices. **Not run.**
+
 ## Existing Qase coverage
 
 | Case | Current Qase suite | Local handling |

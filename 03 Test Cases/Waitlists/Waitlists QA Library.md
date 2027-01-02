@@ -62,6 +62,14 @@ A request, allocation or offer and final completed order are separate states. In
 
 Prepare a known request, exact quantity, applicable payment path and controlled inventory. Match the request to the final order and separately verify expiry, failed eligibility or stock return only for the requested branch.
 
+## When a resale ticket fills the request
+
+Use one waitlist request for one GA place, one seller with two eligible tickets and no competing listings. The seller lists only A and keeps B. The allocation connects the seller’s resale-ticket row to the subscriber’s basket. Depending on the payment setup, Showpass can attempt payment or hold the basket and send the subscriber a purchase link. For the hold path, open the subscriber’s offer and verify its Event, Ticket Type and quantity. At this point the seller can still be waiting to be paid.
+
+Follow the subscriber’s completed payment to the new order and usable ticket. Then change actors and reopen the seller’s original order. A must finish as resold, B remains usable, and the resale refund must match A’s saved amount and destination. A refund failure can leave a valid ticket in the subscriber’s account while the seller still needs recovery. Give Finance the original sale, subscriber purchase and seller refund references when reconciling settlement. On a separate failed allocation, verify the request and resale inventory return to their expected states before a later subscriber can use the place.
+
+**Source-traced, Not run.** In `web-app` at `ee602aa231cb`, `PurchaseWaitlistSubscriberBasedOnResalesService.execute` checks the assigned basket and resale rows before purchase, can force a hold for a gateway change, and releases allocations for a failed scheduled purchase. Seller refund processing follows the paid basket in `BasketResaleRefundFinalizationService.finalize`. [[00 Start Here/Showpass QA Handbook/Playbooks/15 Delivery Check-In Transfers and Resale#Trace one seller ticket through a second purchase|Resale payments, seller recovery and Organizer settlement]]
+
 ## Connected features
 
 - [[03 Test Cases/Events/04 Operations/04 Waitlists]]

@@ -141,7 +141,7 @@ export async function readScenarioKnowledge(vault: string, subject = "", build?:
   const technique = purpose === "draft"
     ? ["02 Early Risk Review and Test Design.md", "### Use risk combinations instead of every permutation"]
     : ["04 Manual and Exploratory Testing.md", "### Investigate one unexpected result"];
-  const [handbookGuidance, journeys, matches, selected, buildStandard, domainChecks] = await Promise.all([
+  const [handbookGuidance, journeys, matches, selected, buildStandard, domainChecks, testProof] = await Promise.all([
     build ? readSection(vault, handbook, "### Start with the setup and follow the records")
       : readSection(vault, `${handbookFolder}/${technique[0]}`, technique[1]),
     build ? readSection(vault, libraryIndex, "## Connected feature journeys") : "",
@@ -152,6 +152,7 @@ export async function readScenarioKnowledge(vault: string, subject = "", build?:
     })),
     build ? readSection(vault, handbook, "### Build standard for /manage/") : "",
     readDomainChecks(vault, subject),
+    build ? "" : readSection(vault, "00 Start Here/World-Class Software Quality Standard.md", "### Proof required for every test"),
   ]);
   const notes = new Map(matches.map(({ path, text }) => [path, text]));
   for (const { path, text } of selected) if (text) notes.set(path, text);
@@ -163,6 +164,7 @@ export async function readScenarioKnowledge(vault: string, subject = "", build?:
   const techniqueReference = build ? `${handbook}#Start with the setup and follow the records`
     : `${handbookFolder}/${technique[0]}#${technique[1].replace(/^#+ /, "")}`;
   const guidance = [
+    testProof,
     handbookGuidance && `${techniqueReference}\n${handbookGuidance}`,
     buildStandard,
     ...domainGuidance,

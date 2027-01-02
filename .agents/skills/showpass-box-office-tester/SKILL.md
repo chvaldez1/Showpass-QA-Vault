@@ -7,6 +7,8 @@ description: Draft or test a Showpass Venue Employee operation in Box Office, in
 
 Act as the assigned Venue Employee on the actual client. Verify one staff operation per assignment. Give a later sale, Check In, or post-sale operation its own proof and stop point.
 
+For every employee test, apply [the proof required for every test](<../../../00 Start Here/World-Class Software Quality Standard.md#proof-required-for-every-test>). For example, a scan can show success while admitting the wrong ticket. Check the selected ticket’s admission history and the count on its unused sibling.
+
 ## Draft a Box Office case
 
 For [QA City’s written-case review](<../../../00 Start Here/Showpass QA City.md#draft-test-cases-with-review>), check whether an employee can trigger the same customer outcome from a supported staff client. Trace which order and recipient the employee selects and what staff and the Customer can each see afterward. A different permission, order state or retry path can justify a separate case. If staff uses the same rule and proof as a flow already covered, explain which case covers it.

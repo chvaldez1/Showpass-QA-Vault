@@ -36,6 +36,8 @@ If a promise or policy is unknown, name it precisely and resolve it before claim
 
 ### Start with the setup and follow the records
 
+Model the [[02 Feature QA/Domain/Showpass Product Domain#From Organizer setup to Organizer payout|Organizer-to-payout lifecycle]] before choosing fixtures. Carry one Organizer’s item through sale, Customer receipt and issuance. Branch into the relevant refund, void, exchange or transfer, then identify the affected records and how the Organizer gets paid.
+
 1. **Plan from either end.** For an Organizer build, start with what the Event promises and what staff will need to exercise. For a test of an existing action, work back from the required result to the records, saved settings and people needed to reach it. Reuse findings from [[03 Test Cases/Test Cases by Feature#Connected feature journeys|connected feature journeys]].
 2. **Make the interactions observable.** Pick compatible details that could change a real result. A Package can link separate Event occurrences with different guest answers, limited stock, a scoped discount and a Customer buying for other Attendees. Give each choice a purpose. Choose an untouched item, different account or independent order when a similar record could make the wrong result look right.
 3. **Carry the same records across roles.** Record the Venue, existing IDs, saved values, intended user and client at each handoff. Name what the next action creates. The Builder reopens the configured records and hands them off before the Guest, Customer or Box Office Tester acts.

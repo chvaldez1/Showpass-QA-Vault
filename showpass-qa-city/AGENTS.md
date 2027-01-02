@@ -32,7 +32,7 @@ Run these from `showpass-qa-city` using the pnpm version pinned in `package.json
 
 ## Playwright automation
 
-Use the sibling [Playwright agent team](../../showpass-playwright/docs/agent-workflows/playwright-team.md) for automation assignments. City prepares the work item and opens its checkout. Maintain the roles, skills, and automation procedure in that repository. See [Playwright automation](README.md#playwright-automation) for local configuration.
+Use the sibling [Playwright agent team](../../showpass-test-automation/playwright/docs/agent-workflows/playwright-team.md) for automation assignments. City prepares the work item and opens its checkout. Maintain the roles, skills, and automation procedure in that repository. See [Playwright automation](README.md#playwright-automation) for local configuration.
 
 ## Frontend work
 

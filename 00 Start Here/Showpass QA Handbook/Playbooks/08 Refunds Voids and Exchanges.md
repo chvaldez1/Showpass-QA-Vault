@@ -39,6 +39,20 @@ Apply [[00 Start Here/World-Class Software Quality Standard#Service-Fee Revenue 
 
 Preview is not authorization forever: test stale preview after an allowed state change separately. Use independent orders for checked-in, cutoff, shipping, delayed barcode, or provider-pending states.
 
+### How one refunded ticket reaches the Organizer’s settlement
+
+Use a Showpass-processed card sale for two ordinary, unscanned GA tickets on distinct invoice lines A and B. In this example each ticket costs $40, with zero fees, taxes, discounts or credits, and the Organization receives the full $80 from these lines before any refund. Give the employee the permitted **Base refund** type. Use the original payment destination and an ordinary refund that marks the selected ticket refunded. Keep the original transaction reference, each Invoice Item ID and the two issued ticket identities. [Refund choices and destinations](https://help.showpass.com/hc/en-us/articles/42608093612695-Refunds-and-voids)
+
+| Handoff | Integration assertion | End-to-end observation |
+| --- | --- | --- |
+| Sale → refund | The completed refund creates a refund Invoice and a signed refund Invoice Item whose `sale_invoice_item_id` identifies line A. The original $80 sale remains traceable. The original tender receives one $40 reversal. Line B has no refund. | In **Operations → Transactions**, find the original reference, refund A and reopen the original and adjustment records after processing. Compare the refund reference and amount with the payment outcome. |
+| Refund → admission | A has refunded status. B retains its paid admission. For inventory, check the affected Ticket Type after its refresh using the fixture’s restock policy. | Staff select the correct Event at **Operations → Check-in**. A must be refused, B must admit its holder once, and only B gains an admission. A successful refund notification alone cannot prove either result. |
+| Refund → payout | For this fixture the signed contributions are +$80 from the sale and −$40 from the refund. The remaining contribution is $40. If the sale settled first, retain its original settlement link and trace the refund line into its own eligible period. | Under **Finance → Payouts → View Detail**, record the Payout ID. Generate the **Settlement Report** for that invoice in **Insights → Reports** and locate the contributing lines. In a later-period refund, compare both payout IDs. Other transactions in the batch can change the total deposit. |
+
+For a fee-bearing order, derive the amount from the original line, the selected refund type and destination. **Base refund** retains applicable Organizer and Showpass service fees. **Full refund (Showpass fees invoiced)** can return those fees to the Customer and charge them back to the Organizer. Keep the Customer amount, Organizer settlement contribution and retained Showpass fees as three separate assertions. For a positive Square Terminal refund, the callback can complete the financial and ticket changes after submission. Repeated callback delivery should leave a single completed refund.
+
+**Source and status.** Reviewed at `web-app` revision `ee602aa231cb`. In `apps/financials/payments/refunders/base.py`, refund execution separates payment reversal, issued-item status and refund Invoice creation. `apps/financials/tests/fees/test_tax_on_custom_fee_refunds.py` contains amount and payout assertions for Base and fee-inclusive variants. The worked scenario is **Not run**.
+
 ## 2. Void another order
 | Step Action | Data | Expected Result |
 | --- | --- | --- |
@@ -48,6 +62,20 @@ Preview is not authorization forever: test stale preview after an allowed state 
 | Reopen Customer items and Check In validity. | Voided and control items | Intended admission removed; control unchanged. |
 | Open Inventory and financial details. | Original sale/void record | Expected capacity/ownership and financial result. |
 | Inspect payment evidence if money return is promised by this action. | Original reference | Return proven independently; validity change alone is not cash Refund. |
+
+### How a paid ticket void changes admission and quantity
+
+Use a fresh ordinary card order with two $40, unscanned, single-use tickets A and B on **one** quantity-two invoice line. Assume zero fees, taxes or credits, ordinary Showpass settlement, simple GA inventory, and no Package, protection, external barcodes or resale mapping. This fixture exercises the **Transactions** invoice void. A void entered through Check-in has its own history path.
+
+| Handoff | Integration assertion | End-to-end observation |
+| --- | --- | --- |
+| Selected item → completed void | The employee selects A only. After the queued job completes, A is voided. B remains paid. The shared source line and the original invoice remain partially affected because B is still valid. A standalone void Invoice Item links to the original sale line, has quantity −1, zero final amount and zero amount payable to the Organizer. | In **Operations → Transactions**, open the original order and choose **Void**. Expand **Show tickets/members** and verify A’s identity before confirming. Reopen the order and the void record after completion. Compare both issued tickets, the affected quantity and the adjustment amount. |
+| Void → inventory and entry | After the inventory refresh, this GA setup has one additional sellable place. The retained ticket still consumes one place. Retrying the same selection cannot add a second place or another effective void. | Refresh availability for the same Ticket Type. At **Operations → Check-in**, A must be refused and B can be admitted once. Record the status of each and B’s admission history. |
+| Void → payout | The original $80 card payment remains captured. The ordinary void adds a $0 payout adjustment and returns no money to the card. The contribution from the original sale plus this void remains $80. Check both amount and quantity: a report showing one fewer valid ticket can still show the full sale proceeds. | Compare the original payment and the zero-dollar void under **Transactions**, then match the original sale to its Payout ID and Settlement Report. If the sale settled previously, verify the standalone void created no refund deduction in a later eligible batch. |
+
+Run a full-order void on a separate order to check header status. With all ordinary issued items voided, the original invoice can be marked fully voided. Refusing A does not establish that the whole order was voided. A system resale mapping can expose inventory under another Ticket Type, and a Package void can reach descendants. Check the actual inventory configuration before reusing the GA expectation.
+
+**Source and status.** Reviewed at `web-app` revision `ee602aa231cb`. `apps/financials/services/invoice/async_execution.py` resolves the selected records again in `InvoiceVoidExecutionService._void_once`. In `apps/financials/payments/voiders.py`, `create_void_invoice_items` links a zero-value row to the sale, `record_void` writes the standalone void invoice and `void_original_invoice` derives line and invoice status from the remaining tickets. `TicketItemVoider.mark_tickets_as_voided` schedules inventory refresh after commit. The worked scenario is **Not run**.
 
 ## 3. Exchange another order
 | Step Action | Data | Expected Result |

@@ -54,11 +54,11 @@ Add a folder when there is a case, coverage note or run for it. The index can po
 
 Code-only scaffolding is not given a test-case folder unless it exposes independent user behavior. Current exclusions include `caching`, `example-dashboard`, `key-value-params`, `layouts`, `navigation`, `realtime`, `route-placeholders`, `temp-files`, and `tracking-tokens`.
 
-Inventory last aligned with the frontend repository on 2026-07-28.
+Feature directory names were last checked against frontend revision `19ae62e87b5b`.
 
 ## Product feature coverage inventory
 
-This inventory accounts for all **127 directories** in the four frontend feature trees listed above at `5867dd39dcde`. Shared behavior appears once with its applicable surfaces. The vault links are where to look for cases, a worked path, or a recorded gap. They do not imply that every platform or behavior is covered or that a test ran. Read the [[01 Repositories/Backend - web-app|backend]] at the relevant rule and follow [[05 Tooling/qasectl|qasectl]] for the current saved case when proposing coverage.
+This inventory accounts for all **130 directories** in the four frontend feature trees listed above at `19ae62e87b5b`. Shared behavior appears once with its applicable surfaces. The vault links are where to look for cases, a worked path, or a recorded gap. They do not imply that every platform or behavior is covered or that a test ran. Read the [[01 Repositories/Backend - web-app|backend]] at the relevant rule and follow [[05 Tooling/qasectl|qasectl]] for the current saved case when proposing coverage.
 
 | Frontend directories | Surfaces | Test library entry or scope |
 | --- | --- | --- |
@@ -81,6 +81,7 @@ This inventory accounts for all **127 directories** in the four frontend feature
 | `memberships`, `membership-detail` | Dashboard, Public, Shared | [[03 Test Cases/Memberships/membership-benefit-seating-permissions-test-cases]] |
 | `monetization` | Dashboard | [[03 Test Cases/Monetization/manage-dashboard-test-case]] |
 | `my-settings`, `account` | Dashboard, Account | [[03 Test Cases/Customer Accounts/Customer Accounts QA Library]] |
+| `incidents` | Dashboard | [[03 Test Cases/Operations/Operations QA Library#Incidents in the Organizer Dashboard]] |
 | `operations` | Dashboard | [[03 Test Cases/Operations/Operations QA Library]] |
 | `organization`, `venues`, `venue`, `org-profile` | Dashboard, Public, Shared | [[03 Test Cases/Venues/Venues QA Library]] |
 | `packages` | Dashboard, Shared | [[03 Test Cases/Packages/Packages QA Library]] |
@@ -101,6 +102,7 @@ This inventory accounts for all **127 directories** in the four frontend feature
 | `workflow-definitions`, `workflows` | Dashboard, Shared | [[03 Test Cases/Workflows/Workflows QA Library]] |
 | `ad-placements`, `analytics` | Public, Shared | [[03 Test Cases/Advertising/Advertising QA Library]] |
 | `basket` | Public, Account, Shared | [[03 Test Cases/Basket/Basket QA Library]] |
+| `favorite-events`, `event-favorites` | Public, Account, Shared | [[03 Test Cases/Event Discovery/Beta discovery and checkout dialogs - 2026-12-06]]. Check the heart control on a listing and the signed-in buyer’s Saved Events. |
 | `calendar`, `discovery`, `detail-pages` | Public | [[03 Test Cases/Event Discovery/Event Discovery Test Cases]] |
 | `checkout`, `invoice-staging`, `payments` | Public, Shared | [[03 Test Cases/Checkout/Checkout Money Movement Test Drafts]]. Invoice staging is part of purchase preparation. Follow only its observable payment and order outcomes. |
 | `claims` | Public | [[03 Test Cases/Ticket Claims/Ticket Claims QA Library]] |

@@ -12,6 +12,16 @@ Embedded and modal Widget entry points hand selected items to checkout. A Widget
 
 Use a controlled host page, the intended launch mode and known Event. Record configuration, selected item, checkout outcome and the actual return URL or resulting reservation as applicable.
 
+## From a partner’s Event List to the buyer’s receipt
+
+A partner website supplies the Organization and display options. The current Event List loads Showpass Events for that Organization and opens checkout for the selected Event inside its iframe. **View event** opens the public Event in a new tab. The external website, selected Event, Showpass basket, payment attempt and resulting order are distinct records or contexts. An Event card loading proves discovery only. The Help Centre describes the SDK and widgets as supported integrations. The behavior below follows the local Event List implementation. [Technical capabilities overview](https://help.showpass.com/hc/en-us/articles/33216307546775)
+
+**Worked journey.** Use a controlled partner page for Organization A with one eligible on-sale Event and a separately identifiable Organizer B Event as a scope control. Record A’s Event ID, ticket price for the Widget channel, embed mode, locale and eventual transaction reference. Begin with an empty basket. Choose **Buy tickets**, select one ticket, continue to **Review** and confirm the right Event, price and quantity. With a supported redirect-payment fixture, complete the payment and return to the same Showpass list iframe. The iframe should recover that purchase and show its receipt. If post-payment answers are required, complete them before checking **Return to events**. For a signed-in buyer, reopen **My Orders** and match the receipt’s Event and transaction reference to the Organizer’s Transactions entry. Confirm B’s control Event stays outside A’s list.
+
+**Integration and controls.** Compare list query scope, full Event fetched after selection, basket group, paid invoice and receipt identity. Exercise a pending or canceled payment separately and ensure the return does not create a second sale. Test both SDK-mounted and standalone iframe hosts when the return path matters. If the list restores its cards but shows a different transaction or loses the post-payment answers, report the failed handoff even if the visible host looks unchanged.
+
+**Source evidence.** At `web-app` revision `ee602aa231cb`, `apps/tickets/embedded/views.py:31–38` handles checkout and Event List entry; basket payment and issuance are described in [[02 Feature QA/Domain/Checkout and Payments]]. At `showpass-frontend` revision `19ae62e87b5b`, `packages/core/src/app-contexts/public/features/widget/README.md` documents provider recovery on the direct list URL and receipt return after required answers; `EventListWidgetPage.web.tsx` composes the selected Event purchase dialog. **Worked journey: Not run.**
+
 ## Connected features
 
 - [[03 Test Cases/Widgets/sdk-cloudflare-access-2026-11-15]]

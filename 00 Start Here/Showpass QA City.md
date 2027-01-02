@@ -42,9 +42,9 @@ Select a building on the **City map** to see its open assignments, blockers, and
 
 ## Playwright handoffs
 
-Open **Playwright** in City to prepare a prompt, plan, or branch for the [Playwright repo’s Automation Lead](../../showpass-playwright/docs/agent-workflows/playwright-team.md). Choose **Open repo in Codex** for a direct start. From **Runs** or **Builds**, choose **Prepare Playwright handoff** to bring the selected evidence with you. Review the scope and evidence, save the handoff, then select **Open in Codex**. City and the repo team use the same file. **Reload handoff** shows the latest owner, blocker, review, and run result recorded by the team.
+Open **Playwright** in City to prepare a prompt, plan, or branch for the [Playwright repo’s Automation Lead](../../showpass-test-automation/playwright/docs/agent-workflows/playwright-team.md). Choose **Open repo in Codex** for a direct start. From **Runs** or **Builds**, choose **Prepare Playwright handoff** to bring the selected evidence with you. Review the scope and evidence, save the handoff, then select **Open in Codex**. City and the repo team use the same file. **Reload handoff** shows the latest owner, blocker, review, and run result recorded by the team.
 
-The Playwright checkout owns its [agent definitions](../../showpass-playwright/.codex/agents/), skills and handbook. It routes journey questions to the actual user’s QA Tester, code and fixes to the same SDET, and independent diff review to Playwright Police. The [[06 Prompts/Showpass Release Engineering Handoff#Apply the review layer|shared review policy]] determines when QA Lead signs off. [[showpass-qa-city/README#Playwright automation|Checkout setup and handoffs]]
+The Playwright checkout owns its [agent definitions](../../showpass-test-automation/.codex/agents/), skills and handbook. It routes journey questions to the actual user’s QA Tester, code and fixes to the same SDET, and independent diff review to Playwright Police. The [[06 Prompts/Showpass Release Engineering Handoff#Apply the review layer|shared review policy]] determines when QA Lead signs off. [[showpass-qa-city/README#Playwright automation|Checkout setup and handoffs]]
 
 ## Agents, roles, and skills
 
@@ -123,7 +123,7 @@ For the vault-owned roles below, open the QA Vault as the Codex project and use 
 | [Obsidian Markdown](../.agents/skills/obsidian-markdown/SKILL.md) | Edit vault notes, including wikilinks, properties, and callouts. | [Obsidian Skills](https://github.com/obsidianmd/obsidian-skills/tree/main/skills/obsidian-markdown) |
 | [Playwright CLI](../.agents/skills/playwright-cli/SKILL.md) | Operate Playwright CLI for an authorized browser check. Start automation assignments with the repo team. | [Microsoft Playwright CLI](https://github.com/microsoft/playwright-cli) |
 
-Find reusable vault procedures in [[00 Start Here/QA Operating Workflow|QA Operating Workflow]]. For repository-specific work, start with the [Playwright team workflow](../../showpass-playwright/docs/agent-workflows/playwright-team.md), the [frontend skills](../../showpass-frontend/.agents/skills/), the [backend skills](../../web-app/.agents/skills/), or the [Showpass Skill Marketplace](../../skill-marketplace/skills/README.md).
+Find reusable vault procedures in [[00 Start Here/QA Operating Workflow|QA Operating Workflow]]. For repository-specific work, start with the [Playwright team workflow](../../showpass-test-automation/playwright/docs/agent-workflows/playwright-team.md), the [frontend skills](../../showpass-frontend/.agents/skills/), the [backend skills](../../web-app/.agents/skills/), or the [Showpass Skill Marketplace](../../skill-marketplace/skills/README.md).
 
 City lists **Organizer Tester** and **Organizer Builder** separately. Both can work on the same Dashboard page. “Test Organization contact settings” goes to the Tester. “Configure Organization contact settings for this scenario” goes to the Builder. The Builder can also use the specialized Event or Offering workflows when they fit the assignment. The user's permission and the selected Organization determine which controls either agent can use.
 

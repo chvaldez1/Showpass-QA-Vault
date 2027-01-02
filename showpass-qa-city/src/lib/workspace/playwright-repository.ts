@@ -6,20 +6,25 @@ import { link, lstat, mkdir, open, readdir, realpath, unlink, writeFile } from "
 import { randomUUID } from "node:crypto";
 import { join, resolve } from "node:path";
 import type { z } from "zod";
-import { handoffFolder, handoffInput, itemName, teamGuide } from "./playwright-handoff";
+import { handoffFolder, handoffInput, itemName } from "./playwright-handoff";
 
 const missing = (error: unknown) => (error as NodeJS.ErrnoException)?.code === "ENOENT";
 
 export async function playwrightCheckout() {
-  const configured = process.env.QA_CITY_PLAYWRIGHT_PATH || resolve(process.cwd(), "../..", "showpass-playwright");
+  const configured = process.env.QA_CITY_PLAYWRIGHT_PATH || resolve(process.cwd(), "../..", "showpass-test-automation");
   try {
     const root = await realpath(/* turbopackIgnore: true */ configured);
-    for (const file of ["AGENTS.md", teamGuide]) {
+    const guide = "docs/agent-workflows/playwright-team.md";
+    const nestedGuide = "playwright/" + guide;
+    const isMonorepo = (await lstat(join(root, nestedGuide)).catch((error) => {
+      if (!missing(error)) throw error;
+    }))?.isFile();
+    for (const file of ["AGENTS.md", isMonorepo ? nestedGuide : guide]) {
       if (!(await lstat(/* turbopackIgnore: true */ join(/* turbopackIgnore: true */ root, file))).isFile()) throw new Error();
     }
-    return root;
+    return { root, guide: isMonorepo ? nestedGuide : guide };
   } catch {
-    throw new Error(`Open the showpass-playwright checkout containing ${teamGuide}, or set QA_CITY_PLAYWRIGHT_PATH to that checkout and restart City.`);
+    throw new Error(`Open showpass-test-automation with its playwright/ directory, or set QA_CITY_PLAYWRIGHT_PATH to the repository root and restart City.`);
   }
 }
 
@@ -69,7 +74,7 @@ export async function readHandoff(root: string, item: string) {
 }
 
 export async function createHandoff(input: z.infer<typeof handoffInput>) {
-  const root = await playwrightCheckout();
+  const { root } = await playwrightCheckout();
   const directory = await workDirectory(root, input.item, true);
   const revision = await promisify(execFile)("git", [
     "-C", root, "show", "-s", "--no-show-signature", "--color=never", "--decorate=short", "--format=%H%d", "HEAD",

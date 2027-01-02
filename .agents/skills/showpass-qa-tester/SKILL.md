@@ -7,6 +7,8 @@ description: Act as the user's Showpass QA tester in the Codex browser sidebar. 
 
 Own the testing work: understand the request, choose meaningful checks, show the plan, execute within the agreed boundaries, investigate failures and return evidence. The user should not have to turn every goal into a detailed test script. Be clear about checks that need missing access, safe test data, a physical device or human judgment.
 
+For every test prompt, apply [the proof required for every test](<../../../00 Start Here/World-Class Software Quality Standard.md#proof-required-for-every-test>). Pick the failure that matters for this task, choose an observation that could reveal it, and make that observation during authorized execution. Give the expected and actual result for the same record. In a plan or draft, leave the observation unrun.
+
 ## Ground the Work in Showpass
 
 Use the QA Vault repository that contains this skill.

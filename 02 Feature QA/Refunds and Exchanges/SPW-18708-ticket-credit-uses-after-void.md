@@ -25,6 +25,19 @@ The supplied wording, “Void/return the ticket. Verify the voucher limit increm
 
 **Correction to the earlier framing:** source and Jira corroborate the difference between Void and Refund. They do not confirm a new defect or that credit restoration is required for Dashboard Void. No live order was supplied or tested.
 
+## Follow the void from redemption to Organizer payout
+
+Use the three-use voucher above. Keep the issuing order, each redemption order, the three issued admission tickets and their original Invoice Items distinct. The issuing order sold the right to redeem. The redemption orders record how the customer spent those uses. Voiding two **redeemed tickets** tests a different action from voiding the ticket that originally **issued the voucher**.
+
+| Point to verify | Expected evidence on the standard Dashboard invoice Void path |
+| --- | --- |
+| Original sale and selected tickets | In **Operations → Transactions**, identify the redemption transactions and select the two issued tickets. After the void job finishes, each selected ticket is void and refused at its Event. The third remains active. The purchaser’s original transaction references remain traceable. |
+| Voucher balance | Reopen the Customer’s credits. For the three-used fixture, completed uses stay at three and availability stays at zero. Check the original voucher code separately from admission on the third ticket. |
+| Financial adjustment | The Void Invoice Item links back through `sale_invoice_item`. Its quantity records the affected tickets and its monetary fields, including `final_amount` and `amount_paid`, are zero. Match the signed quantity to the two selected tickets. A negative quantity alone is insufficient evidence of money being returned. |
+| Organizer payout | Identify which issuing or redemption lines were actually settlement-bearing under the fixture’s tender. Preserve those signed amounts. The two standard Void lines contribute $0 in additional payout movement. Confirm there is no unexpected refund to the buyer, reversal of the issuing sale, or second deduction from Organizer proceeds. In **Finance → Payouts**, match the relevant payout invoices to the **Settlement Report**. Before settlement, report the ledger result and leave the payout comparison pending. |
+
+At `web-app` revision `ee602aa231cb`, `apps/financials/payments/voiders.py` (`BaseVoider.create_void_invoice_items`) writes the zero-amount lines and original sale link. The calculation here is for the standard invoice Void path. A refund that restores voucher availability and a reversal of a voucher-issuing ticket require separate fixtures. **Not run.**
+
 ## What was checked
 
 | Check | Result |

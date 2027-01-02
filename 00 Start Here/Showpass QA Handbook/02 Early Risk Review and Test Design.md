@@ -85,6 +85,8 @@ Declare separately: clean success, rejected input, permission denial, cancellati
 
 ### Use risk combinations instead of every permutation
 
+Locate the change in the [[02 Feature QA/Domain/Showpass Product Domain#From Organizer setup to Organizer payout|Organizer-to-payout lifecycle]]. The Organizer creates sellable items, the Customer buys and receives an order, and a refund, void, exchange or transfer can change specific items or money. For a financial change, follow the affected sale or adjustment into the Organizer’s settlement.
+
 When the request is ambiguous, write the competing interpretations and the user outcome that would differ. For example, does a promo apply to the order or a particular Ticket Type? Verify the rule before fixing an expected total. Group inputs with the same effect. Choose a value at the actual quantity or time limit plus a value across it when the boundary matters. Draw the meaningful before/after states for a transfer or exchange and identify a forbidden transition or recovery. When two settings jointly control an outcome, write the few distinct rows of a decision table, including the allowed control and the most consequential denial. Verify affected access, responsiveness or validation only where the person could fail to complete the workflow.
 
 | Trigger | Must-consider combination | Why one ordinary purchase misses it |

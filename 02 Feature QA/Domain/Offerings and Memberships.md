@@ -11,6 +11,8 @@ tags: [qa/domain]
 - For a Package, name its parent Event and Ticket Type, each child Event or Product, required quantities or choices, and delivery mode. Prove the right components were issued and stock moved. With one barcode, select one intended child for Check In and verify that child's saved History. Check guest answers against each issued item that owns them.
 - For a Product, pick two variants with distinct SKUs and stock. Assert the sold variant's stock, price and fulfillment. For a required add-on, distinguish a per-ticket link in the current cart, a flagged paid-order purchase and a Product included in a Package. Verify the linked ticket and that a second ticket's availability and entitlement stay intact.
 - For Membership renewal, verify Group, Level, Member, season and benefit. A paid renewal can advance expiry before its benefits roll over. Check current access and the next season after the scheduled work. Use an independent fixture for an immediate renewal comparison.
+- For an Event-only Product add-on, compare included and excluded Event checkouts with standalone Venue and staff visibility.
+- For season-pass issuance, match each game ticket and allocation to its benefit batch and original or renewal Invoice Item. A playoff hold has its own purchase path.
 
 ## Packages
 
@@ -38,6 +40,22 @@ tags: [qa/domain]
 **Verified from source.** **Account → Memberships → membership detail** mounts its renewal modal when renewals are enabled. The backend locks a renewable `Member`, advances and saves expiry, then runs the applicable renewal executor. Instant renewal applies benefits and related seat or Level changes through the executor. For an active seasonal renewal with the mid-season switch enabled, deferred renewal creates an incomplete rollover linked to the purchased renewal item, due two hours after the recorded current season ends. The rollover task rechecks Member status before applying the new benefits. Use approved scheduling evidence or an observation window agreed for the target. Payment, new expiry, season rollover and usable benefits require separate observations.
 
 **Observed and open.** A July beta Membership benefits run observed regular seat and GA assignment persistence and partial full-table behavior. Sold-seat restrictions and restricted-employee access lacked suitable records/accounts. Use the run to choose fixtures and negative controls. Current rollout, payment and rollover timing, client differences and sold-seat behavior require exact environment evidence. [[03 Test Cases/Memberships/membership-benefit-seating-permissions-beta-release-run-2026-07-26]] · [[03 Test Cases/Memberships/SPD-2461-manage-membership-renewal-entry-points-qase-case]]
+
+## Product channels and checkout add-ons
+
+**Documented.** Selling a Product on the public Organization page, selling it in staff Box Office, and offering it during Event or Membership checkout use separate settings. For an Event-only add-on scoped to one Event, compare that checkout with an excluded Event and both standalone sales channels. Record which Product variant is offered. [Help Centre guide](https://help.showpass.com/hc/en-us/articles/44546793048983-Organizer-guide-Product-availability-and-checkout-add-ons)
+
+## What a season-pass purchase gives the Member
+
+A season pass can sell access to several games in one purchase. The Organizer configures a seasonal Membership Group, a sellable Level and an issue-tickets benefit. The purchase creates the Member. A batch for that benefit issues the individual game tickets. A hold batch can instead offer seats for a future purchase. These paths give the person different things to use at the door. [Season passes with assigned seats](https://help.showpass.com/hc/en-us/articles/39132894840215) · [[01 Repositories/Showpass QA Source Map#Coda product documentation|Coda: Revenue realization]]
+
+| Starting state | What to follow | What the test must distinguish |
+| --- | --- | --- |
+| New Member with two scheduled games | Keep the purchased membership line, Member, Level and season. For each issued ticket, record the benefit batch, Event, Ticket Type and seat when assigned. | In the buyer account, reopen the membership and the two game tickets. At Game A, admit the Game A ticket once. Game B’s ticket must remain unused and admit its holder at Game B. |
+| The same Member renews at a new price | Preserve both the original sale line and the newest renewal line. For the next season’s batch, trace the financial adjustment back to the newest renewal Invoice Item. | A test that checks only Member identity and ticket count can pass while Finance assigns a new season’s revenue to the old sale. Verify Event, season, funding line and allocated amount together. |
+| The Organizer offers playoff seats by hold | Identify the hold batch and held seats separately from the regular-season batch. | The hold gives the Member an opportunity to buy. Verify the hold batch alone creates no game revenue allocation. A completed playoff purchase needs its own order and admission proof. |
+
+**Integration evidence.** At `web-app` revision `ee602aa231cb`, `MemberBatchGenerator._handle_revenue_realization` skips holds, non-realizing Members and batches without allocation records. `MembershipRevenueRealizationService._get_member_purchase_invoice_item` selects the newest renewal line when one exists. The realization service rechecks the funding line after locking it and rejects duplicate realization for the same Event and Ticket Type. A retry should leave the original allocation intact. Compare the report with the amounts in [[02 Feature QA/Domain/Reporting and Connected Services#Reconciling a season pass across two games|the two-game example]].
 
 ## Source evidence
 

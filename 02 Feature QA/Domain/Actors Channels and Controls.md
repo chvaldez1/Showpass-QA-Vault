@@ -11,6 +11,7 @@ tags: [qa/domain]
 - State the starting client, signed-in role, active Organization, exact assigned resource and intended action. Verify employment permission, Venue module, feature flag or switch, and record setting separately. Record any value supplied by a teammate as user-confirmed.
 - Compare equivalent authorized and restricted test accounts against an owned record. Prove allowed work with a fresh read and show the denied action leaves the record unchanged. For a venue-bound workflow, verify the existing target is outside the other test Venue's view. Use source/designated tests for authorization questions outside the assigned UI scope.
 - In Box Office, confirm the Employee can see and sell the exact Ticket Type and use the approved payment method. In Check In, confirm allowed event types or Membership task and saved History. In public checkout, identify guest, signed-in buyer, Member, ticket recipient and any supported embedded surface. Open the correct actor's final record.
+- For a transfer limit, compare inheritance with an Event override. For phone POS seating, record the app, device and flags before choosing an expected result.
 
 ## Actors and their records
 
@@ -34,6 +35,14 @@ tags: [qa/domain]
 | Rollout vs record settings | Order Form and post-purchase question flags are resolved for the transfer Venue. A separate rollout switch controls paid-order required add-ons. Saved states such as Event visibility, Product eligibility, Package barcode mode, and Order Form toggles still need their own values and applicable client. Verify exact flag key, scope, effective value and evidence before using the changed branch. |
 
 **Observed and unknown.** The October Check In beta smoke confirmed real saved admission and pickup for one authenticated session, whose effective permissions were incompletely enumerated. Restricted-role denial, device equivalence, and the feature settings of other Venues remain open. Use the permissions playbook for a controlled baseline, a narrower authorized role, and an independent denied scenario where that outcome matters. [[03 Test Cases/Check In/check-in-beta-new-page-smoke-2026-10-22]] · [[00 Start Here/Showpass QA Handbook/Playbooks/12 Permissions Ownership and Authentication]]
+
+## Transfer settings and phone Box Office seating
+
+**Corroborated.** The two transfer-limit guides agree that Events can inherit the Organization limit. One directs staff to Support for an override. The pinned Event editor exposes **Transfer limit setting** and **Event transfer limit**, and backend `get_transfer_limit` uses an explicit Event limit before the Venue fallback. For an eligible ticket, compare the transfer count under an inherited limit with one under a saved override. Confirm access in the target Dashboard. [Event editor guide](https://help.showpass.com/hc/en-us/articles/44244702478615-Organizer-guide-Setting-ticket-transfer-limits) · [Organization guide](https://help.showpass.com/hc/en-us/articles/44076428706711-Organizer-guide-Setting-ticket-transfer-limits)
+
+**Conflicting.** The POS comparison lists assigned seating on smartphones, while the phone-specific guide excludes it. The pinned mobile `useBestAvailableEnabled` checks both `enable_best_assigned_seating` and `enable_best_available_pos`. That hook alone cannot establish whether staff can open a seat map or complete a sale on a particular phone. Record app version, device and enabled settings before choosing a phone seating case. [POS comparison](https://help.showpass.com/hc/en-us/articles/40674046140183-Organizer-guide-Choosing-Your-POS-Method) · [Mobile POS guide](https://help.showpass.com/hc/en-us/articles/40753349486487-Organizer-guide-Mobile-POS)
+
+Pinned source: `web-app` → `apps/core/models/abstract/fulfillment.py`, `showpass-frontend` → `useEventAdvancedFormFields.ts` and `packages/mobile/src/hooks/dashboard/pos/seating/useBestAvailableEnabled/index.ts`. See [[01 Repositories/Showpass QA Source Map]] for revisions.
 
 ## Source evidence
 

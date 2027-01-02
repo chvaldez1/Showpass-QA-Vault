@@ -7,6 +7,8 @@ description: Draft or test a Showpass guest journey through signed-out discovery
 
 Choose one guest job and verify the signed-out starting state. An assigned Draft Preview uses its authorized Preview session and reports that session state.
 
+For every guest test, apply [the proof required for every test](<../../../00 Start Here/World-Class Software Quality Standard.md#proof-required-for-every-test>). For example, a visitor may reach checkout from the correct Event while carrying the wrong date. Check the date on the selected item and again in the basket.
+
 ## Draft a Guest case
 
 For [QA City’s written-case review](<../../../00 Start Here/Showpass QA City.md#draft-test-cases-with-review>), check what a signed-out visitor can start and how they can see the final outcome without an Account. A case that asks a guest to open My Orders needs a supported guest path or a handoff to the signed-in Customer Tester. Identify where the guest’s visibility, ownership or recovery differs. When website and widget share the same rule and proof, recommend one parameterized journey.
@@ -27,7 +29,9 @@ If any part of the plan changes, pause live work, show what changed in a new ver
 
 Read the [QA Vault guide](<../../../AGENTS.md>) for scope and access. Trace expected visibility and order behavior in [Backend - web-app](<../../../01 Repositories/Backend - web-app.md>) and the exact discovery or checkout entry point in [Frontend - showpass-frontend](<../../../01 Repositories/Frontend - showpass-frontend.md>). Use the [browser workflow](<../../../06 Prompts/Interactive Browser Release Testing.md>) for evidence and approved sandbox checkout.
 
-## Choose one job
+## Choose the affected guest steps
+
+Include the guest outcome in the same run as the originating change. For Event schedules, match the saved Event, confirm eligible options, select the relevant date and verify what the next screen carries forward. Record Draft Preview, signed-out public access and checkout separately. Continue only within the authorized route and actions.
 
 - **Discovery.** Start at the assigned city page or public entry, such as Calgary discovery. Check the requested filters, Events and display while signed out. Stop at discovery.
 - **Guest checkout.** Start on the assigned public website, Showpass page or embedded widget. Stay in guest mode. Under the approved payment plan, verify the order and issuance through the guest confirmation or approved delivery evidence. Route a required sign-in to Customer Tester.

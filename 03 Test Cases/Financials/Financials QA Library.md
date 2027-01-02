@@ -8,6 +8,17 @@ tags:
 
 Reports, Transactions and Payouts consume the completed sale and adjustment records. Each surface can count a different part of the financial result. [[03 Test Cases/Test Cases by Feature|Test library]]
 
+## How to tell whether the Organizer was paid for a sale
+
+The buyer's order reference identifies their purchase. The Organizer's Payout ID identifies a settlement that can include many purchases. To connect the two, start with a ticket line on the order, follow it to its settlement line, and open the payout that owns that line. A bank deposit is a later piece of evidence. [How to reconcile a payout](https://help.showpass.com/hc/en-us/articles/5556292495383)
+
+**Worked example.** Two buyers each pay $30 for one ticket at the same Venue, for different Events. Use ordinary card sales with no fees, taxes, adjustments or advances. Use normal scheduled settlement. Set the first ticket line’s eligibility date (`payout_date_allowed`) at or before the cutoff and the second ticket line’s date after it. A forced settlement skips this date check. The buyers already have their tickets. The question is which $30 the Organizer should see in this payout.
+
+- **Integration check.** After settlement, the first sale's invoice item should point to a payout line through `payout_invoice_item_id`. Follow that line to the payout invoice. The second ticket's invoice item should still have an empty link. Repeat settlement with the same cutoff and verify that the first ticket contributes $30 exactly once.
+- **End-to-end check.** In the Organizer's **Payouts** view, open the matching Payout ID and compare its **Payout Total** with the Settlement Report. If these are the Venue's only sales and the setup above applies, expect $30. Record the Payout ID alongside the first buyer's order reference. To verify money actually reached the bank, match the deposit separately when it posts. [How and when payouts are issued](https://help.showpass.com/hc/en-us/articles/360023662874)
+
+**Source and status.** Backend `apps/financials/services/payout_service/settlement/settlement_selector.py` checks Venue, cutoff and prior settlement. `base/base_payout_service.py` in the same payout service links the source items to their settlement line. Frontend `PayoutOverview.web.tsx` displays the payout invoice's ID, creation date and total. This example has not been run.
+
 ### TC-1: Reconcile a discounted Package refund across its included Events
 
 **Title:** Dashboard - Reports - Reconcile a discounted Package sale and full refund across included Events

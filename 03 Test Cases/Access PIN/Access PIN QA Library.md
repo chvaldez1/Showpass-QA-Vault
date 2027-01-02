@@ -12,6 +12,16 @@ A permitted employee creates an Access PIN. Box Office can use that PIN to tempo
 
 Start with a controlled supervisor and a seller with limited base permissions in the same Venue. Verify the exact authorized action before, during and after the PIN session. Record the result and permission, never the PIN itself.
 
+## Whose permission applies at the till?
+
+The supervisor owns the PIN. The seller stays signed in under their own account. Entering the PIN creates a temporary authorization that identifies the seller, the seller’s employment, the supervisor’s employment and the Venue on the authorization. While it is active, permission checks for that employment use the PIN owner’s permissions. Ending the session closes the authorization. The grant is a staff record, independent of any ticket, payment or payout. [Help Centre guide to Access PIN](https://help.showpass.com/hc/en-us/articles/24012357762071)
+
+**Worked example · Not run.** Use a Venue with Access PIN, the Events module and the Box Office subtotal override enabled. Give both employees Box Office access. Use a seller with restricted permissions who lacks **Override Box Office Subtotal**. Give the supervisor that additional permission. In **Operations → Box Office → Sell**, put one $40 ticket in a standard basket. Before authorization, the seller has no **Override subtotal** control. Apply the supervisor’s PIN, change the subtotal to $35 and reload the basket to verify the saved amount. End the PIN session. Start a fresh basket with the same ticket and verify the $40 subtotal and the absence of the override control. Stop before payment.
+
+For integration proof, match the authorization to both employment IDs, read the seller’s effective permission during and after the session, and verify the saved subtotal on the first basket. A lock icon alone proves none of those outcomes.
+
+**Source anchors.** In `web-app` at `ee602aa231cb`, see `apps/venues/services/access_pin/lifecycle.py:121` (authorize) and line 204 (revoke employment), `apps/venues/models/staff_management/venue_employment.py:255` (effective permissions), and `apps/tickets/api/venue_based/serializers/basket_checkout.py:447` (subtotal permission). In `showpass-frontend` at `19ae62e87b5b`, see `packages/core/src/app-contexts/dashboard/features/box-office/basket/hooks/useCanOverrideSubtotal.ts:19`. Group sales use a separate permission branch.
+
 ## Connected features
 
 - [[03 Test Cases/Box Office/Box Office Test Cases]]

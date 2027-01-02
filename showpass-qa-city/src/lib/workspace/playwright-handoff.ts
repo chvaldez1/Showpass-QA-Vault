@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { cityOutputGuidance } from "./output-guidance";
 
-export const teamGuide = "docs/agent-workflows/playwright-team.md";
 export const handoffFolder = ".artifacts/agent-work";
 export const itemName = z.string().trim().min(1).max(120).regex(/^[\p{L}\p{N}][\p{L}\p{N} ._-]*$/u,
   "Use a ticket or task name with letters, numbers, spaces, dots, underscores or hyphens.");
@@ -15,7 +14,7 @@ export function handoffPath(item: string) {
   return `${handoffFolder}/${item}/handoff.md`;
 }
 
-export function repoChatUrl(repository: string, item?: string) {
+export function repoChatUrl(repository: string, teamGuide: string, item?: string) {
   const prompt = [
     `Start with AGENTS.md and ${teamGuide} in this checkout. Act as Automation Lead.`,
     item ? `Resume the one work item in ${JSON.stringify(handoffPath(item))}. Update that note at each handoff.` :

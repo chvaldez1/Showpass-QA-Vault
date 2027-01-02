@@ -17,7 +17,9 @@ Choose the [[06 Prompts/Interactive Browser Release Testing#Choose the testing m
 >
 > <a id="tc-01"></a>
 >
-> **TC-01 · [assertion] · [result]** — Expected [observable outcome]. Actual [value and location, timestamp and evidence link]. [Retry or related evidence if applicable]
+> **TC-01 · [assertion] · [result]** — Checking for [specific failure]. Expected [observable outcome]. Actual [value and location, timestamp and evidence link, or why this could not be checked]. [Retry or related evidence if applicable]
+>
+> **End-to-end result** — [who used which record, final observed outcome, evidence or missing check, QA Lead review]
 >
 > **Finish** — [what changed, restored or retained, open checks and why]
 
@@ -65,7 +67,7 @@ When this run supports a release decision, add the coverage table, remaining che
 
 ## TC-01 [Descriptive scenario name]
 
-**What this tests:** [One specific outcome. Say whether this checks a visible link, opening a screen, saving a change or its later effect. Do not leave the reader to infer the goal from the title.]
+**What this tests:** [One specific outcome and the plausible failure the observation would reveal. Say whether this checks a visible link, opening a screen, saving a change or its later effect. Do not leave the reader to infer the goal from the title.]
 
 **Start here:** [The actual starting screen, signed-in employee/customer, selected Organizer and necessary record state. Explain where the control is if it is not obvious. Do not hide navigation or record preparation in an assumption.]
 
@@ -137,7 +139,7 @@ Give independently assessed checks their own ID and heading. For example, separa
 
 Put this results table last. Remove example rows that do not apply and preserve every selected check's outcome. Screenshots remain local in `99 Archive/QA Evidence/<feature>/<run-slug>/`, ignored by Git, and visibly rendered beside the steps.
 
-[Short recommendation for the agreed scope. Keep stronger conclusions blocked when their required proof is missing.]
+**End-to-end result** — [starting action → affected person and record → actual final outcome. Reference each required handoff and surface below. State missing evidence, the next authorized action and the QA Lead’s evidence review.]
 
 Click the check name to open its exact step and evidence; click the bug ID for its Jira draft. Keep each row short and leave the full actions, values and screenshots in the walkthrough. Use a dash when no confirmed bug is attached; Blocked and Not run still mean the check has not passed.
 

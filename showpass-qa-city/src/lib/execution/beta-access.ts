@@ -19,7 +19,7 @@ const accessState = z.object({ cookies: z.array(z.unknown()) });
 export async function importBetaAccess(context: BrowserContext) {
   // Match the sibling Showpass Playwright repo's documented local beta session.
   const path = process.env.QA_CITY_BETA_ACCESS_STATE ??
-    resolve(process.cwd(), "..", "..", "showpass-playwright", "playwright", ".auth", "cloudflare.json");
+    resolve(process.cwd(), "..", "..", "showpass-test-automation", "playwright", ".auth", "cloudflare.json");
   let state: unknown;
   try {
     state = JSON.parse(await readFile(/* turbopackIgnore: true */ path, "utf8"));

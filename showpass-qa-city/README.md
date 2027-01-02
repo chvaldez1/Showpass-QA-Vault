@@ -15,15 +15,15 @@ QA City reads the [domain index](../02%20Feature%20QA/Domain/Showpass%20Product%
 
 ## Playwright automation
 
-Open **Playwright** to start a prompt, a plan, or work already on a branch. City looks for a sibling `showpass-playwright` checkout with its [team workflow](../../showpass-playwright/docs/agent-workflows/playwright-team.md). For another checkout or worktree, set `QA_CITY_PLAYWRIGHT_PATH` to its absolute path in City’s local environment and restart City.
+Open **Playwright** to start a prompt, a plan, or work already on a branch. City looks for the sibling `showpass-test-automation` repository with its [team workflow](../../showpass-test-automation/playwright/docs/agent-workflows/playwright-team.md). For another checkout or worktree, set `QA_CITY_PLAYWRIGHT_PATH` to the absolute repository root in City’s local environment and restart City.
 
 Choose **Open repo in Codex** to start directly in the repository. For a saved City handoff:
 
 1. Enter a work item name, requested outcome, branch, and allowed actions. **Prepare Playwright handoff** on a saved run or build prefills evidence for you to review.
 2. **Save handoff** creates `.artifacts/agent-work/<item>/handoff.md` in the selected Playwright checkout. An existing item opens from **Repository handoffs**. These files are local to that checkout and ignored by Git.
-3. **Open in Codex** opens the repo with instructions for the Automation Lead to resume that item. The repo team updates its evidence, owner, blockers, findings and focused run result there. Select **Reload handoff** to read the updated note. Across machines, follow the repo’s [one-work-item handoff](../../showpass-playwright/docs/agent-workflows/playwright-team.md#one-work-item).
+3. **Open in Codex** opens the repo with instructions for the Automation Lead to resume that item. The repo team updates its evidence, owner, blockers, findings and focused run result there. Select **Reload handoff** to read the updated note. Across machines, follow the repo’s [one-work-item handoff](../../showpass-test-automation/docs/agent-workflows/team.md#one-work-item).
 
-The [repo agent instructions](../../showpass-playwright/AGENTS.md) and [handbook](../../showpass-playwright/docs/playwright-handbook/README.md) own the automation procedure. City’s manual testers, Qase review, and shared release policy stay in the vault.
+The [repo agent instructions](../../showpass-test-automation/AGENTS.md) and [handbook](../../showpass-test-automation/playwright/docs/handbook/README.md) own the automation procedure. City’s manual testers, Qase review, and shared release policy stay in the vault.
 
 ## Connect Convex
 

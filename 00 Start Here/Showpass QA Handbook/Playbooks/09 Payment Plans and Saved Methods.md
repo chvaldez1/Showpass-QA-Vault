@@ -12,11 +12,22 @@ status: Source-informed walkthrough; not an executed test result
 
 ## What you are testing
 
-The Organizer offers an eligible Payment Plan. The Customer understands the deposit and schedule, purchases, and receives the admission allowed by that plan. Later installments and failure handling must stay attached to the original payment account and order.
+Customers can pay over time with **Affirm** at an eligible checkout. Affirm supplies the financing terms. Older Showpass installment plans have their own enrollment, balance and collection schedule. Start with the kind of order the Customer actually has. The buyer and organizer guides identify Affirm as the successor to Afterpay and Showpass payment plans. [Buyer guide](https://help.showpass.com/hc/en-us/articles/33256018712215) · [Organizer guide](https://help.showpass.com/hc/en-us/articles/17829970942487)
 
-A saved payment method is a Customer account feature. It is not the same as Apple Pay or Google Pay, and saving a method is not proof that a purchase succeeded.
+## Buy one ticket with Affirm
+
+1. **Customer checkout.** Use a test Event where checkout offers Affirm. Select one paid ticket with immediate delivery. Record the basket reference and quoted total. If a card was selected first, switch to Affirm and check the refreshed total and billing address before continuing.
+2. **Payment still pending.** In an integration test, delay the provider’s confirmation. Trying to complete a positive-value Affirm sale from the browser alone must leave the order unpaid and the ticket unissued. On a separate basket, abandon the financing flow and check the same outcome while payment remains unconfirmed.
+3. **Payment confirmed.** Deliver the successful provider notification for the original basket. Reopen the order as the Customer and find it in Transactions as the Organizer. Match the Event, one ticket and final total to the same order. Deliver the notification again in the integration test and check that the invoice, issued ticket and Organizer sales total each count the sale once.
+4. **Organizer reconciliation.** Find the sale under the Affirm payment type in sales reporting. Use the invoice and applicable fees to reconcile the sale when a settlement record is available. A buyer’s future financing due dates cannot establish the Organizer’s payout date or amount.
+
+**Saved card check.** Stripe Link offers a returning buyer a saved method after opt-in and verification on a supported checkout. Test that return visit separately from the Showpass account’s saved-method journey below. In either case, prove the purchase from the new order and ticket. [Buyer guide to Link](https://help.showpass.com/hc/en-us/articles/11732405359767)
+
+**Source evidence.** Backend `web-app@ee602aa231cb`, `apps/tickets/services/purchase/ticket_basket_purchase_service.py` checks for a webhook purchase on the positive-value Affirm path. `apps/tickets/queries/sales_reporting/shared_summary_stat_fields.py` filters Affirm sales by payment type. Frontend `showpass-frontend@19ae62e87b5b`, `AffirmPaymentType.web.tsx` selects Affirm and clears the earlier payment method. `AffirmPaymentHandler.ts` uses Stripe and waits for asynchronous confirmation and capture. Eligibility and an individual buyer’s financing offer need their own provider fixture.
 
 ## Prepare before checkout
+
+The following configuration, enrollment and installment checks apply to a **legacy Showpass plan**. Use an existing test enrollment for servicing checks. Creating a plan needs a fixture where the plan editor is available.
 
 Use an isolated Event with supported Payment Plan configuration and a supported test processor. Record the plan price, deposit, installments, due dates/timezone, fee/tax treatment, rounding, initial ticket-validity rule, failure/grace/cancellation policy, and Employee permissions. Verify the current plan editor from the active client before writing exact field steps; do not infer its controls from an ordinary Ticket Type.
 

@@ -53,8 +53,53 @@ These are saved definitions and existing vault cases. Check the linked run note 
 
 **Postconditions:** Keep both orders for review and stop before starting an exchange or changing either order. Record which exchange flow opened against each invoice reference.
 
+### TC-2: Check the Box Office Settings layout
+
+**Title:** Web Box Office - Settings - Verify the layout of Square Integration, Auto Checkin, Access Pin and Language
+
+**Description:** Open all four sections in one session. At each step, check that only the current sidebar item is highlighted and its panel replaces the previous one. The heading, text and controls must be readable without clipping, overlap or horizontal scrolling. No errors or loading indicators should remain.
+
+| Platform | View |
+| --- | --- |
+| WebBoxOffice | Desktop |
+
+**Preconditions:**
+
+* Use a test Organization with no Square account connected. Confirm with the QA team that **Access Pin** (`show_access_pin`) and **Language** (`enable_language_selector_for_pdfs`) are enabled.
+* Use one employee with **Box Office Sales**, **Manage Integrations** and **Access PIN Management**, and no active personal PIN for this Organization.
+* Start in a fresh desktop browser session with no saved Box Office language preferences. Sign in to the English Beta Dashboard, complete any required two-factor verification and select the test Organization. Use the employee’s own permissions without a temporary PIN session.
+
+**Tags:** box-office, appearance
+
+**Steps:**
+
+| Step Action | Data | Expected Result |
+| --- | --- | --- |
+| From Dashboard home, open **Operations → Box office → Settings**. | | **Square Integration** is selected. The **Square** panel shows **Connect Square account** and the **Connect account** button. |
+| Select **Auto Checkin** in the Settings sidebar. | | The **Auto Checkin** panel shows a switch beside “Mark tickets as checked in once guests have purchased a ticket”. The switch may be disabled. |
+| Select **Access Pin**. | | The **Access PIN** page shows the **Access pin** card, an explanation of temporary Box Office permissions and the **Generate pin** button. |
+| Select **Language**. | | **Language Preferences** shows **Use the same language for all transactions** selected with **English** and **French** choices. **Ask at checkout** is visible and unselected. |
+
+**Postconditions:** Leave all settings unchanged. Do not connect Square, toggle Auto Checkin, generate a PIN or select a language.
+
 ## Proof and sources
 
 **Status:** Local Box Office Tester draft. **Not run.** [SPT-5755](https://app.qase.io/case/SPT-5755) verifies phone-only Customer creation and matching. [SPT-4043](https://app.qase.io/case/SPT-4043) covers item selection on eligible items. This draft checks which exchange flow the same employee receives for each ownership state. The whole-invoice flow has separate rules.
 
 Backend `apps/financials/api/venue_based/serializers/invoices.py:169` requires a linked account before exposing the invoice as itemized for exchange. Frontend `VenueInvoiceExchangeFlow.web.tsx:125` selects between standard and itemized modals. `ExchangeTicketItemSelect.web.tsx:130` labels the individual selector. [[03 Test Cases/Exchanges/Discounted Package Exchange Scenario|Complex Package exchange planning]]
+
+### TC-2 review · Box Office Settings
+
+**Revision 5 · Published as [SPT-6119](https://app.qase.io/case/SPT-6119) · Not run.** One employee opens [Box Office Settings](https://beta.showpass.com/manage/box-office/settings/) and visits all four sections.
+
+**QA Lead decision for revision 5 — Ready to use.** Both Masters verified setup and controls. The Release Engineer and Qase Police confirmed each step checks the panel independently of the sidebar highlight. After the approved dry run, Qase readback on 2026-12-31 confirmed suite 148, WebBoxOffice on desktop, four steps, no parameters and the tags `box-office` and `appearance`.
+
+| Step | Planned Playwright check | What distinguishes the panel |
+| --- | --- | --- |
+| 1 | `verifySquareIntegrationPage` | Square connection prompt and button |
+| 2 | `verifyAutoCheckIn` | Switch and admission text |
+| 3 | `verifyAccessPin` | Temporary permissions explanation and Generate pin |
+| 4 | `verifyLanguage` | Two checkout modes with English and French under the selected mode |
+
+* **Coverage.** The 2026-12-31 22:24 UTC read returned 2,573 unique SPT cases. Suite 148 and related Box Office settings terms identified 86 candidates. [SPT-1230](https://app.qase.io/case/SPT-1230), [SPT-1319](https://app.qase.io/case/SPT-1319), [SPT-3406](https://app.qase.io/case/SPT-3406) and [SPT-4398](https://app.qase.io/case/SPT-4398) cover Square setup, auto check-in behavior, PIN generation and output language respectively. No equivalent four-panel visual check found.
+* **Source.** In `web-app@ee602aa231`, see `apps/venues/constants/employment.py` and `apps/venues/api/venue_based/viewsets/access_pin.py:25–54` for permissions and the employee’s PIN. In `showpass-frontend@19ae62e87b`, see `operations-routes.ts`, `pages/manage/box-office/settings/index.tsx` and `box-office-settings-config.ts` for entry and visibility. The expected controls come from `SquareAccount.web.tsx`, `AutoCheckin.web.tsx`, `AccessPinCard.web.tsx`, `LanguageSettings.web.tsx` and `LanguageSelector.web.tsx`.

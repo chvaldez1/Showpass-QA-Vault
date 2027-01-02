@@ -129,6 +129,20 @@ Record:
 | Out of scope | Similar variants intentionally excluded and why. |
 | Confidence | High, Medium, or Low with the evidence gap. |
 
+### Proof required for every test
+
+Start with what the person should be able to do. Ask what could go wrong within the requested scope, including what might look successful on screen while the saved result is wrong. Choose the material risks for this task and identify an observation that would distinguish each one from success. For a small check, one well-chosen comparison can prove both the intended result and the boundary. Use additional checks when failures could occur independently.
+
+**Follow the whole affected journey.** Before review, name the starting action, who uses its result and what that person must be able to do. Trace the changed value through each relevant screen, record or delayed effect, including unchanged clients. If the outcome belongs entirely to one role, name the final task that proves it. Keep unrelated workflows outside the test.
+
+For every authorized run, execute the supplied steps in order and continue through those outcomes. Carry the same record reference and expected values across roles. Verify each handoff independently, including the resulting record when one is created. For a rejected action, check that the unwanted effect did not occur. Preserve any explicit user limits. If access, publication, a purchase or another prerequisite blocks progress, finish independent checks and identify the precise missing proof and permission or setup needed.
+
+An **end-to-end pass** requires evidence for every required outcome on each assigned surface. Give each completed step its own result. Keep the journey open when a required check is blocked, inconclusive or unrun. Report an observed failure even if later steps are blocked.
+
+- **Plan or draft.** Name the record, starting value or condition, action, and expected result. Choose data that would expose the failure. The QA Lead independently checks whether the proposed steps could pass with that failure present.
+- **Execute or guide.** Make the comparison in the authorized run. Record the actual value, record or visible state and where it was observed. For a guided check, identify what the person testing observed. If access, timing or the stopping point prevents the observation, record the affected assertion as blocked, unrun or inconclusive and explain why.
+- **Report or review.** State what happened for the tested input. A hypothesis can guide a check. Calling it a failure requires observed evidence, and calling the check passed requires evidence that distinguishes the expected outcome from the failure. A draft describes what to verify and stays **Not run**.
+
 ## 3. Build a Proof Target Map
 
 Every test or executed check must prove a named outcome.

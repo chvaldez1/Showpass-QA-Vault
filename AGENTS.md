@@ -4,6 +4,8 @@ Use this vault for Showpass QA work and follow the requested deliverable for eve
 
 ## Manual testing from any laptop
 
+Accept pasted release notes as written. A line headed **test** routes the named check to the tester for that surface. **Create/extend test cases** routes the listed candidates to local Qase case drafting. Follow [[05 Tooling/Manual QA sessions#Start from a pasted QA request|the fresh-session examples]] for scope, links and expected output. When the user supplies an example to improve the harness, update the harness only.
+
 For a live manual check, follow [[05 Tooling/Manual QA sessions#Start every manual check]] even in a new chat. Run the offline startup check once per workspace session, then look up only the relevant feature and venue. The tester handles lookup and recording. With no Node, local history or sibling repositories, start from [[05 Tooling/Manual QA directory]], the handbook and the task. Missing tools block only their dependent steps. Never require old chats, local sessions, imports or a setup questionnaire.
 
 Use relative paths from this vault. Treat personal absolute paths in historical notes as examples. Keep browser work visible and require explicit browser authorization for this task. Carry forward verified methods and record references only. Recheck current scope, live state and user decisions. Never use stored permission, cookies or credentials from a prior run.
@@ -13,6 +15,8 @@ Use relative paths from this vault. Treat personal absolute paths in historical 
 Use [[00 Start Here/QA Operating Workflow#From request to evidence|the QA workflow]] to choose the deliverable. [[00 Start Here/Showpass QA City#Route short QA prompts|Route every Showpass QA request]] to an owner and a separate reviewer. Honor named skills. Apply the existing review stages and report unavailable reviews as pending. For research or proposals, give reviewers the original request and the evidence so they can test assumptions and find conflicting evidence, missing dependencies or plausible failures. State what the findings change.
 
 Start with the [[02 Feature QA/Domain/Showpass Product Domain|domain index]], the [[00 Start Here/Showpass QA Handbook/00 Index#Retrieve only what applies|relevant handbook sections]], and the existing feature or run note. Trace uncertain rules through the [[01 Repositories/Showpass QA Source Map|pinned source]]. Record the rule, technique, proof and uncertainty that affected the result. Name the existing record and the new record or state when a journey crosses actors. Keep material role decisions, blockers and verified results visible during the work.
+
+For every test prompt, the tester and independent QA Lead apply [[00 Start Here/World-Class Software Quality Standard#Proof required for every test]]. Test end to end by default, including single PR checks and Quick QA. Follow the change through every affected role to the observable business outcome, even when the pasted steps end earlier. Identify a plausible failure and verify whether it happened. Honor explicit scope and permissions. Report any missing end-to-end proof alongside the individual results.
 
 - **Manual cases.** Follow [[00 Start Here/Showpass QA City#Draft test cases with review|the full draft review]] from owning Tester through independent QA Lead sign-off on the exact revision. Use supporting testers for affected actors. Execution stays **Not run**.
 - **Live checks.** The Tester who matches the actor, surface and session owns plan, revisions, execution and proof. Follow the [[06 Prompts/Showpass Release Engineering Handoff#Apply the review layer|shared review policy]]. Use the [[06 Prompts/Interactive Browser Release Testing#Work through recoverable interruptions|browser recovery workflow]] for routine interruptions and finish independent checks.
@@ -101,7 +105,7 @@ For QA work, read [[00 Start Here/World-Class Software Quality Standard]]. It ow
 
 - Backend behavior, schemas, permissions, and validation: `../web-app`
 - Visible entry points, controls, and client behavior: `../showpass-frontend`
-- Playwright planning, implementation and review start in the sibling checkout. Read [its agent instructions](../showpass-playwright/AGENTS.md) and [team workflow](../showpass-playwright/docs/agent-workflows/playwright-team.md) first, including when the request starts in this vault. Carry the current work item to the repo and follow the requested scope.
+- Playwright planning, implementation and review start in the sibling checkout. Read [its agent instructions](../showpass-test-automation/AGENTS.md) and [team workflow](../showpass-test-automation/playwright/docs/agent-workflows/playwright-team.md) first, including when the request starts in this vault. Carry the current work item to the repo and follow the requested scope.
 
 Trace the backend first for behavior. Use frontend evidence for how people reach it. Separate source findings, live observations, saved results, and test outcomes.
 

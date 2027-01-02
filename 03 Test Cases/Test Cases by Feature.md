@@ -13,6 +13,8 @@ This is the [[00 Start Here/Showpass QA City#Find cases and plan a handoff|QA Ci
 
 Use the [[01 Repositories/Frontend - showpass-frontend#Product feature coverage inventory|product feature coverage inventory]] when a request starts from a route or source module. For each feature, open the local note for setup, related records and saved case coverage. Use [[01 Repositories/Backend - web-app]] to confirm the governing rules and [[05 Tooling/qasectl]] to check the current saved case fields before drafting a new one.
 
+Use the [[02 Feature QA/Showpass Help Centre article guide#Candidate cases across roles|Help Centre case candidates]] for documented workflows and the existing libraries to compare. The [[03 Test Cases/Customer Accounts/Customer Accounts QA Library#Shipping address corrections|shipping address drafts]] include executable Customer steps.
+
 ## Connected feature journeys
 
 Start at the feature that owns the first check. Carry the safe reference and verified state of the existing record to the next role. Use the linked run note to check which variant actually ran.

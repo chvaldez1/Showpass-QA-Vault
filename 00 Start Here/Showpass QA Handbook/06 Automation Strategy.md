@@ -25,7 +25,7 @@ Use [[04 Automation/00 Index]] to carry this strategy through selection, impleme
 | Manual exploratory tests | Complex workflows, misunderstood policies, real-life combinations, usability | Repeatable automated protection unless promoted |
 | Physical device/native testing | OS/app/SDK/reader/printer/scanner behavior and payment handoff | All devices from one passing combination |
 
-Start Playwright planning, writing, verification and review with the [repo’s agent team](../../../showpass-playwright/docs/agent-workflows/playwright-team.md). Do not substitute Playwright for backend truth or infer a missing test from a filename search alone. No tests were run for this handbook.
+Start Playwright planning, writing, verification and review with the [repo’s agent team](../../../showpass-test-automation/playwright/docs/agent-workflows/playwright-team.md). Do not substitute Playwright for backend truth or infer a missing test from a filename search alone. No tests were run for this handbook.
 
 ### Attach automation to the actual walkthrough
 

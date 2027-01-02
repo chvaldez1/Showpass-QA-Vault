@@ -65,6 +65,21 @@ Repeated resend should follow the actual policy, not create new admission. For a
 | External processing | Verify the downstream system applied the update, not merely that Showpass sent a request or received an HTTP success. |
 | Failure/retry | In a sandbox, delay/fail/repeat the update; verify visible status, allowed retry, deduplication, and no loss of successful local work. |
 
+## How a ticket buyer joins the Organizer’s Mailchimp audience
+
+The Organizer selects one audience for their connected Mailchimp account. At public checkout the purchaser chooses whether to subscribe to the Organizer. Showpass uses the email on the basket and the Mailchimp settings for the Venue taking payment. A purchaser buying two tickets for two people gives rise to one purchaser email to sync. The purchase receipt and the marketing audience member are separate records. Mailchimp sends any later marketing campaign. [Cached Help Centre guide](https://help.showpass.com/hc/en-us/articles/6501056838423-Organizer-integration-guide-Syncing-ticket-buyer-emails-to-Mailchimp)
+
+| Proposed check | What to verify |
+| --- | --- |
+| Organizer setup | In the Organizer Dashboard open Organization → Integrations → Mailchimp settings. Under **Audience sync**, select an **Audience**, save and reopen. Compare the saved audience with the approved test audience at Mailchimp. |
+| Customer identity and consent | Complete two test orders with separate, previously unused, non-company purchaser emails. Opt one purchaser in and leave the other opted out. Use an attendee email different from each purchaser’s. For the opted-in basket, expect a request for that purchaser’s email in the payment Venue’s audience. Expect no subscriber request from the opted-out basket or for either attendee. Each buyer should still get their own order. |
+| Repeat or missing setup | With a simulated provider, process the opted-in basket twice. Both requests should address the same audience member. Repeat with no selected audience or no basket email and expect no member request. For a purchaser name, the service prefers the linked user’s first and last names, then the checkout fields, then the name on the ticket, separately for each name part. |
+| Provider receipt | In an approved test audience, look up the opted-in purchaser after the sync and verify their email, name and subscribed status. Look up the second purchaser and both attendee emails as negative controls. Record the order references, audience and observed member result. An order confirmation alone leaves audience membership unverified. |
+
+The cached guide warns that extra required fields in the audience can stop a sync. The current client sends `skip_merge_validation` with the member request. An audience with a required custom field is therefore a provider compatibility check. Verify the member in that audience before treating the guide’s warning or the client’s setting as the outcome.
+
+**Source and status.** Proposed checks, not run. Backend `ee602aa231cb`, `apps/tickets/models/order_management/order_basket.py` (queues the task after the database transaction commits), `apps/venues/services/marketing/subscribe_basket_customer_to_venue_mailchimp.py` (identity and consent), `apps/integrations/models/provider_configuration.py` (destination) and `apps/core/mailchimp/clients.py` (`add_customer_to_venue_list`). Frontend `19ae62e87b5b`, under `packages/core/src/app-contexts/`, see `dashboard/features/organization/integrations/ui/pages/MailchimpSettingsPage.web.tsx` (save audience) and `public/shared/checkout/components/steps/payment/components/PurchaserInfoSection/PurchaserInfoSection.web.tsx` (save purchaser consent).
+
 ## Senior-QA variations
 
 Old/new form clients, mobile keyboard and accessibility, partially saved edits, refresh/back, required-field changes during checkout, Event versus Venue override, purchaser different from Attendee, transfer after email, localization/timezone, marketing consent, permission scope, cache invalidation, and webhook messages arriving out of order.

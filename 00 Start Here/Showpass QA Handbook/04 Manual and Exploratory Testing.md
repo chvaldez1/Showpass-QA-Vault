@@ -51,6 +51,8 @@ These are hypothesis-driven charters, not claims that every client supports ever
 
 ### Investigate one unexpected result
 
+Use the [[02 Feature QA/Domain/Showpass Product Domain#From Organizer setup to Organizer payout|Organizer-to-payout lifecycle]] to locate the first broken handoff. Follow the configured item into the Customer order, its issued items and any post-purchase action. For payout questions, match the sale or adjustment to the settlement period and payout ID.
+
 Set a charter with the actor, environment, starting record, threatened outcome, time or evidence limit, and allowed changes. Record the baseline and expected result with its underlying requirement. For a surprise, log the exact action, first difference, current saved state and relevant timing. State one hypothesis and one safe comparison that could disprove it. Vary one factor, such as item eligibility, role, viewport or fresh versus stale read. Track the observed result against both the baseline and the hypothesis.
 
 If a request timed out after payment or Save, reopen the exact order or record and reconcile before trying again. For a slower load or asynchronous operation, use the agreed observation window and exact final state. Keep the tool or environment failure separate from the product result. Continue independent approved checks, and escalate a change in scope, risk or data effects for review. Stop once the outcome is reproducible, a named blocker prevents discrimination, or the time or safety boundary is reached.

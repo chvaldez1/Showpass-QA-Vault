@@ -46,6 +46,16 @@ Use the Event start and end times recorded in Dashboard and this fixture’s app
 
 Those offsets provide repeatable observation times. Neither the ticket authorization rule nor the order action defines an opening cutoff or a replay policy. If an entitled account reaches the correct Showpass viewer but the provider reports that the approved clip is unavailable, record the provider message and stop the playback check as blocked. Keep that evidence with the saved Event and order readback. After testing, close both viewer tabs and leave the isolated orders in place for the authorized cleanup. Restore settings only if the approved plan calls for it, then reopen **Live stream** to verify them.
 
+## A guest connects the order before opening the livestream
+
+A guest can pay for the stream-enabled ticket before linking the purchase to an account. The Showpass viewer checks for a paid eligible ticket owned by the signed-in user for the requested Event. Connecting the original purchase is the ownership change that lets the viewer find that ticket. [Buyer guide to livestream access](https://help.showpass.com/hc/en-us/articles/4412385657239-Ticket-Buyer-Guide-Accessing-a-Livestream-Event)
+
+Use the two Ticket Types and approved provider clip from the setup above. Buy the stream-enabled ticket as a guest using Customer A’s controlled address. Keep its original transaction reference and issued ticket identity. In the purchase email, A selects **Connect Purchase**, signs in with the matching address and confirms the connection. Reopen **My Orders → Order Options → Watch livestream**. The order must have its original reference. A should now reach the approved clip. Confirm Customer B, who holds only regular admission for that Event, still has no Watch action.
+
+For integration coverage, compare the same basket, invoice and issued ticket before and after the claim. The claiming account becomes their owner. A fresh stream-access lookup for A and the Event returns the configured provider and video ID. B’s lookup against that same Event returns HTTP 404. Also cover an eligible ticket with missing room configuration: the handler can return HTTP 200 with empty provider fields. The E2E playback assertion should require the intended clip marker. Opening a tab alone would miss this failure.
+
+**Local evidence, not run.** At `web-app` `ee602aa231cb`, `TicketBasket._claim_once` in `apps/tickets/models/order_management/order_basket.py` associates the existing records with the account. `live_stream_access` in `apps/tickets/api/user_based/viewsets/ticket_items.py` checks owner, Event, paid state and the Ticket Type’s access setting before resolving the Room. At `showpass-frontend` `19ae62e87b5b`, `OrderOptionsList.web.tsx` supplies the Watch control and passes the Event slug into the viewer. [[03 Test Cases/Ticket Claims/Ticket Claims QA Library]]
+
 ## Connected features
 
 - [[03 Test Cases/Events/05 Settings/04 Live stream]]

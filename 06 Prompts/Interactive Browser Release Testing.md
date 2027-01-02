@@ -26,6 +26,16 @@ Choose once without asking the user to pick a mode. Follow explicit scope first.
 
 If a new risk emerges, keep existing proof, raise the mode as needed and review any changed scope. A confirmed bug always needs reproducible steps and a draft. Preserve stricter user, Qase and City evidence requirements.
 
+### What would make this look right while it is wrong?
+
+For every test prompt, the tester and reviewer should each be able to answer that question. Follow [[00 Start Here/World-Class Software Quality Standard#Proof required for every test]] through planning, execution and reporting. Start with the expected successful outcome. Pick a plausible mistake in the changed behavior and choose test data and an observation that would expose it. A boundary value, a neighboring record that should stay unchanged, or a supported retry can serve this purpose. Use the smallest comparison that answers the question. If the requested action already exercises the boundary, strengthen the observation within that action.
+
+The reviewer sends the plan back if the described mistake could still produce a pass. For each requested screen or device, say what the tester will do there and what evidence counts. In the result, distinguish actions actually performed there from records merely viewed there. If a boundary could not be checked, record which conclusion remains open.
+
+For every mode, put the affected journey in the reviewed plan and create a result for each required handoff before testing. Ask “Could the originating screen look correct while the next person gets the wrong result?” Assign each check to the matching Tester. Continue through the authorized path in the same run. If a handoff needs a different session or expanded access, apply the existing permission rules and record the blocker.
+
+Before reporting, compare the actual evidence with the original request, linked steps and each planned outcome. The independent QA Lead checks the proposed end-to-end verdict against that evidence. Record any missing review as pending. When the user challenges a result, reconcile the complete saved state and update the same note. A proposed edit or preview proves only what was shown.
+
 ### Before opening a browser
 
 1. Reuse the current thread and [[05 Tooling/Manual QA sessions|local run index]] for the environment, candidate, actor, route, venue, fixture, earlier approval limits and still-open assertions. Inspect the relevant saved note and changed rules once. Pass reviewers the same short plan and evidence references. Recheck volatile facts on the live page after authorization. Never infer authorization from a URL, mode or stored hint.
@@ -434,7 +444,7 @@ Coverage-ledger rule:
    - Blocked.
 3. Visibility does not count as interaction coverage.
 4. Every Manual-only, Deferred, Not applicable, or Blocked row needs a reason and the evidence or fixture required to change it.
-5. A mutation is not complete until success, persistence or downstream evidence, and cleanup, safe isolation, or explicit Preserve-for-review retention are accounted for.
+5. Verify the change succeeded, persisted and reached each affected user or system. Document cleanup, safe isolation or explicit Preserve-for-review retention.
 
 Deep interaction audit:
 
@@ -545,7 +555,7 @@ Release decision:
    - Decision blocked by named missing evidence.
 5. State the specific findings driving that recommendation and the blocked coverage that remains.
 6. Do not call execution complete until every planned and discovered in-scope coverage-ledger row has an explicit status.
-7. Do not call a mutation covered unless persistence/downstream proof and cleanup, safe isolation, or explicit Preserve-for-review retention are accounted for.
+7. For every change, check the evidence for persistence and each affected downstream outcome. Account for cleanup, safe isolation or explicit Preserve-for-review retention.
 
 Reviewer-report format and deduplication:
 1. Use [[03 Test Cases/Browser Test Report Template]] for setup, numbered steps with Expected/Actual and rendered screenshots, cleanup, useful references/questions, and one final results table.

@@ -6,7 +6,10 @@ import {
   rmSync,
   writeFileSync,
   readdirSync,
+  symlinkSync,
 } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { manual } from "./manual-qa.mjs";
@@ -17,6 +20,15 @@ function fresh(t) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   return root;
 }
+
+test("both command-line tools work from a linked workspace path", (t) => {
+  const folder = join(fresh(t), "tools");
+  symlinkSync(fileURLToPath(new URL("./", import.meta.url)), folder, "dir");
+  for (const name of ["manual-qa.mjs", "qa-session.mjs"]) {
+    const help = execFileSync(process.execPath, [join(folder, name), "--help"], { encoding: "utf8" });
+    assert.ok(help.trim().length > 0, name);
+  }
+});
 
 test("empty history needs no bootstrap files or writes", (t) => {
   const root = fresh(t);
@@ -34,6 +46,22 @@ test("the directory links to real reports and keeps other venues out", () => {
   assert.deepEqual(different.records, []);
   assert.ok(different.lessons.length);
   assert.deepEqual(manual(["find", "unlistedtopic"]).lessons, []);
+});
+
+test("fresh web lookups route manual checks to relevant playbooks and feature notes", () => {
+
+  for (const [topic, expected] of [
+    ["resale", "15"], ["payout", "16"], ["exchange", "08"], ["gift card", "07"], ["mailchimp", "19"],
+  ]) {
+    assert.ok(manual(["find", topic]).lessons.some(({ playbook }) => playbook.includes("/" + expected + " ")));
+  }
+  for (const [topic, expected] of [
+    ["websites", "Websites"], ["branding", "Branding"], ["check-in", "Check-In"],
+    ["customer network", "Customer Network"], ["login", "Authentication"],
+  ]) {
+    assert.ok(manual(["find", topic]).features.some(({ note }) => note.startsWith("03 Test Cases/" + expected + "/")));
+  }
+  assert.deepEqual(manual(["find", "admins"]).features, []);
 });
 
 test("invalid directory dates, duplicate records and missing evidence fail lookup", (t) => {
@@ -59,6 +87,9 @@ test("invalid directory dates, duplicate records and missing evidence fail looku
   assert.throws(() => find(row + "\n" + row), /directory row/);
   assert.throws(() => find(row), /Lessons/);
   writeFileSync(join(books, "01 Dates.md"), "");
+  mkdirSync(join(root, "01 Repositories"));
+  writeFileSync(join(root, "01 Repositories/Frontend - showpass-frontend.md"),
+    "## Product feature coverage inventory\n| `dates` | Public | [[03 Test Cases/Report]] |");
   assert.equal(find(row).records.length, 1);
 });
 

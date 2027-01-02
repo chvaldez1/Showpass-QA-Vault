@@ -27,12 +27,34 @@ From the vault checkout, the local repository names are sibling paths. Use a con
 
 ## Official Showpass documentation
 
+The [[02 Feature QA/Showpass Help Centre article guide|public English Help Centre inventory]] records every article returned on 2026-12-31, its source update time, and conflicts relevant to QA.
+
 Checked 2026-12-09. Capability and UI documentation can describe a different client or rollout than the inspected commit.
 
 - [Creating an event with basic settings](https://help.showpass.com/hc/en-us/articles/4409215871255-Organizer-guide-Creating-an-event-basic-settings) and [Seating maps and assigned seating](https://help.showpass.com/hc/en-us/articles/44548476314775-Organizer-guide-Seating-maps-and-assigned-seating).
 - [Custom checkout questions](https://help.showpass.com/hc/en-us/articles/4408550127255-Organizer-guide-Collecting-ticket-buyer-information-using-custom-questions) and [Applying a discount or promo code](https://help.showpass.com/hc/en-us/articles/360023663514-Ticket-buyer-guide-How-to-apply-a-discount-or-promo-code).
 - [Ticket packages](https://help.showpass.com/hc/en-us/articles/360039351054-Organizer-guide-How-to-create-and-sell-custom-ticket-packages), [Products](https://help.showpass.com/hc/en-us/articles/44546792978583-Organizer-guide-Products-new-Dashboard), and [Season pass renewals](https://help.showpass.com/hc/en-us/articles/39132191264279-Organizer-guide-Setting-up-season-pass-renewals).
 - [Web Browser Box Office](https://help.showpass.com/hc/en-us/articles/40749993774359-Organizer-guide-Web-Browser-Box-Office-Guide), [Actions within an order](https://help.showpass.com/hc/en-us/articles/42607994681239-Actions-within-an-order), and [Check-in](https://help.showpass.com/hc/en-us/articles/44548335493143-Organizer-guide-Check-in).
+
+## Coda product documentation
+
+The read-only Coda walkthrough enumerated **665 page entries** in [Showpass Product Documentation](https://docs.superhuman.com/d/Showpass-Product-Documentation_d_vsWKxr7wy/Showpass-for-ticket-buyers_suKLJ2j4). Seven page bodies were read before Coda enforced its weekly request limit. The other 658 entries supplied titles and hierarchy only. The [[02 Feature QA/Domain/Showpass Product Domain#From Organizer setup to Organizer payout|lifecycle guide]] now includes the record handoffs and proposed checks supported by these reads.
+
+| Pages read | Page IDs in the Coda MCP | What changed in the domain model |
+| --- | --- | --- |
+| Showpass for ticket buyers · Showpass for event organizers | `section-138YKLJ2j4` · `section-bZO0xuCXar` | The buyer page identifies account orders and mobile access. The Organizer page identifies Organization employment as the Dashboard entry condition. These confirm the existing actor split. The buyer page’s general freshness language gives no measured propagation deadline. |
+| Priority levels and path dependencies | `section-w-MSFNN5lg` | Attraction-grid placement and the Event checkout add-on are separate settings. Use an included and an excluded Event to distinguish their effects. The page also describes child inventory and purchase limits. Verify the specific limit in source before treating a hierarchy as universal. |
+| Updating Fees After Sales · Price Changes | `section-QvCTQ3QiMs` · `section-ILNsigqQf-` | Retain the original Invoice Item when comparing a later fee configuration across recurring dates. The internal price-lock note is dated and describes an internal route. Organizer permission and current behavior require separate evidence. |
+| Delayed Barcode Delivery | `section-c8KqbN6cNR` | Separate ownership of an issued ticket from the time its code becomes available. Compare inherited and overridden delivery on sibling tickets. |
+| Revenue realization | `section-hK_hsiIV1t` | Trace a qualifying parent purchase to child allocations before comparing Event revenue with payout. Seasonal membership batches have a separate allocation step. |
+
+**Next reads.** Use the page IDs below with `content_read`. Prefix each with `superhuman://docs/_vsWKxr7wy/pages/`. This lets a later review spend reads on bodies without fetching the outline again. These are questions to investigate.
+
+| Open question | Pages to read next |
+| --- | --- |
+| Which receipt, order and barcode identities persist through guest checkout and group admission? | Customer Checkout Journey `section-SA83d8Wkfl` · Order Barcodes `section-uxBLld9wPM` |
+| Which original and replacement records can the buyer and employee reopen after an adjustment? | Refunds and voids `section-Jh1ues9VQ0` · Customer Transfer Management `section-zwiaMHj6vk` · Ticket exchanges `section-YSmXHFOx73` · Resale Payments and Refunds `section-Vtp2dV595_` |
+| Which child financial records and report columns connect a realized sale to payout? | Revenue realization – preset ticket packages `section-A05_zq5oI7` · Revenue realization – memberships `section-IHas16NP0e` · Itemized Sales Report `section-De2mwN3uxq` · Settlement Report `section-phuXeWfzOd` · Payouts (new Dashboard) `section-99J7ISAJ05` |
 
 ## Verify and refresh
 

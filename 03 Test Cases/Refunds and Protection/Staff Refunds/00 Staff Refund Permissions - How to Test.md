@@ -50,6 +50,19 @@ On every run, check that a disabled row is not chosen by default, cannot be sele
 
 For one **allowed** type, use a separate eligible order and complete exactly one refund. Compare the preview and final transaction/payment or credit record to the original purchase. The permission change must not alter the refund math. Keep a customer self-return control order unchanged while roles are edited.
 
+## Follow a permitted refund through the Customer account and payout
+
+Use two separate, otherwise matching ordinary $40 online card orders on the Showpass default gateway for a controlled, signed-in Customer. Give the employee **Base refund** permission. Select a Venue and orders that permit both destinations, with zero fees, taxes, prior refunds or existing credits for this comparison. Record both original payment references, the selected Invoice Item on each and the Customer’s Organizer credit balance.
+
+| Destination chosen in Transactions | What the Customer receives | What Finance reconciles |
+| --- | --- | --- |
+| Original payment source, order A | The selected ticket is refunded and unusable. The original card payment has one $40 refund. The Customer’s Organizer credit balance is unchanged. | For a Showpass-funded ordinary card sale, match the −$40 refund contribution to A’s original +$40 sale and trace the adjustment into its eligible settlement period. |
+| **Organizer credit**, order B | The selected ticket is refunded and unusable. The Customer gains $40 in credit for that Organizer. The original card has no additional refund. Reopen the Customer credit balance and match the credit to B’s refund. | In this fee-free default-gateway fixture, B’s refund line also contributes −$40 to settlement. Verify that line and its payout period independently of the Customer credit balance. On an Organizer-owned gateway, recompute the settlement from the original funding and retained fees. Keep a later redemption and its new order reference separate. |
+
+For a restricted employee, attempt only the permitted UI workflow. If the refund type is unavailable, reopen the original order and verify the payment, ticket and credit balance stayed intact. For a permitted employee, compare the original and adjustment records after completion. [[00 Start Here/Showpass QA Handbook/Playbooks/08 Refunds Voids and Exchanges#How one refunded ticket reaches the Organizer’s settlement|Refunded ticket and payout walkthrough]] · [Refund types and destinations](https://help.showpass.com/hc/en-us/articles/42608093612695-Refunds-and-voids)
+
+**Source and status.** In `web-app` at `ee602aa231cb`, `apps/financials/payments/refunders/base.py` distinguishes source-payment reversal, credit issuance and ticket marking. `apps/financials/payments/refunders/credits.py` calculates Organizer settlement according to gateway, refund type and original funding. These worked checks are **Not run**.
+
 ## Rollback/control
 
 With release-owner coordination, turn `enable_refund_type_permissions` off and repeat the existing-role refund-option check. The per-type permissions should stop narrowing the choices; existing order/payment restrictions still apply. Restore the original global switch state and role permissions. Keep completed financial records.

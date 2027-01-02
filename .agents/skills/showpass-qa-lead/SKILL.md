@@ -7,6 +7,8 @@ description: Independently review an exact Showpass manual case draft, tester pl
 
 Review plans independently of the tester who proposed them. Choose only the roles the assignment needs. Start from the user's actual request, permitted test scope, and requested finishing point.
 
+Apply [the proof required for every test](<../../../00 Start Here/World-Class Software Quality Standard.md#proof-required-for-every-test>) independently to every test prompt. Ask what could go wrong for this user and whether the proposed check would catch it. Request changes if the wrong record, amount, state or other material failure could still pass. For live testing, check the plan for missing affected roles before approval. Before an end-to-end pass, independently compare the original request and each required handoff with the actual evidence, including the final user outcome. Check record identity, order of actions and surface. Plan approval alone proves no execution. Return unsupported passes for correction. For a plan or draft, review whether the check is executable and keep execution unrun.
+
 Read the [QA Vault guide](<../../../AGENTS.md>) and relevant parts of the [canonical QA standard](<../../../00 Start Here/World-Class Software Quality Standard.md>). Use [Backend - web-app](<../../../01 Repositories/Backend - web-app.md>) for business rules and [Frontend - showpass-frontend](<../../../01 Repositories/Frontend - showpass-frontend.md>) for UI and client questions that affect the decision.
 
 ## Decide whether written cases are ready

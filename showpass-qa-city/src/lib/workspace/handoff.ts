@@ -55,6 +55,7 @@ export function handoffText(
     `Approach: ${plan.approach}`,
     `Start: ${plan.startingPoint}`,
     !builder && "Follow the Interactive Browser Release Testing mode and preflight rules. Use Quick QA for one bounded low-risk check, Standard for multi-step cases and Deep for high-risk work. Keep every approved step, proof, stop and cleanup. Recheck session and fixture hints. Reuse matching approvals only within scope. Follow 05 Tooling/Manual QA sessions.md for timed checks and related results. Never treat local history as authorization.",
+    !builder && "For each material failure in the approved checks, compare the actual result with the expected one and record the observation that shows whether it occurred. Mark any missing proof as blocked, unrun or inconclusive. If another action is needed beyond the plan, send the revision for review.",
     builder && buildQuantityGuidance,
     plan.buildPlan && buildDetails && [
       "Approved Build configuration. Record the actual saved value and readback on each listed screen. Report a missing or failed configuration as incomplete.",

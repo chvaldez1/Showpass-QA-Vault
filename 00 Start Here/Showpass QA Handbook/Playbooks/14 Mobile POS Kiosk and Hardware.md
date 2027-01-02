@@ -16,6 +16,24 @@ The Venue Employee can configure and operate the supported Showpass app, collect
 
 A native Square Reader path, a Square Terminal flow, Electron, mobile web, and public-app webviews are distinct. A passing browser test does not certify native hardware.
 
+## Choose the payment path the employee actually uses
+
+| Where the sale happens | What the employee does | What to verify |
+| --- | --- | --- |
+| Dashboard Web Box Office or installed desktop Box Office | Select the Organization’s connected Square Terminal and send the amount to it. The customer pays on the terminal. | The terminal shows the basket total. The saved sale belongs to the employee’s Organization and the selected Event. Check ticket printing separately on a supported printer. [Web Box Office](https://help.showpass.com/hc/en-us/articles/40749993774359) · [Desktop Box Office](https://help.showpass.com/hc/en-us/articles/40749927627543) |
+| iPad POS with Square Reader or Stand | Enable in-app payment processing and pair the reader. The customer taps or inserts their test card. Older Stands need a separate reader. | Check the model, readiness and purchase on the actual hardware. The Organization’s connected Square account and saved location are prerequisites. [Reader setup](https://help.showpass.com/hc/en-us/articles/4413677466519) · [Stand models](https://help.showpass.com/hc/en-us/articles/11579667623703) · [Square connection](https://help.showpass.com/hc/en-us/articles/4410053525783) |
+| Phone POS | Enter an approved test card manually, or select **Other** after collecting payment outside Showpass. Use separate sales. | For manual entry, match the processed payment to the saved order. For Other, match the externally collected amount to the employee’s recorded sale and check Showpass did not charge a card. The phone guide excludes Square hardware. [Mobile POS](https://help.showpass.com/hc/en-us/articles/40753349486487) |
+
+## When the terminal has taken payment and the employee is still waiting
+
+Use a one-ticket basket on a supported terminal. Save the basket reference and Square checkout reference before introducing a delay in the test environment. Those two references connect the terminal attempt to the eventual order.
+
+- **Delayed success.** Hold the completion notification after the terminal accepts payment. Keep the same basket open, deliver the notification, and look up the order independently in Transactions. Check one invoice, one issued ticket and one sale for the total shown on the terminal. Repeat the notification in the integration test. A completed sale must remain complete if a late cancellation arrives.
+- **Confirmed cancellation or failure.** Start a fresh basket. Deliver Square’s final canceled or failed result before any invoice exists. Check that the employee can retry the same basket and that the failed attempt issued no ticket. For a basket created from a Hold, verify it returns to On Hold. An ordinary basket returns to Pending. A new terminal attempt should have its own checkout reference.
+- **Unknown result.** A timeout or a cancel request can leave the final outcome unknown. Check the original attempt and order before taking another payment. When reconciling money, match the final Square payment and Showpass invoice to sales reporting. A printout or a waiting screen cannot establish settlement.
+
+**Source evidence.** Backend `web-app@ee602aa231cb`, `apps/integrations/services/square/terminal_checkout_basket_update.py`, matches the Square checkout ID, locks its basket, finalizes completed payments and clears failed or canceled attempts on eligible uninvoiced baskets. Frontend `showpass-frontend@19ae62e87b5b`, the native mobile component `SquareTerminalPaymentProcessing.tsx` watches the basket and advances to purchase confirmation on completion. Dashboard Web Box Office opens the terminal dialog and connects its cancellation control in `packages/core/src/app-contexts/dashboard/features/box-office/basket/components/Basket.web.tsx`. `useSquareTerminalCheckout.tsx` sends cancellation for the current checkout and Venue. [Terminal and printing guide](https://help.showpass.com/hc/en-us/articles/40750247196183)
+
 ## Prepare the device and Venue
 
 Use the Venue/client setup chapter. Record device model, exact OS, Showpass app version/build, processor/account, reader/stand/terminal model, printer/scanner model, wired/Bluetooth/network connection, and Employee permissions. Confirm each combination is supported; keep unavailable combinations Blocked with an owner rather than calling them covered.

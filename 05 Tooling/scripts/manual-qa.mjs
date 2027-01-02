@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 // Read-only startup for manual QA. Uses only vault files and local checkout markers.
-import { readFileSync, readdirSync, statSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, realpathSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { run } from "./qa-session.mjs";
 
 const vault = fileURLToPath(new URL("../../", import.meta.url));
 const catalog = "05 Tooling/Manual QA directory.md";
+const featureInventory = "01 Repositories/Frontend - showpass-frontend.md";
 const books = "00 Start Here/Showpass QA Handbook/Playbooks";
 const roles = ["organizer", "public", "customer", "box-office", "qa"];
 const core = [
   "AGENTS.md",
+  featureInventory,
   "00 Start Here/Start Here.md",
   "00 Start Here/QA Operating Workflow.md",
   "00 Start Here/World-Class Software Quality Standard.md",
@@ -35,7 +37,7 @@ const core = [
 const optional = [
   ["web-app", "manage.py"],
   ["showpass-frontend", "packages/core/package.json"],
-  ["showpass-playwright", "docs/agent-workflows/playwright-team.md"],
+  ["showpass-test-automation", "playwright/docs/agent-workflows/playwright-team.md"],
 ];
 const usage = [
   'node "05 Tooling/scripts/manual-qa.mjs" check',
@@ -104,6 +106,24 @@ function directory(root) {
   if (!records.length || !lessons.length)
     throw new Error("Restore records and lessons in " + catalog);
   return { records, lessons };
+}
+
+function webFeatures(root) {
+  requireFile(root, featureInventory);
+  const entries = [];
+  let inInventory = false;
+  for (const line of readFileSync(join(root, featureInventory), "utf8").split(/\r?\n/)) {
+    if (line.startsWith("## ")) inInventory = line === "## Product feature coverage inventory";
+    if (!inInventory || !line.startsWith("| `")) continue;
+    const cells = line.slice(1, -1).split("|").map((cell) => cell.trim());
+    const target = cells[2]?.match(/\[\[(03 Test Cases\/[^#\]]+)(#[^\]]+)?\]\]/);
+    if (!target || target[1].startsWith("03 Test Cases/Admin Actions/")) continue;
+    const note = target[1] + ".md";
+    requireFile(root, note);
+    entries.push({ topics: cells[0].replaceAll("`", ""), surfaces: cells[1], note, heading: target[2]?.slice(1) });
+  }
+  if (!entries.length) throw new Error("Restore the product feature coverage inventory in " + featureInventory);
+  return entries;
 }
 
 const reminder =
@@ -208,6 +228,7 @@ export function manual(args, root = vault) {
       node: process.version,
       records: records.length,
       lessons: lessons.length,
+      webFeatureGroups: webFeatures(root).length,
       repos,
       localRuns: runs.length,
       open: runs.filter((r) => !r.closed).length,
@@ -245,19 +266,24 @@ export function manual(args, root = vault) {
   }
   const hits = rank(records.filter((r) => !scope || r.venue === scope));
   const related = rank(lessons);
+  const features = rank(webFeatures(root));
   return {
     reminder,
     environment: "beta",
     records: hits,
     lessons: related,
+    features,
     next: hits.length
-      ? "Verify each prerequisite before reuse."
-      : "No catalog match. Check the selected venue before creating anything. Use the handbook index for missing topics.",
+      ? "Open the matching note and verify the fixture before reuse."
+      : related.length || features.length
+        ? "Open the matching feature note or playbook. Verify a current fixture in the selected venue."
+        : "Open Manual QA sessions → Plan a pass across the web app, then use the Dashboard menu guide or feature index.",
   };
 }
 if (
   process.argv[1] &&
-  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+  existsSync(process.argv[1]) &&
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
   try {
     const result = manual(process.argv.slice(2));

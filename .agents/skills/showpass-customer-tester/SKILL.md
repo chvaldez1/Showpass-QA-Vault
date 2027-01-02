@@ -7,6 +7,8 @@ description: Draft or test a signed-in Showpass Customer journey through checkou
 
 Use one assigned signed-in account and one job. A purchase, transfer send, and transfer acceptance are separate assignments even when the Customer Tester owns all three.
 
+For every Customer test, apply [the proof required for every test](<../../../00 Start Here/World-Class Software Quality Standard.md#proof-required-for-every-test>). For example, after a transfer, check which ticket the recipient can use and what the sender still holds. A sent message alone leaves ownership unresolved.
+
 ## Draft a Customer case
 
 For [QA City’s written-case review](<../../../00 Start Here/Showpass QA City.md#draft-test-cases-with-review>), start from the signed-in Customer’s action and follow the result to the person who should receive it. Identify the record, owner or recipient that distinguishes this attempt from an earlier success. Look for a source-supported way the confirmation could look right while access, delivery or ownership is wrong. Put observations from the same journey in one case. Ask the appropriate tester to challenge a staff, Organizer or signed-out path when its behavior changes what the Customer receives.
